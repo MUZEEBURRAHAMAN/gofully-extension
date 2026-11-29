@@ -84,6 +84,9 @@
         "mac": "Command+Shift+A"
       },
       "description": "Capture selected area"
+    },
+    "measure-page": {
+      "description": "Measure this page"
     }
   },
   "options_page": "settings.html",

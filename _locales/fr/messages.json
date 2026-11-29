@@ -8,7 +8,7 @@
     "description": "Short extension name"
   },
   "appDesc": {
-    "message": "Capturez des pages web entières ou zones, extrayez du texte par OCR local, annotez, floutez les données et exportez en PNG ou PDF.",
+    "message": "Le studio de captures qui reste sur votre appareil : page entière, masquage, mesure, OCR, annotations, PDF. Gratuit, sans compte.",
     "description": "Short description for French (max 132 chars)"
   }
 }

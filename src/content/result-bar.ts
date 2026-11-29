@@ -1031,8 +1031,10 @@ function handleCaptureShortcut(e: KeyboardEvent): void {
   const isV = code === "KeyV" || key === "v" || code === "Digit3" || key === "3";
   const isA = code === "KeyA" || key === "a" || code === "Digit4" || key === "4";
   const isH = code === "KeyH" || key === "h";
+  // Measure: Alt+Shift+M only, because Cmd/Ctrl+Shift+M is Chrome's profile switcher.
+  const isM = e.altKey && !e.metaKey && !e.ctrlKey && (code === "KeyM" || key === "m" || key === "µ");
 
-  if (isF || isV || isA || isH) {
+  if (isF || isV || isA || isH || isM) {
     lastShortcutDispatchTime = now;
   }
 
@@ -1060,6 +1062,15 @@ function handleCaptureShortcut(e: KeyboardEvent): void {
       type: "INIT_INTERACTIVE_MODE",
       payload: { mode: "selected-area" },
       mode: "selected-area",
+    }).catch(() => {});
+  } else if (isM) {
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    chrome.runtime.sendMessage({
+      type: "INIT_INTERACTIVE_MODE",
+      payload: { mode: "measure-page" },
+      mode: "measure-page",
     }).catch(() => {});
   } else if (isH) {
     e.preventDefault();

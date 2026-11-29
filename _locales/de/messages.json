@@ -8,7 +8,7 @@
     "description": "Short extension name"
   },
   "appDesc": {
-    "message": "Ganze Webseiten aufnehmen, Text mit lokalem OCR kopieren, Anmerkungen einfügen, sensible Daten schwärzen und als PNG/PDF exportieren.",
+    "message": "Das Screenshot-Studio, das auf deinem Gerät bleibt: ganze Seite, Schwärzen, Messen, OCR, Markieren, PDF. Kostenlos, ohne Konto.",
     "description": "Short description for German (max 132 chars)"
   }
 }

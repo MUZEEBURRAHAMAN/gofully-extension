@@ -113,6 +113,10 @@ svg.sp-overlay.sp-open { opacity: 1 !important; }
 .sp-pill text { fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
 .sp-pill.sp-soft rect { fill: var(--sp-label-bg, #121214); }
 .sp-pill.sp-soft text { fill: var(--sp-accent, #0d99ff); }
+/* Grid check: a gap or padding that is not a multiple of the grid. */
+.sp-pill.sp-off rect { fill: #e5484d; }
+.sp-pill.sp-soft.sp-off rect { fill: var(--sp-label-bg, #121214); stroke: #e5484d; stroke-width: 1px; }
+.sp-pill.sp-soft.sp-off text { fill: #ff6369; }
 .sp-probe { visibility: hidden; }
 html.sp-armed, html.sp-armed * { cursor: crosshair !important; }
 `;
@@ -421,6 +425,8 @@ export function createPortal(fixed: HTMLElement | null, userOptions: PortalOptio
   }
 
   function buildGrid(): void {
+    gridRect.style.display = o.grid > 1 ? "" : "none";
+    if (o.grid <= 1) return;
     const s = o.grid * Z, tile = 4 * s;
     let minor = "";
     for (let i = 1; i < 4; i++) minor += `M${i * s + 0.5} 0V${tile}M0 ${i * s + 0.5}H${tile}`;
@@ -612,6 +618,7 @@ export function createPortal(fixed: HTMLElement | null, userOptions: PortalOptio
 
     const w = textWidth(String(s.value)) + 8;
     setPill(m.pill!, place(m, w, 16, spaceSpots(s, w, 16), s.owner), w, String(Math.round(s.value * pr)));
+    m.pill!.g.classList.toggle("sp-off", o.grid > 1 && pr >= 1 && s.value % o.grid !== 0);
     m.hatch!.style.visibility = m.g!.style.visibility = pr > 0 ? "" : "hidden";
   }
 
@@ -830,6 +837,10 @@ let isInsideWindow = true;
 let isOverlayActive = false;
 
 const colours: string[] = [];
+const GRIDS = [4, 8, 0] as const;
+let gridIndex = 0;
+let gridButtons: HTMLButtonElement[] = [];
+let capturing = false;
 let swatchesContainer: HTMLDivElement | null = null;
 let hintTextEl: HTMLSpanElement | null = null;
 
@@ -872,8 +883,11 @@ function thawSelection(): void {
 
 function swallowClick(): void {
   const stopHandler = (e: MouseEvent) => {
+    // Never eat a click on the toolbar; swallow only the one click the drag itself makes
+    if (barHost && e.composedPath().includes(barHost)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
+    window.removeEventListener("click", stopHandler, true);
   };
   window.addEventListener("click", stopHandler, true);
   setTimeout(() => window.removeEventListener("click", stopHandler, true), 60);
@@ -976,9 +990,16 @@ function onKeyDown(e: KeyboardEvent): void {
   }
   if (isTyping() || e.metaKey || e.ctrlKey || e.altKey) return;
 
-  if (e.key.toLowerCase() === "c") {
+  const k = e.key.toLowerCase();
+  if (k === "c") {
     e.preventDefault();
     void pickColour();
+  } else if (k === "g") {
+    e.preventDefault();
+    setGridIndex((gridIndex + 1) % GRIDS.length);
+  } else if (k === "s") {
+    e.preventDefault();
+    void captureSpecs();
   }
 }
 
@@ -1087,6 +1108,33 @@ function renderSwatches(justPicked?: string): void {
 }
 
 // ─── GoFully Design System Toolbar ───────────────────────────────────────────
+function setGridIndex(i: number): void {
+  gridIndex = i;
+  activePortal?.setGrid(GRIDS[i]);
+  gridButtons.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+}
+
+/** Capture the visible tab with the measured specs drawn on it, then hand it to the capture stack. */
+async function captureSpecs(): Promise<void> {
+  if (capturing || !activePortal) return;
+  if (!activePortal.isOpen()) {
+    updateToolbarHint("Drag over any UI first, then capture its specs");
+    return;
+  }
+  capturing = true;
+  const hide = [barHost, hintEl].filter(Boolean) as HTMLElement[];
+  hide.forEach(el => el.style.setProperty("visibility", "hidden", "important"));
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  try {
+    await chrome.runtime.sendMessage({ type: "START_CAPTURE", payload: { mode: "visible-area" } });
+  } catch {
+    updateToolbarHint("Couldn't capture this page. Try again.");
+  } finally {
+    hide.forEach(el => el.style.removeProperty("visibility"));
+    capturing = false;
+  }
+}
+
 function buildToolbar(): HTMLDivElement {
   const host = document.createElement("div");
   host.id = "gofully-measure-bar";
@@ -1127,6 +1175,10 @@ function buildToolbar(): HTMLDivElement {
     .sws { display: flex; gap: 4px; }
     .sw { padding: 0 10px 0 4px; gap: 6px; font-variant-numeric: tabular-nums; }
     .chip { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px ${alpha(T.text, 0.15)}; }
+    .seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 999px; background: ${T.surfaceSunken}; }
+    .seg span { font: 500 11px/1 ${FONT_STACK}; color: ${T.textMuted}; padding: 0 6px 0 8px; }
+    .seg button { height: 26px; padding: 0 10px; border: 0; background: transparent; color: ${T.textMuted}; }
+    .seg button[aria-pressed="true"] { background: ${T.surface}; color: ${T.text}; box-shadow: 0 1px 2px ${alpha(T.text, 0.12)}; }
   `;
 
   const bar = document.createElement("div");
@@ -1151,6 +1203,30 @@ function buildToolbar(): HTMLDivElement {
   swatchesContainer = document.createElement("div");
   swatchesContainer.className = "sws";
 
+  const seg = document.createElement("div");
+  seg.className = "seg";
+  seg.setAttribute("role", "group");
+  seg.setAttribute("aria-label", "Grid check");
+  seg.title = "Grid check: off-grid gaps and padding turn red (G)";
+  const segLabel = document.createElement("span");
+  segLabel.textContent = "Grid";
+  seg.append(segLabel);
+  gridButtons = GRIDS.map((g, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = g ? `${g}` : "Off";
+    b.setAttribute("aria-pressed", String(i === gridIndex));
+    b.addEventListener("click", () => setGridIndex(i));
+    seg.append(b);
+    return b;
+  });
+
+  const captureBtn = document.createElement("button");
+  captureBtn.type = "button";
+  captureBtn.innerHTML = `${icon("camera", 14)} <span>Capture specs</span> <kbd>S</kbd>`;
+  captureBtn.title = "Capture this page with the measured specs (S)";
+  captureBtn.addEventListener("click", () => void captureSpecs());
+
   const doneBtn = document.createElement("button");
   doneBtn.type = "button";
   doneBtn.className = "prim";
@@ -1158,7 +1234,7 @@ function buildToolbar(): HTMLDivElement {
   doneBtn.title = "Finish measure mode (Esc)";
   doneBtn.addEventListener("click", stop);
 
-  bar.append(ico, hintTextEl, colorBtn, swatchesContainer, doneBtn);
+  bar.append(ico, hintTextEl, seg, colorBtn, captureBtn, swatchesContainer, doneBtn);
   root.append(style, bar);
 
   return host;
@@ -1192,7 +1268,7 @@ export async function start(): Promise<void> {
 
   activePortal = createPortal(null, {
     selector: null,
-    grid: 4,
+    grid: GRIDS[gridIndex],
     modifier: "shift",
     accent: "#0d99ff",
     font: `${FONT_STACK}, ui-monospace, SFMono-Regular, Menlo, Monaco, monospace`,
@@ -1257,6 +1333,7 @@ export function stop(): void {
   barHost?.remove();
   hintEl?.remove();
   barHost = hintEl = hintTextEl = swatchesContainer = null;
+  gridButtons = [];
   pendingPoint = null;
 }
 

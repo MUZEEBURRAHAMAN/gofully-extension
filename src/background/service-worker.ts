@@ -1050,6 +1050,10 @@ chrome.commands.onCommand.addListener(async (command) => {
   if (command === "annotate-page") {
     await initInteractiveMode("annotate-page", tab.id);
   }
+
+  if (command === "measure-page") {
+    await initInteractiveMode("measure-page", tab.id);
+  }
 });
 
 async function handleCapture(

@@ -190,6 +190,43 @@ test.describe("28 - v1.2 capture tools", () => {
     await expect(page.locator("#gofully-measure-bar")).toHaveCount(0);
   });
 
+  test("TC-V12-006b: Measure grid check cycles 4/8/Off and Capture specs captures the open specs", async ({ context, extensionId }) => {
+    const { page, helper } = await openFixture(context, extensionId);
+    await startMode(helper, "measure-page");
+    await page.bringToFront();
+    const bar = page.locator("#gofully-measure-bar");
+    await expect(bar).toBeAttached({ timeout: 8000 });
+    const grid = bar.locator('.seg[aria-label="Grid check"] button');
+    await expect(grid).toHaveCount(3);
+    await expect(grid.nth(0)).toHaveAttribute("aria-pressed", "true");
+
+    // Capture before measuring only explains what to do
+    await bar.getByRole("button", { name: /Capture specs/ }).click();
+    await expect(bar.locator(".hint")).toContainText("Drag over any UI first");
+
+    await page.keyboard.down("Shift");
+    await page.mouse.move(400, 40);
+    await page.mouse.down();
+    await page.mouse.move(620, 220, { steps: 5 });
+    await page.mouse.up();
+    await page.keyboard.up("Shift");
+    await expect(page.locator("#gofully-measure")).toHaveClass(/sp-open/);
+
+    // G cycles the grid; the buttons follow
+    await page.keyboard.press("g");
+    await expect(grid.nth(1)).toHaveAttribute("aria-pressed", "true");
+    await grid.nth(2).click();
+    await expect(grid.nth(2)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#gofully-measure .sp-pill.sp-off")).toHaveCount(0);
+    await grid.nth(0).click();
+
+    // S captures the tab with the specs on it, toolbar hidden for the shot
+    await page.keyboard.press("s");
+    await expect(page.locator("#gofully-result-card-host")).toBeAttached({ timeout: 10000 });
+    await expect(bar).toBeAttached();
+    await expect.poll(() => bar.evaluate((el) => getComputedStyle(el).visibility)).toBe("visible");
+  });
+
   test("TC-V12-007: Redact page hides private text and fields, keeps plain text, and covers text that arrives later", async ({ context, extensionId }) => {
     const { page, helper, height } = await openFixture(context, extensionId);
     const before = await page.locator("#private").innerHTML();

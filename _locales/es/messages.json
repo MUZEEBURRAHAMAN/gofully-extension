@@ -8,7 +8,7 @@
     "description": "Short extension name"
   },
   "appDesc": {
-    "message": "Captura páginas web completas o áreas, extrae texto con OCR local, anota, desenfoca datos privados y exporta a PNG o PDF.",
+    "message": "El estudio de capturas que se queda en tu dispositivo: página completa, ocultar datos, medir, OCR, notas y PDF. Gratis, sin cuenta.",
     "description": "Short description for Spanish (max 132 chars)"
   }
 }

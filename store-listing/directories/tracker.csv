@@ -1,0 +1,90 @@
+id,platform,url,section,fit,priority,status,listing_url,notes
+1,Product Hunt,https://www.producthunt.com,launch,good,1,done,https://www.producthunt.com/products/gofully,Launched; badge is on the site footer
+2,Upplaunch,https://upplaunch.com,launch,good,1,needs-user,,Needs Google sign-in (Continue with Google) before the launch form opens; weekly board; free
+3,BetaList,https://betalist.com,launch,check,2,todo,,Built for pre-launch betas; GoFully is already public so it may be refused; free queue is long and a paid fast lane exists (ask before paying)
+4,Uneed,https://www.uneed.best,launch,good,1,todo,,Free queue or paid skip; ask before paying
+5,Microlaunch,https://microlaunch.net,launch,good,1,todo,,
+6,TinyLaunch,https://tinylaunch.com,launch,good,2,todo,,
+7,Fazier,https://fazier.com,launch,good,1,todo,,
+8,DevHunt,https://devhunt.org,launch,skip,1,removed-paid,,Paid only in practice: free queue is about 5 years; launch costs $29 (regional; $49 list). Draft listing saved on DevHunt; nothing paid.
+9,Peerlist,https://peerlist.io,launch,good,1,todo,,Peerlist Launchpad; needs a Peerlist profile (user signs in)
+10,SideProjectors,https://www.sideprojectors.com,launch,good,2,todo,,
+11,Launching Next,https://www.launchingnext.com,launch,good,2,todo,,
+12,What Launched Today,https://whatlaunched.today,launch,good,3,todo,,
+13,OpenAlternative,https://openalternative.co,launch,good,1,todo,,Open-source alternatives directory; list as an alternative to Awesome Screenshot / GoFullPage / FireShot; GitHub repo required (we have it)
+14,PeerPush,https://peerpush.com,launch,good,2,todo,,
+15,Smol Launch,https://smollaunch.com,launch,good,3,todo,,
+16,Launch Llama,https://launchllama.com,launch,good,3,todo,,
+17,PitchWall,https://pitchwall.co,launch,good,3,todo,,
+18,Betapage,https://betapage.co,launch,good,3,todo,,
+19,OpenHunts,https://openhunts.com,launch,good,2,todo,,
+20,Tiny Startups,https://www.tinystartups.com,launch,good,3,todo,,
+21,Directory Hunt,https://directoryhunt.com,launch,good,3,todo,,
+22,Buildrship,https://buildrship.com,launch,good,3,todo,,
+23,Lifto,https://lifto.app,launch,check,3,todo,,Check first that it lists products; skip if not
+24,Twelve Tools,https://twelvetools.com,launch,good,2,todo,,
+25,StartupBase,https://startupbase.io,directory,good,2,todo,,
+26,Startup Stash,https://startupstash.com,directory,good,2,todo,,
+27,SaaSHub,https://www.saashub.com,directory,good,1,todo,,List as an alternative to Awesome Screenshot / GoFullPage / FireShot
+28,AlternativeTo,https://alternativeto.net,directory,good,1,done,https://alternativeto.net/software/gofully/about/,Already listed; badge on the site footer
+29,SaaSCity,https://saascity.io,directory,good,3,todo,,
+30,SaaS Genius,https://www.saasgenius.com,directory,check,3,todo,,Business-software reviews site; free tools may not be accepted
+31,G2,https://www.g2.com,directory,low,4,skip,,Business software review site; needs a company and reviews; revisit later
+32,Capterra,https://www.capterra.com,directory,low,4,skip,,Vendor listing for business software; revisit later
+33,Trustpilot,https://www.trustpilot.com,directory,skip,0,skip,,Review site for companies; not a product directory
+34,Startup Ranking,https://www.startupranking.com,directory,low,4,todo,,Company profile; optional
+35,StartupBlink,https://www.startupblink.com,directory,low,4,todo,,Ecosystem map for companies; optional
+36,Crunchbase,https://www.crunchbase.com,directory,low,4,todo,,Company profile; optional; needs company details from the user
+37,Wellfound,https://wellfound.com,directory,skip,0,skip,,Hiring and fundraising platform; only if hiring
+38,F6S,https://www.f6s.com,directory,low,4,todo,,Founder and company profile; optional
+39,SaaS Field,https://saasfield.com,directory,good,3,todo,,
+40,There's An AI For That,https://theresanaiforthat.com,ai,skip,0,skip,,GoFully has no AI features; listing it here would be misleading and is usually rejected
+41,FutureTools,https://www.futuretools.io,ai,skip,0,skip,,AI-only directory
+42,Toolify,https://www.toolify.ai,ai,skip,0,skip,,AI-only directory
+43,AI Tools Directory,https://aitoolsdirectory.com,ai,skip,0,skip,,AI-only directory
+44,Futurepedia,https://www.futurepedia.io,ai,skip,0,skip,,AI-only directory
+45,TopAI.tools,https://topai.tools,ai,skip,0,skip,,AI-only directory
+46,Easy With AI,https://easywithai.com,ai,skip,0,skip,,AI-only directory
+47,ToolPilot,https://www.toolpilot.ai,ai,skip,0,skip,,AI-only directory
+48,AIxploria,https://www.aixploria.com,ai,skip,0,skip,,AI-only directory
+49,Insidr AI,https://www.insidr.ai,ai,skip,0,skip,,AI-only directory
+50,Dang.ai,https://dang.ai,ai,skip,0,skip,,AI-only directory
+51,OpenTools,https://opentools.ai,ai,skip,0,skip,,AI-only directory
+52,AI Agents Directory,https://aiagentsdirectory.com,ai,skip,0,skip,,AI agents only
+53,AI Tools Guide,https://aitoolsguide.com,ai,skip,0,skip,,AI-only directory
+54,Best AI,https://best-ai.org,ai,skip,0,skip,,AI-only directory
+55,GitHub,https://github.com/MUZEEBURRAHAMAN/gofully-extension,dev,good,1,todo,,Repo exists; add topics (screenshot chrome-extension ocr privacy) and a description with the store link; done by the user in repo settings or with gh
+56,MCP.so,https://mcp.so,dev,skip,0,skip,,For MCP servers; GoFully is not one
+57,Smithery,https://smithery.ai,dev,skip,0,skip,,For MCP servers; GoFully is not one
+58,StackShare,https://stackshare.io,dev,low,4,todo,,Tool profiles for dev stacks; optional
+59,Lobsters,https://lobste.rs,dev,skip,0,skip,,Invite-only and strict about self-promotion
+60,DEV Community,https://dev.to,content,good,2,todo,,Write an article (how full-page capture works / building a design system) rather than an ad
+61,Hashnode,https://hashnode.com,content,good,3,todo,,Cross-post the DEV article
+62,HackerNoon,https://hackernoon.com,content,check,3,todo,,Editorial review; a technical story only
+63,Hacker News,https://news.ycombinator.com,community,good,1,todo,,Show HN post; draft in store-listing/launch-posts.md; user posts from their own account
+64,Indie Hackers,https://www.indiehackers.com,community,good,1,todo,,Product page plus a post; draft in store-listing/launch-posts.md
+65,r/startups,https://www.reddit.com/r/startups,community,skip,0,skip,,No self-promotion outside its weekly thread
+66,r/SaaS,https://www.reddit.com/r/SaaS,community,check,3,todo,,Self-promotion is limited; read the rules first
+67,r/indiehackers,https://www.reddit.com/r/indiehackers,community,good,2,todo,,
+68,r/SideProject,https://www.reddit.com/r/SideProject,community,good,1,todo,,Draft in store-listing/launch-posts-live.md
+69,r/Entrepreneur,https://www.reddit.com/r/Entrepreneur,community,skip,0,skip,,No self-promotion
+70,Quora,https://www.quora.com,community,low,4,todo,,Answer real questions about full-page screenshots; no ads
+71,GrowthHackers,https://growthhackers.com,community,check,4,todo,,Check it still accepts posts before spending time
+72,Startup Grind,https://www.startupgrind.com,community,skip,0,skip,,Events community; not a product listing
+73,Y Combinator Startup School,https://www.startupschool.org,community,skip,0,skip,,Courses; not a product listing
+74,LinkedIn,https://www.linkedin.com,social,good,1,todo,,Post drafted in store-listing/launch-posts-live.md
+75,X (Twitter),https://x.com,social,good,1,todo,,Thread drafted in store-listing/launch-posts-live.md
+76,Facebook Groups,https://www.facebook.com/groups,social,check,3,todo,,Only groups that allow tool posts; user posts
+77,Discord,https://discord.com,social,check,3,todo,,Only #show-your-work style channels in communities you're in
+78,Slack,https://slack.com,social,check,4,todo,,Same as Discord
+79,Medium,https://medium.com,content,good,3,todo,,Cross-post the DEV article
+80,Peerlist Community,https://peerlist.io,social,good,2,todo,,Project post on your Peerlist profile (same account as Launchpad)
+81,Product Coalition,https://productcoalition.com,content,check,4,todo,,Product-management publication; a product-design article only
+82,Startup Stash Community,https://startupstash.com,directory,skip,0,skip,,Duplicate of 26
+83,All Things AI,https://allthingsai.com,ai,skip,0,skip,,AI-only directory
+84,AI Tools FYI,https://aitools.fyi,ai,skip,0,skip,,AI-only directory
+85,Dofollow.Tools,https://dofollow.tools,directory,good,0,done,,Already listed; badge on the site footer
+86,ufind.best,https://ufind.best/products/gofully,directory,good,0,done,https://ufind.best/products/gofully,Already listed; badge on the site footer
+87,SaaSFame,https://saasfame.com,directory,good,0,done,https://saasfame.com/item/gofully-gofully-extensionvercelapp,Already listed; badge on the site footer
+88,ProductFame,https://productfame.com,directory,good,0,done,,Already listed; badge on the site footer
+89,TinyShelf,https://www.tinyshelf.co,directory,good,0,done,,Already listed; badge on the site footer

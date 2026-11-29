@@ -1,10 +1,10 @@
 # GoFully Product Roadmap & Feature Enhancements
 
-A comprehensive blueprint of upcoming features, UX innovations inspired by Screendrop and CleanShot X, and surgical improvements to existing GoFully capabilities.
+A comprehensive blueprint of upcoming features, UX ideas inspired by competitor tools such as Screendrop and CleanShot X, and surgical improvements to existing GoFully capabilities.
 
 ---
 
-## 📌 Part 1: The 16 Features Adopted from Screendrop
+## 📌 Part 1: 16 Features Inspired by Competitor Tools
 
 | Category | Feature | Description | Target Release |
 |---|---|---|:---:|

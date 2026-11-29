@@ -8,7 +8,7 @@
     "description": "Short extension name"
   },
   "appDesc": {
-    "message": "Full page screenshot & screen capture tool. Annotate, blur sensitive info, extract text with local OCR, and export to PNG or PDF.",
+    "message": "The screenshot studio that stays on your device: full page, redact, measure, OCR, markup and PDF. Free, no account.",
     "description": "Short description for English (max 132 chars)"
   }
 }
