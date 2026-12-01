@@ -1,0 +1,418 @@
+<title>GoFully Video Build Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a sticky contents rail beside one reading column; screens and diagrams break wider than the text */
+:root {
+  --bg: #f8f8f6; --surface: #ffffff; --sunken: #f1f2f0; --fg: #16181d; --fg-2: #4b5160; --fg-3: #7d8392;
+  --line: #e3e5e8; --navy: #0f3e6e; --sky: #2f80ed; --sky-tint: #e9f2fd; --ok: #1a7f4b; --ok-bg: #e4f4ea; --warn: #9a6200; --warn-bg: #fbf0d9;
+  --f-display: "Instrument Serif", Georgia, serif; --f-body: "Inter", system-ui, -apple-system, sans-serif; --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1115; --surface: #171a20; --sunken: #1d2129; --fg: #e9ebef; --fg-2: #adb3c0; --fg-3: #80879a;
+  --line: #2a2f39; --navy: #9cc4f2; --sky: #6aa8ff; --sky-tint: #182739; --ok: #63d394; --ok-bg: #13301f; --warn: #f0bd5a; --warn-bg: #33270f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1115; --surface: #171a20; --sunken: #1d2129; --fg: #e9ebef; --fg-2: #adb3c0; --fg-3: #80879a;
+  --line: #2a2f39; --navy: #9cc4f2; --sky: #6aa8ff; --sky-tint: #182739; --ok: #63d394; --ok-bg: #13301f; --warn: #f0bd5a; --warn-bg: #33270f; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 15px/1.65 var(--f-body); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }
+@media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } nav.toc { position: static !important; } }
+nav.toc { position: sticky; top: calc(24px + env(safe-area-inset-top, 0px)); align-self: start; display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; }
+nav.toc b { font: 600 11px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 8px; }
+nav.toc a { color: var(--fg-2); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--sunken); color: var(--fg); outline: none; }
+main { min-width: 0; display: flex; flex-direction: column; gap: 64px; }
+section { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 24px; }
+h1, h2 { font-family: var(--f-display); font-weight: 400; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(40px, 6vw, 60px); line-height: 1.02; }
+h2 { font-size: 34px; line-height: 1.1; }
+h3 { font: 600 17px/1.35 var(--f-body); margin: 8px 0 0; }
+p { margin: 0; max-width: 70ch; }
+.lede { font-size: 18px; color: var(--fg-2); max-width: 62ch; }
+.eyebrow { font: 600 11.5px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--sky); }
+.muted { color: var(--fg-2); }
+code { font-family: var(--f-mono); font-size: .86em; background: var(--sunken); padding: 1px 5px; border-radius: 4px; }
+a { color: var(--sky); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.facts div { background: var(--surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.facts b { font: 400 30px/1.1 var(--f-display); color: var(--navy); font-variant-numeric: tabular-nums; }
+.facts span { font-size: 13px; color: var(--fg-2); }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: var(--sunken); display: block; }
+figcaption { font-size: 13px; color: var(--fg-3); }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.shots.narrow { grid-template-columns: repeat(auto-fit, minmax(180px, 220px)); }
+.qa { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.qa details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.qa summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: "+"; font-family: var(--f-mono); color: var(--sky); width: 14px; flex: none; }
+.qa details[open] summary::before { content: "–"; }
+.qa summary:focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; border-radius: 4px; }
+.qa .a { padding: 8px 0 2px 24px; display: flex; flex-direction: column; gap: 8px; color: var(--fg-2); }
+.tag { display: inline-block; font: 600 10.5px/1 var(--f-body); letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px; border-radius: 4px; background: var(--sky-tint); color: var(--navy); margin-left: auto; flex: none; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 640px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 600 11.5px/1.3 var(--f-body); letter-spacing: .05em; text-transform: uppercase; color: var(--fg-3); background: var(--sunken); }
+tbody tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; }
+.persona { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.persona article { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.persona h3 { margin: 0; }
+.persona ol { margin: 0; padding-left: 20px; color: var(--fg-2); font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.persona .who { font-size: 13px; color: var(--fg-3); }
+pre.code { margin: 0; overflow-x: auto; background: var(--sunken); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font: 13px/1.55 var(--f-mono); color: var(--fg); }
+.diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.callout { border: 1px solid var(--line); background: var(--sky-tint); padding: 12px 16px; border-radius: 10px; color: var(--fg); font-size: 14.5px; }
+.pill { display: inline-block; font: 600 11px/1 var(--f-body); padding: 4px 7px; border-radius: 99px; }
+.ok { color: var(--ok); background: var(--ok-bg); } .warn { color: var(--warn); background: var(--warn-bg); }
+ul.plain { margin: 0; padding-left: 20px; color: var(--fg-2); display: flex; flex-direction: column; gap: 4px; max-width: 72ch; }
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <b>Contents</b>
+  <a href="#overview">Overview</a>
+  <a href="#questions">Questions and answers</a>
+  <a href="#users">Users and scenarios</a>
+  <a href="#flow">User flow</a>
+  <a href="#design">Design</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#implementation">Implementation</a>
+  <a href="#testing">Testing</a>
+  <a href="#decisions">Decisions log</a>
+  <a href="#next">What's next</a>
+</nav>
+
+<main>
+<section id="overview">
+  <span class="eyebrow">GoFully · Video · build book · 15 Nov 2026</span>
+  <h1>Recording and editing video inside a Chrome extension</h1>
+  <p class="lede">How GoFully's video side was designed and built: what it does, who it is for, why each decision was made, how the code works, and how it is tested. Written so a new designer, engineer or reviewer can understand the whole thing from one page.</p>
+  <div class="facts">
+    <div><b>3</b><span>ways to record: screen, screen + camera, camera</span></div>
+    <div><b>0</b><span>new browser permissions</span></div>
+    <div><b>5</b><span>camera layouts in the Studio</span></div>
+    <div><b>373</b><span>automated tests, all passing</span></div>
+    <div><b>125</b><span>manual test cases</span></div>
+  </div>
+  <p>GoFully started as a screenshot studio. The video work adds a Video tab to the popup, a recorder page, a Video Studio editor and a Recordings library. Everything is recorded, edited and exported on the user's computer: no account, no upload, no watermark. Designs for every screen are on the <a href="https://www.figma.com/design/zeyKL37Xux79zHgP0efRWR/Gofully?node-id=206-14388" target="_blank" rel="noopener">Video page in Figma</a>.</p>
+  <figure><img src="img/10-studio-bubble.png" alt="Video Studio: the preview with a camera bubble in the corner, the timeline below and the inspector on the right" loading="lazy"><figcaption>The Video Studio with a screen + camera recording, camera as a bottom-right bubble.</figcaption></figure>
+</section>
+
+<section id="questions">
+  <span class="eyebrow">The questions people ask</span>
+  <h2>Questions and answers</h2>
+  <p class="muted">Grouped by topic. Each answer says why we chose it and how it works.</p>
+  <h3>Product</h3>
+  <div class="qa">
+    <details open><summary>Why add video to a screenshot extension at all?<span class="tag">Why</span></summary><div class="a">
+      <p>People who take screenshots of a bug, a design or a flow often need to show movement too: a hover state, a sequence of clicks, a walkthrough with their voice. Today they leave GoFully for Loom, Screen Studio or a desktop recorder. Keeping both in one tool keeps them in GoFully and lets the same "studio" look (backgrounds, padding, rounded frame) apply to both.</p></div></details>
+    <details><summary>Who is it for?<span class="tag">Why</span></summary><div class="a">
+      <p>Product people recording demos, support and QA filing bug reports, designers explaining a flow, and creators making short vertical clips. See <a href="#users">Users and scenarios</a>.</p></div></details>
+    <details><summary>Why keep everything on the device instead of uploading like Loom?<span class="tag">Why</span></summary><div class="a">
+      <p>It is GoFully's core promise ("the screenshot studio that stays on your device"). Recordings often show private dashboards, customer data or unreleased work. Keeping them local means no account, no storage cost, nothing to leak, and the extension keeps its small permission list. Share links are on the roadmap as an opt-in "your own storage" feature so the promise holds.</p></div></details>
+    <details><summary>Which products did we look at?<span class="tag">Why</span></summary><div class="a">
+      <p>Screendrop, Screen Studio, Cap, Loom, Tella, Descript, VEED and the heavier suites (Camtasia, ScreenFlow, CleanShot X) were studied as competitors and sources of interaction ideas: a short inspector, timeline items opening their own settings, zooms that follow the action, layouts for the camera. GoFully's code, design and assets are its own; no competitor code or data is used.</p></div></details>
+    <details><summary>What can't it do yet?<span class="tag">Scope</span></summary><div class="a">
+      <ul class="plain"><li>Cutout (removing your background) needs an on-device segmentation model; deferred.</li><li>Export plays the edit through once, so a 5-minute video takes about 5 minutes.</li><li>A crash during recording loses the take; crash-safe recording is next.</li><li>New video text is English only.</li><li>macOS can't record system audio from "Entire screen" (Chrome limit); tab audio works.</li></ul></div></details>
+  </div>
+
+  <h3>Recording</h3>
+  <div class="qa">
+    <details><summary>How does an extension record the screen without new permissions?<span class="tag">How</span></summary><div class="a">
+      <p>The recorder is an extension page (<code>recorder.html</code>), not a content script. From a click on that page it calls the standard web APIs <code>navigator.mediaDevices.getDisplayMedia()</code> for the screen and <code>getUserMedia()</code> for the camera and microphone. Chrome shows its own share picker and device prompts, so the manifest keeps exactly <code>activeTab, tabs, scripting, offscreen, downloads, storage</code> and <code>&lt;all_urls&gt;</code>. The <code>tabCapture</code> permission is not needed.</p></div></details>
+    <details><summary>Why does the popup open a recorder tab instead of recording from the popup?<span class="tag">Why</span></summary><div class="a">
+      <p>Chrome's share picker needs a click inside the page that asks for it, and the popup closes as soon as focus leaves it, which would kill the recording. A tab survives. The popup passes the chosen mode and options in the link (<code>recorder.html?mode=screen-camera&amp;mic=1&amp;sys=1&amp;cd=3</code>).</p></div></details>
+    <details><summary>Why record the screen and the camera as separate tracks?<span class="tag">Why</span></summary><div class="a">
+      <p>So the camera can be laid out after recording: bubble, circle, split, camera only or hidden, moved to any corner, resized, all without re-recording. A single composited video would freeze those choices at record time. Two <code>MediaRecorder</code>s run side by side; the screen track carries the sound (microphone mixed with tab audio through a Web Audio graph), except in camera-only mode where the camera track does.</p></div></details>
+    <details><summary>What is the small floating window during recording?<span class="tag">How</span></summary><div class="a">
+      <p>A Document Picture-in-Picture window. It stays above other apps and shows your camera, the clock, Pause and Stop, and the countdown. It must open in the same click that starts recording (it needs that click's user activation), so it opens first, before Chrome's share picker.</p></div></details>
+    <details><summary>How does the countdown stay out of the recording?<span class="tag">How</span></summary><div class="a">
+      <p>After "1" the overlay is hidden, then the recorder waits two painted frames plus 200 ms before starting the recorders, so a capture of the whole screen can't catch the last number. Test TC-VID-REC-034b checks the gap is at least 150 ms. This came from a real recording where the "1" showed in the first frame.</p></div></details>
+    <details><summary>Where are recordings stored?<span class="tag">How</span></summary><div class="a">
+      <p>In the extension's IndexedDB database <code>gofully-video</code>, store <code>recordings</code>: the raw screen and camera blobs, duration, size, mode, title, and the Studio edit as JSON. Editing never changes the raw blobs.</p></div></details>
+  </div>
+
+  <h3>Editing</h3>
+  <div class="qa">
+    <details><summary>Why one inspector list instead of tabs?<span class="tag">Why</span></summary><div class="a">
+      <p>Most edits touch two or three settings. A short list where each feature folds behind a switch shows everything at a glance and costs one line for what is off. Things too big for the list (a selected zoom, a selected clip) get a page of their own with a link back. Folded sections are remembered across recordings.</p></div></details>
+    <details><summary>How do cuts work without re-encoding?<span class="tag">How</span></summary><div class="a">
+      <p>The edit is a list of kept ranges of the recording, in playback order: <code>clips: [{start, end, speed?}]</code>, all in recording ("source") time. Playback seeks between ranges; export renders only those ranges. Two functions convert between edited time and recording time: <code>outputToSource()</code> and <code>sourceToOutput()</code>.</p></div></details>
+    <details><summary>Why do zooms stay on the right moment after a cut?<span class="tag">Why</span></summary><div class="a">
+      <p>Zooms are stored in recording time, not edited time. If you cut out the first minute, a zoom on a button click at 1:30 still sits on that click, now at 0:30 in the edit. Storing them in edited time would make every cut shift every zoom.</p></div></details>
+    <details><summary>How does a zoom animate?<span class="tag">How</span></summary><div class="a">
+      <p><code>zoomAt(project, t)</code> returns the scale and target at any moment. Each zoom eases in and out over 0.45 s (shortened for very short zooms) with a cubic ease. The screen is drawn cropped around the target and scaled up. Two zooms never overlap: Z inside a zoom opens it, and a new zoom stops where the next one starts.</p></div></details>
+    <details><summary>What does Shrink do?<span class="tag">How</span></summary><div class="a">
+      <p>While a zoom is pushing in, the camera bubble shrinks by the Shrink percentage, in step with the zoom's ease, so it covers less of what you zoomed to. At Shrink 0% the bubble keeps its size.</p></div></details>
+    <details><summary>How does speed work?<span class="tag">How</span></summary><div class="a">
+      <p>Each clip can play at 0.5×, 1×, 1.5×, 2× or 4×. A clip's length in the edit is <code>(end − start) / speed</code>. Playback and export set the video's <code>playbackRate</code>; Chrome keeps the voice's pitch.</p></div></details>
+    <details><summary>How do undo and autosave work?<span class="tag">How</span></summary><div class="a">
+      <p>Before each edit the whole project is saved as a JSON snapshot on an undo stack (up to 100). Undo swaps snapshots. A slider drag or trim counts as one step. 400 ms after the last change the project is written to IndexedDB and "Saved" flashes in the header.</p></div></details>
+    <details><summary>Why are the camera layouts what they are?<span class="tag">Why</span></summary><div class="a">
+      <p>Bubble and Circle for walkthroughs where the screen matters most; Split for talks where you matter as much as the screen (camera Left or Right, screen Fit or Fill, Width, Spacing); Camera only for intros; Screen only to hide yourself for a section. Cutout is designed but waiting on the segmentation model.</p></div></details>
+  </div>
+
+  <h3>Export</h3>
+  <div class="qa">
+    <details><summary>How is the video exported?<span class="tag">How</span></summary><div class="a">
+      <p>One renderer, <code>compose()</code>, draws every frame for both the preview and the export, so what you see is what you get. Export draws to a canvas at the chosen size, records it with <code>canvas.captureStream()</code> and <code>MediaRecorder</code>, and routes the sound through a Web Audio gain node for volume. The file is saved with <code>chrome.downloads</code>, which is what makes "Show in folder" possible.</p></div></details>
+    <details><summary>Why MP4 and WebM?<span class="tag">Why</span></summary><div class="a">
+      <p>MP4 (H.264 + AAC) plays everywhere and uploads to Slack, X and LinkedIn. WebM is the browser's native format and the fallback when MP4 recording isn't available. The export checks <code>MediaRecorder.isTypeSupported()</code> and picks the best match.</p></div></details>
+    <details><summary>Why does export take as long as the video?<span class="tag">Why</span></summary><div class="a">
+      <p>Recording a canvas plays it in real time. It was the fastest way to a correct export. The next step is WebCodecs (<code>VideoEncoder</code>) with an MP4 muxer, which encodes faster than real time and never drops frames.</p></div></details>
+    <details><summary>What were the hard export bugs?<span class="tag">How</span></summary><div class="a">
+      <p>WebM files from <code>MediaRecorder</code> report no duration, and they often end slightly before the measured length, so frame callbacks stopped and export hung. Fixes: read the real duration by seeking far past the end, end each clip on the <code>ended</code> event, and a 1.5 s watchdog that finishes a clip if time stops moving.</p></div></details>
+  </div>
+</section>
+
+<section id="users">
+  <span class="eyebrow">Who and why</span>
+  <h2>Users and scenarios</h2>
+  <div class="persona">
+    <article><h3>Priya records a product demo</h3><span class="who">Product manager · weekly release notes</span>
+      <ol><li>Popup → Video → Screen + camera</li><li>Shares one Chrome tab, 3 s countdown</li><li>Walks through the feature, pauses once to set up</li><li>In the Studio: cuts the pause, adds two zooms on the new buttons</li><li>Exports MP4 1080p, posts in Slack</li></ol></article>
+    <article><h3>Marco files a bug report</h3><span class="who">QA engineer · needs proof fast</span>
+      <ol><li>Popup → Video → Record screen, no countdown</li><li>Reproduces the bug in 20 seconds</li><li>Stop and edit → trims the start</li><li>Exports WebM 720p and attaches it to the ticket</li></ol></article>
+    <article><h3>Aisha explains a design</h3><span class="who">Designer · async review</span>
+      <ol><li>Records her Figma window with her camera</li><li>Picks Split, camera on the left</li><li>Saves the look as a style for next time</li><li>Exports 16:9 for the team channel</li></ol></article>
+    <article><h3>Leo makes a vertical clip</h3><span class="who">Creator · Shorts and Reels</span>
+      <ol><li>Records a quick tip</li><li>Applies the Social style (9:16, Sunset)</li><li>Speeds the slow typing part to 2×</li><li>Exports MP4 and uploads from his phone</li></ol></article>
+    <article><h3>Nina talks to camera</h3><span class="who">Team lead · weekly update</span>
+      <ol><li>Popup → Camera only</li><li>Records two minutes, restarts once</li><li>Raises the volume to 130%</li><li>Exports and shares the file</li></ol></article>
+  </div>
+  <h3>Edge cases we designed for</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Situation</th><th>What the user sees</th></tr></thead>
+    <tbody>
+      <tr><td>Cancels Chrome's share picker</td><td>"Recording didn't start: nothing was chosen to share." Start works again.</td></tr>
+      <tr><td>Camera or microphone blocked</td><td>A message saying how to allow it; recording without it still works.</td></tr>
+      <tr><td>Clicks Chrome's "Stop sharing" bar</td><td>The recording stops and opens in the Studio with everything so far.</td></tr>
+      <tr><td>Discard or Restart by mistake</td><td>Asked to confirm first; nothing is saved from a thrown-away take.</td></tr>
+      <tr><td>Opens a screen-only recording and wants their camera</td><td>Camera section says there's no camera and offers Record with camera.</td></tr>
+      <tr><td>Closes the tab mid-edit</td><td>Nothing lost: the edit is saved 400 ms after every change.</td></tr>
+      <tr><td>Follows an old link to a deleted recording</td><td>Lands on the Recordings library.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="flow">
+  <span class="eyebrow">Journey</span>
+  <h2>User flow</h2>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  P[Popup · Video tab] --> M{Mode}
+  M -->|Record screen| S[Recorder setup]
+  M -->|Screen + camera| S
+  M -->|Camera only| S
+  S --> K{Chrome share picker}
+  K -->|Cancel| E[Message on setup] --> S
+  K -->|Tab, window or screen| C[Countdown] --> R[Recording]
+  R -->|Pause / Resume| R
+  R -->|Discard / Restart| S
+  R -->|Stop and edit or Stop sharing| ST[Video Studio]
+  ST --> ED[Cut · zoom · layout · speed · look]
+  ED --> X[Export] --> F[File in Downloads]
+  P -->|Recordings| L[Library] --> ST
+</pre>
+  </div>
+  <div class="shots narrow">
+    <figure><img src="img/02-popup-video.png" alt="Popup Video tab with three record buttons" loading="lazy"><figcaption>Popup · Video tab</figcaption></figure>
+  </div>
+  <div class="shots">
+    <figure><img src="img/04-recorder-screen-camera.png" alt="Recorder setup with camera preview" loading="lazy"><figcaption>Recorder setup · Screen + camera</figcaption></figure>
+    <figure><img src="img/06-recorder-live.png" alt="Recorder while recording: clock and controls" loading="lazy"><figcaption>Recording</figcaption></figure>
+    <figure><img src="img/08-recorder-error.png" alt="Recorder setup showing the share-cancelled message" loading="lazy"><figcaption>Share cancelled</figcaption></figure>
+  </div>
+</section>
+
+<section id="design">
+  <span class="eyebrow">How it looks and why</span>
+  <h2>Design</h2>
+  <p>The Studio uses the GoFully design system (DS v2): Inter for interface text, the navy and sky brand colours, the shared tokens for colour, radius and spacing, and Hugeicons in the same 1.5 px stroke as the rest of the extension. Video added ten icons: video, screen, screen-camera, webcam, scissors, skip back, skip forward, pause, mic and speed.</p>
+  <h3>Anatomy of the Studio</h3>
+  <ul class="plain">
+    <li><b>Stage</b>: the live preview on a dotted canvas, drawn by the same renderer as the export.</li>
+    <li><b>Timeline dock</b>: three control clusters (edit tools, transport, add and timeline zoom), a gutter of track icons, the ruler, the clip lane with thumbnails and the zoom lane. Drag its top edge to make it 56–160 px tall.</li>
+    <li><b>Inspector</b>: saved styles, canvas, frame, camera, zoom and audio as one folding list. Export is pinned at its foot.</li>
+  </ul>
+  <h3>Interaction rules</h3>
+  <ul class="plain">
+    <li>Tools appear only when they apply: Delete grows out of Split once something is selected; Reset appears after the first cut; Fit after timeline zoom.</li>
+    <li>Selecting a zoom or a clip opens its page in the inspector; Escape or "Look" goes back.</li>
+    <li>Values are compact fields ("Padding 6%") that fill to show the level; drag across or use the arrow keys.</li>
+    <li>Hovering a background previews it on the stage without choosing it.</li>
+    <li>Export fills as a progress bar, offers Cancel on hover, flashes green when done and offers Show in folder.</li>
+    <li>Every action has a shortcut: Space, S, Z, Delete, ⌘Z, ⇧⌘Z, Home, End, arrows, ⌘= ⌘− ⌘0, ⌘I.</li>
+  </ul>
+  <div class="shots">
+    <figure><img src="img/11-studio-split.png" alt="Studio Split layout with camera beside the screen" loading="lazy"><figcaption>Split: camera Right, screen Fill</figcaption></figure>
+    <figure><img src="img/14-studio-zoom-page.png" alt="Studio zoom page with target pad" loading="lazy"><figcaption>Zoom page: target pad and amount; the bubble shrinks during the zoom</figcaption></figure>
+    <figure><img src="img/15-studio-clip-page.png" alt="Studio clip page with speed choices" loading="lazy"><figcaption>Clip page: speed</figcaption></figure>
+    <figure><img src="img/13-studio-vertical.png" alt="Studio with a 9:16 vertical canvas" loading="lazy"><figcaption>9:16 canvas for Shorts and Reels</figcaption></figure>
+    <figure><img src="img/18-studio-exporting.png" alt="Export button filled partway as a progress bar" loading="lazy"><figcaption>Exporting</figcaption></figure>
+    <figure><img src="img/23-library.png" alt="Recordings library grid" loading="lazy"><figcaption>Recordings library</figcaption></figure>
+  </div>
+  <p class="callout">All 23 screens, the user flow and the edge states are on the <a href="https://www.figma.com/design/zeyKL37Xux79zHgP0efRWR/Gofully?node-id=206-14388" target="_blank" rel="noopener">Video page in Figma</a>.</p>
+</section>
+
+<section id="architecture">
+  <span class="eyebrow">How the pieces fit</span>
+  <h2>Architecture</h2>
+  <div class="diagram">
+<pre class="mermaid">
+flowchart LR
+  subgraph Popup
+    PV[Video tab] -->|chrome.tabs.create| RL[recorder.html?mode&amp;mic&amp;sys&amp;cd]
+  end
+  subgraph Recorder[recorder.html]
+    GDM[getDisplayMedia] --> SR[MediaRecorder · screen + mixed audio]
+    GUM[getUserMedia] --> CR[MediaRecorder · camera]
+    PIP[Picture-in-Picture controls]
+  end
+  SR --> DB[(IndexedDB · gofully-video)]
+  CR --> DB
+  DB --> ST[studio.html]
+  subgraph Studio[studio.html]
+    PJ[Project JSON] --> CMP[compose · one renderer]
+    CMP --> PRE[Preview canvas]
+    CMP --> EXP[Export canvas → MediaRecorder]
+  end
+  EXP -->|chrome.downloads| DL[MP4 / WebM file]
+  PJ -->|autosave| DB
+</pre>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>File</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>src/popup/popup.html</code>, <code>popup.ts</code></td><td>Image / Video tabs, record buttons, options, opens the recorder or library</td></tr>
+      <tr><td><code>src/video/recorder.html</code>, <code>recorder.ts</code></td><td>Mode, devices, meter, preview, countdown, Picture-in-Picture controls, recording, saving</td></tr>
+      <tr><td><code>src/video/studio.html</code>, <code>studio.ts</code></td><td>Library and editor: playback, timeline, inspector, styles, export</td></tr>
+      <tr><td><code>src/video/compose.ts</code></td><td>Project model, backgrounds, canvas sizes, zoom easing, time mapping, the renderer</td></tr>
+      <tr><td><code>src/video/recordings-db.ts</code></td><td>IndexedDB storage, titles, time labels</td></tr>
+      <tr><td><code>src/ui/ds/icons.source.json</code> → <code>scripts/ds-build.mjs</code></td><td>Design-system icons, generated into <code>icons.ts</code></td></tr>
+      <tr><td><code>vite.config.ts</code>, <code>build.mjs</code></td><td>Bundle the pages, copy HTML, inline the icons</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="implementation">
+  <span class="eyebrow">The code that matters</span>
+  <h2>Implementation</h2>
+  <h3>The data model</h3>
+<pre class="code">interface Recording {            // one row in IndexedDB
+  id; createdAt; duration; width; height;
+  mode: "screen" | "screen-camera" | "camera";
+  title; screen: Blob | null; camera: Blob | null; hasAudio;
+  project?: Project;             // the Studio edit
+}
+
+interface Project {
+  canvas: "original" | "16:9" | "9:16" | "1:1" | "4:5";
+  background; padding; corners; shadow;
+  camera: { enabled; layout; corner; size; rounding; shape; shrink;
+            split: { side; screen: "fit" | "fill"; width; spacing } };
+  clips: { start; end; speed? }[];             // recording time
+  zooms: { id; start; end; scale; x; y }[];    // recording time
+  zoomEnabled; audio: { enabled; volume };
+  export: { format; quality; fps };
+}</pre>
+  <h3>Mapping edited time to recording time</h3>
+<pre class="code">const clipLength = (c) => (c.end - c.start) / (c.speed || 1);
+
+function outputToSource(p, out) {
+  let acc = 0;
+  for (const [i, c] of p.clips.entries()) {
+    const len = clipLength(c);
+    if (out &lt; acc + len || i === p.clips.length - 1)
+      return { t: Math.min(c.end, c.start + Math.max(0, out - acc) * (c.speed || 1)), clip: i };
+    acc += len;
+  }
+}</pre>
+  <h3>Recording two tracks with mixed sound</h3>
+<pre class="code">const ctx = new AudioContext(), dest = ctx.createMediaStreamDestination();
+for (const t of [...display.getAudioTracks(), ...mic.getAudioTracks()])
+  ctx.createMediaStreamSource(new MediaStream([t])).connect(dest);
+const screenRec = new MediaRecorder(new MediaStream([display.getVideoTracks()[0], dest.stream.getAudioTracks()[0]]));
+const camRec = new MediaRecorder(new MediaStream([camera.getVideoTracks()[0]]));
+screenRec.start(1000); camRec.start(1000);</pre>
+  <h3>Where settings live</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Setting</th><th>Stored in</th><th>Why there</th></tr></thead>
+    <tbody>
+      <tr><td>Recordings and edits</td><td>IndexedDB <code>gofully-video</code></td><td>Large blobs; survives restarts</td></tr>
+      <tr><td>Saved styles</td><td><code>chrome.storage.local</code> <code>gfVideoStyles</code></td><td>Shared by every extension page</td></tr>
+      <tr><td>Popup tab, recording options</td><td><code>chrome.storage.local</code></td><td>Read by the popup on open</td></tr>
+      <tr><td>Folded sections, timeline height</td><td><code>localStorage</code></td><td>A per-device view preference</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="testing">
+  <span class="eyebrow">How we know it works</span>
+  <h2>Testing</h2>
+  <p>Automated tests drive the real extension in Chromium with Chrome's fake camera, microphone and screen. Studio tests write test recordings straight into IndexedDB (blue screen footage, orange camera footage, a 440 Hz tone), so tests can check what the preview draws by reading pixel colours. Exported files are inspected with <code>ffprobe</code>.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Area</th><th>Tests</th></tr></thead>
+    <tbody>
+      <tr><td>Edit model, time mapping, sizes, zoom, time labels (unit)</td><td>60</td></tr>
+      <tr><td>Popup Video tab</td><td>28</td></tr>
+      <tr><td>Recorder: setup, recording, failures</td><td>40</td></tr>
+      <tr><td>Studio timeline and playback</td><td>60</td></tr>
+      <tr><td>Studio inspector and camera layouts</td><td>69</td></tr>
+      <tr><td>Zoom and clip pages</td><td>38</td></tr>
+      <tr><td>Export (files checked with ffprobe)</td><td>27</td></tr>
+      <tr><td>Library and saving</td><td>27</td></tr>
+      <tr><td>Accessibility, keyboard, robustness</td><td>24</td></tr>
+      <tr><td><b>Total automated</b> (plus 125 manual cases)</td><td><b>373</b> <span class="pill ok">all passing</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Bugs the tests caught</h3>
+  <ul class="plain">
+    <li>Time labels read 00:60.0 instead of 01:00.0.</li>
+    <li>Scrubbing froze the time and playhead until the video caught up.</li>
+    <li>Pressing Z inside a zoom stacked a second, unreachable zoom.</li>
+    <li>Space on a focused button played the video instead of pressing the button.</li>
+    <li>Home and End on a focused slider also moved the playhead.</li>
+    <li>The countdown could appear in the first recorded frame.</li>
+    <li>Screen-only recordings hid the Camera section with no hint how to add a camera.</li>
+  </ul>
+  <p class="muted">Run it with <code>node build.mjs</code> then <code>npm run test:video</code>. The full plan is in <code>docs/qa/video-test-plan.md</code>.</p>
+</section>
+
+<section id="decisions">
+  <span class="eyebrow">Choices and trade-offs</span>
+  <h2>Decisions log</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Decision</th><th>Chosen</th><th>Instead of</th><th>Because</th></tr></thead>
+    <tbody>
+      <tr><td>Where recording runs</td><td>Extension page</td><td>Popup or content script</td><td>Survives focus changes; standard APIs; no new permissions</td></tr>
+      <tr><td>Camera handling</td><td>Separate track</td><td>Composited at record time</td><td>Layouts can change after recording</td></tr>
+      <tr><td>Storage</td><td>IndexedDB on the device</td><td>Cloud upload</td><td>Privacy promise, no accounts, no cost</td></tr>
+      <tr><td>Renderer</td><td>One <code>compose()</code></td><td>Separate preview and export code</td><td>Preview always matches the file</td></tr>
+      <tr><td>Export engine (now)</td><td>Canvas + MediaRecorder</td><td>WebCodecs</td><td>Fastest correct path; WebCodecs is next</td></tr>
+      <tr><td>Zoom timing</td><td>Recording time</td><td>Edited time</td><td>Zooms stay on their moment through cuts</td></tr>
+      <tr><td>Inspector</td><td>One folding list + item pages</td><td>Tabs</td><td>Everything visible; short when features are off</td></tr>
+      <tr><td>Cutout</td><td>Deferred</td><td>Bundle MediaPipe now</td><td>~10 MB extension growth; decide separately</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="next">
+  <span class="eyebrow">Roadmap</span>
+  <h2>What's next</h2>
+  <ul class="plain">
+    <li><b>v1.3</b> floating start bar, crash-safe recording, faster export (WebCodecs), audio waveform, mic noise switches, translations, release.</li>
+    <li><b>v1.4</b> click tracking on browser tabs, auto zoom on clicks, click ripples, keystrokes, on-page draw and blur, camera layout changes over time, overlays.</li>
+    <li><b>v1.5</b> on-device captions, editing by transcript, filler-word removal, teleprompter.</li>
+    <li><b>v1.6</b> share presets and links to the user's own storage.</li>
+  </ul>
+  <figure><img src="img/22-studio-no-camera.png" alt="Studio for a screen-only recording with the Record with camera prompt" loading="lazy"><figcaption>Screen-only recording: the Camera section offers to record with a camera.</figcaption></figure>
+</section>
+</main>
+</div>

@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "GoFully - Skärmbild av hela sidan, OCR och redigerare",
+    "message": "GoFully - Skärmbild av hela sidan, skärminspelning och OCR",
     "description": "Extension name in the store and toolbar (max 75 characters)"
   },
   "shortName": {
@@ -8,7 +8,7 @@
     "description": "Short name"
   },
   "appDesc": {
-    "message": "Skärmbildsstudion som stannar på din enhet: hela sidan, maskering, mätning, OCR, markeringar och PDF. Gratis, inget konto.",
+    "message": "Skärmbilder och skärminspelningar som stannar på din enhet: hela sidan, videoredigerare, maskering, mätning, OCR och PDF. Gratis.",
     "description": "Store short description (max 132 characters)"
   }
 }

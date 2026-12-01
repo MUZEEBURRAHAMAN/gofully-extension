@@ -161,70 +161,111 @@ test.describe("28 - v1.2 capture tools", () => {
     expect(bad?.ok).toBe(false);
   });
 
-  test("TC-V12-006: Measure opens Gridray live design specs and measures element and spacing", async ({ context, extensionId }) => {
+  test("TC-V12-006: Measure shows an element's size, padding and margin, and the gap to a second element", async ({ context, extensionId }) => {
     const { page, helper } = await openFixture(context, extensionId);
     await startMode(helper, "measure-page");
     await page.bringToFront();
     await expect(page.locator("#gofully-measure")).toBeAttached({ timeout: 8000 });
     await expect(page.locator("#gofully-measure-bar")).toBeAttached();
 
-    // Holding Shift arms the cursor and dragging over #box (starts at 430, 70, 160 × 120)
-    // opens the Gridray spec portal
-    await page.keyboard.down("Shift");
-    await page.mouse.move(400, 40);
+    // #box: 120 × 80 content + 20 padding each side = 160 × 120, margin 30. Its box starts at (430, 70).
+    await page.mouse.move(500, 120);
+    const card = page.locator("#gofully-measure .info").first();
+    await expect(card.locator(".info-kind")).toHaveText("Box");
+    await expect(card.locator(".info-code")).toHaveText("#box");
+    await expect(card.locator(".info-size")).toHaveText("160 × 120 px");
+    await expect(card).toContainText("Padding20 px all round");
+    await expect(card).toContainText("Margin30 px all round");
+
+    // Keep #box, hover #box2 (left edge 650): gap = 650 − (430 + 160) = 60.
     await page.mouse.down();
-    await page.mouse.move(620, 220, { steps: 5 });
-
-    // Overlay is open with frame, grid pattern, and measured specs
-    await expect(page.locator("#gofully-measure")).toHaveClass(/sp-open/);
-    await expect(page.locator("#gofully-measure .sp-frame")).toBeVisible();
-    await expect(page.locator("#gofully-measure .sp-frame-size text")).toBeVisible();
-    await expect(page.locator("#gofully-measure .sp-frame-size text")).toContainText("×");
-
     await page.mouse.up();
-    await page.keyboard.up("Shift");
+    await page.mouse.move(700, 120);
+    await expect(page.locator("#gofully-measure .lab.gapl")).toContainText(["60 px"]);
 
-    // Escape closes overlay
-    await page.keyboard.press("Escape");
+    // A drag is a free ruler.
+    await page.mouse.move(100, 600);
+    await page.mouse.down();
+    await page.mouse.move(400, 600, { steps: 6 });
+    await expect(page.locator("#gofully-measure .lab.kept")).toContainText("300 px");
+    await page.mouse.up();
+
+    // The page did not receive the clicks (no navigation, no selection).
+    await page.keyboard.press("Escape"); // let go of the kept element
+    await page.keyboard.press("Escape"); // leave
     await expect(page.locator("#gofully-measure")).toHaveCount(0);
     await expect(page.locator("#gofully-measure-bar")).toHaveCount(0);
   });
 
-  test("TC-V12-006b: Measure grid check cycles 4/8/Off and Capture specs captures the open specs", async ({ context, extensionId }) => {
+  test("TC-V12-006b: Measure shows border and corners, grid check flags off-grid numbers, and Capture specs captures the tab", async ({ context, extensionId }) => {
     const { page, helper } = await openFixture(context, extensionId);
     await startMode(helper, "measure-page");
     await page.bringToFront();
     const bar = page.locator("#gofully-measure-bar");
     await expect(bar).toBeAttached({ timeout: 8000 });
     const grid = bar.locator('.seg[aria-label="Grid check"] button');
-    await expect(grid).toHaveCount(3);
+    await expect(grid).toHaveText(["4", "8", "Off"]);
     await expect(grid.nth(0)).toHaveAttribute("aria-pressed", "true");
 
-    // Capture before measuring only explains what to do
+    // Capture before hovering anything only explains what to do
     await bar.getByRole("button", { name: /Capture specs/ }).click();
-    await expect(bar.locator(".hint")).toContainText("Drag over any UI first");
+    await expect(bar.locator(".hint")).toContainText("Hover or click an element first");
 
-    await page.keyboard.down("Shift");
-    await page.mouse.move(400, 40);
-    await page.mouse.down();
-    await page.mouse.move(620, 220, { steps: 5 });
-    await page.mouse.up();
-    await page.keyboard.up("Shift");
-    await expect(page.locator("#gofully-measure")).toHaveClass(/sp-open/);
+    // #framed: 90 × 46 with a 3 px border and 12 px corners = 96 × 52
+    await page.mouse.move(860, 95);
+    const card = page.locator("#gofully-measure .info").first();
+    await expect(card.locator(".info-code")).toHaveText("#framed");
+    await expect(card.locator(".info-size")).toHaveText("96 × 52 px");
+    await expect(card).toContainText("Border3 px, solid #222222");
+    await expect(card).toContainText("Corners12 px");
 
-    // G cycles the grid; the buttons follow
+    // 4 px grid: 96 × 52 is on it. G moves to 8 px, where 52 is not.
+    await expect(card.locator(".info-size")).not.toHaveClass(/off/);
     await page.keyboard.press("g");
     await expect(grid.nth(1)).toHaveAttribute("aria-pressed", "true");
+    await page.mouse.move(861, 96);
+    await expect(page.locator("#gofully-measure .info").first().locator(".info-size")).toHaveClass(/off/);
     await grid.nth(2).click();
     await expect(grid.nth(2)).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("#gofully-measure .sp-pill.sp-off")).toHaveCount(0);
+    await page.mouse.move(862, 96);
+    await expect(page.locator("#gofully-measure .off")).toHaveCount(0);
     await grid.nth(0).click();
 
-    // S captures the tab with the specs on it, toolbar hidden for the shot
+    // S captures the tab with the measurements on it; the toolbar steps out of the shot and comes back
+    await page.mouse.move(860, 95);
     await page.keyboard.press("s");
     await expect(page.locator("#gofully-result-card-host")).toBeAttached({ timeout: 10000 });
-    await expect(bar).toBeAttached();
     await expect.poll(() => bar.evaluate((el) => getComputedStyle(el).visibility)).toBe("visible");
+  });
+
+  test("TC-V12-006c: Shift-drag gives area specs: every element's size, corners and the gaps between them", async ({ context, extensionId }) => {
+    const { page, helper } = await openFixture(context, extensionId);
+    await startMode(helper, "measure-page");
+    await page.bringToFront();
+    await expect(page.locator("#gofully-measure-bar")).toBeAttached({ timeout: 8000 });
+
+    // Frame #box (430–590), #box2 (650–750) and #framed (820–916) in one drag
+    await page.keyboard.down("Shift");
+    await page.mouse.move(380, 30);
+    await page.mouse.down();
+    await page.mouse.move(960, 210, { steps: 6 });
+    await expect(page.locator("#gofully-measure .area-frame")).toBeVisible();
+    await page.mouse.up();
+    await page.keyboard.up("Shift");
+
+    const m = page.locator("#gofully-measure");
+    await expect(m.locator(".lab.area-tag")).toContainText(/580 × 180 · \d+ elements/);
+    await expect(m.locator(".lab.size-tag")).toContainText(["160×120", "100×100", "96×52 · r12"]);
+    const gaps = await m.locator(".lab.gapl").allTextContents();
+    expect(gaps).toEqual(expect.arrayContaining(["60 px", "70 px"]));
+    await expect(page.locator("#gofully-measure-bar .hint")).toContainText("Area specs");
+    await page.screenshot({ path: "tests/results/measure/area-specs.png" });
+
+    // Esc lets go of the area, then leaves Measure
+    await page.keyboard.press("Escape");
+    await expect(m.locator(".area-frame")).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#gofully-measure")).toHaveCount(0);
   });
 
   test("TC-V12-007: Redact page hides private text and fields, keeps plain text, and covers text that arrives later", async ({ context, extensionId }) => {

@@ -1,0 +1,278 @@
+<title>GoFully Video Roadmap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, wide tables scroll inside their own frame; releases as a stacked timeline */
+:root {
+  --bg: #f7f8fa; --surface: #ffffff; --sunken: #eef1f5; --fg: #121620; --fg-2: #4a5263; --fg-3: #7a8294;
+  --line: #e1e5ec; --brand: #1f6feb; --brand-ink: #0f3e6e; --brand-tint: #e8f0fd;
+  --have: #1a7f4b; --have-bg: #e3f4ea; --part: #9a6200; --part-bg: #fbf0d9; --miss: #b4232c; --miss-bg: #fbe5e6;
+  --f-display: "Inter Tight", "Inter", system-ui, sans-serif; --f-body: "Inter", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1117; --surface: #161b24; --sunken: #1d2430; --fg: #e8ebf1; --fg-2: #aab2c2; --fg-3: #7f8899;
+  --line: #2a3240; --brand: #5b9bff; --brand-ink: #a9c9ff; --brand-tint: #1a2a44;
+  --have: #5fd394; --have-bg: #143024; --part: #f0bd5a; --part-bg: #33270f; --miss: #ff8087; --miss-bg: #3a1a1d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1117; --surface: #161b24; --sunken: #1d2430; --fg: #e8ebf1; --fg-2: #aab2c2; --fg-3: #7f8899;
+  --line: #2a3240; --brand: #5b9bff; --brand-ink: #a9c9ff; --brand-tint: #1a2a44;
+  --have: #5fd394; --have-bg: #143024; --part: #f0bd5a; --part-bg: #33270f; --miss: #ff8087; --miss-bg: #3a1a1d; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 15px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 48px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.1; }
+h2 { font-size: 24px; line-height: 1.25; }
+h3 { font-size: 17px; line-height: 1.35; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 600 12px/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+.lede { color: var(--fg-2); font-size: 17px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.muted { color: var(--fg-2); }
+.small { font-size: 13px; color: var(--fg-3); }
+code, .mono { font-family: var(--f-mono); font-size: .88em; }
+header.top { display: flex; flex-direction: column; gap: 14px; }
+.verdict { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.verdict div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.verdict b { font-family: var(--f-display); font-size: 15px; }
+.verdict span { color: var(--fg-2); font-size: 14px; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font: 600 12px/1.3 var(--f-body); letter-spacing: .04em; text-transform: uppercase; color: var(--fg-3); background: var(--sunken); position: sticky; top: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+td.gf { background: var(--brand-tint); }
+th.gf { color: var(--brand-ink); }
+.pill { display: inline-block; font: 600 11px/1 var(--f-body); padding: 4px 7px; border-radius: 99px; white-space: nowrap; }
+.y { color: var(--have); background: var(--have-bg); } .p { color: var(--part); background: var(--part-bg); } .n { color: var(--miss); background: var(--miss-bg); }
+.dash { color: var(--fg-3); }
+.gaps { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.gap { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.gap:last-child { border-bottom: 0; }
+.gap > * { min-width: 0; }
+.gap h3 { font-size: 15px; }
+.gap .lbl { display: block; font: 600 11px/1.4 var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 2px; }
+.gap p { font-size: 14px; }
+@media (max-width: 720px) { .gap { grid-template-columns: 1fr; gap: 8px; } }
+.keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 24px; padding: 0; margin: 0; list-style: none; }
+.keep li { padding-left: 18px; position: relative; font-size: 14px; color: var(--fg-2); }
+.keep li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--have); }
+.keep b { color: var(--fg); }
+.release { display: grid; grid-template-columns: 120px 1fr; gap: 20px; }
+.release > * { min-width: 0; }
+.rel-tag { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 16px; align-self: start; }
+.rel-tag .v { font: 700 26px/1 var(--f-display); color: var(--brand); }
+.rel-tag .t { font-size: 13px; color: var(--fg-2); }
+.rel-body { display: flex; flex-direction: column; gap: 12px; border-left: 2px solid var(--line); padding-left: 20px; }
+.rel-body > p { color: var(--fg-2); }
+.items { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.item:last-child { border-bottom: 0; }
+.item > * { min-width: 0; }
+.item h3 { font-size: 15px; }
+.item p { grid-column: 1 / -1; font-size: 14px; color: var(--fg-2); }
+.item .from { grid-column: 1 / -1; font-size: 12px; color: var(--fg-3); }
+.size { font: 500 11px/1 var(--f-mono); padding: 4px 6px; border-radius: 5px; background: var(--sunken); color: var(--fg-2); align-self: start; white-space: nowrap; }
+@media (max-width: 640px) { .release { grid-template-columns: 1fr; gap: 10px; } .rel-tag { position: static; flex-direction: row; align-items: baseline; gap: 10px; } .rel-body { border-left: 0; padding-left: 0; } }
+.decide { display: flex; flex-direction: column; gap: 10px; counter-reset: d; padding: 0; margin: 0; list-style: none; }
+.decide li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.decide b { font-family: var(--f-display); font-size: 15px; }
+.decide span { color: var(--fg-2); font-size: 14px; }
+.note { border: 1px solid var(--line); background: var(--sunken); border-radius: 10px; padding: 14px 16px; font-size: 14px; color: var(--fg-2); }
+.note b { color: var(--fg); }
+.status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.status-grid .col { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.st { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.st li { font-size: 14px; color: var(--fg-2); line-height: 1.5; }
+.st b { color: var(--fg); margin-right: 4px; }
+a { color: var(--brand); }
+a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">GoFully · video side · plan from 15 Nov 2026</span>
+    <h1>GoFully Video Roadmap</h1>
+    <p class="lede">Where the new recorder and Video Studio stand against Screendrop, Cap, Loom, Screen Studio, Tella, Descript, VEED, EchoWave and the heavyweight suites, and what to ship, in order, to compete.</p>
+    <div class="verdict">
+      <div><b>Recording basics: on par</b><span>Screen, screen + camera, camera only, mic, tab audio, pause, separate tracks. Same as Cap's extension.</span></div>
+      <div><b>Editing: one tier behind</b><span>We have trim, split, manual zoom, backgrounds and camera layouts. Leaders add auto zoom, cursor effects, speed, text, blur and captions.</span></div>
+      <div><b>Flow and polish: furthest behind</b><span>Three steps to start, no on-page bar, a single scrolling inspector, export runs in real time and recordings are not crash-safe.</span></div>
+    </div>
+  </header>
+
+  <section>
+    <span class="eyebrow">Status · 15 Nov 2026</span>
+    <h2>What we have, what's left</h2>
+    <p class="muted">Everything under "Built" works in the extension build and passed a full record, edit and export run. None of it is committed or released yet.</p>
+    <div class="status-grid">
+      <div class="col">
+        <h3><span class="pill y">Built</span></h3>
+        <ul class="st">
+          <li><b>Popup</b> Image and Video tabs; Record screen, Screen + camera, Camera only; mic, tab audio and countdown options</li>
+          <li><b>Recorder</b> camera and mic pickers with level meter, countdown, floating control window with camera, pause, restart, discard, stop and edit</li>
+          <li><b>Studio layout</b> stage, timeline dock, one inspector with Export pinned below</li>
+          <li><b>Inspector</b> saved styles strip, canvas sizes, frame with background hover preview, camera layouts, zoom and audio switches, folding remembered</li>
+          <li><b>Item pages</b> zoom with target pad and amount; clip with speed 0.5× to 4×</li>
+          <li><b>Timeline</b> trim, split, delete, undo and redo, Reset, timeline zoom and Fit, right-click menu, scrub readout, shortcuts</li>
+          <li><b>Export</b> MP4 or WebM, 720p to original, 30 or 60 fps, progress fill, cancel, Show in folder, download original</li>
+          <li><b>Library</b> recordings on this device with search and safe delete</li>
+          <li><b>Measure</b> grid check 4/8/off, Capture specs, Alt+Shift+M start</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3><span class="pill n">Left for v1.3</span></h3>
+        <ul class="st">
+          <li><b>Start bar</b> a single floating bar: pick source and inputs, then it turns into the recording controls. Replaces the setup tab</li>
+          <li><b>Crash-safe recording</b> save chunks as you record and offer recovery</li>
+          <li><b>Faster export</b> WebCodecs, faster than real time; current export plays the video through once</li>
+          <li><b>Audio waveform</b> on clips in the timeline</li>
+          <li><b>Mic cleanup</b> noise suppression and echo switches</li>
+          <li><b>Translations</b> new popup, recorder and Studio text in de, es, fr, pt_BR</li>
+          <li><b>Measure</b> border width in the spec card; Gridray licence check</li>
+          <li><b>Ship</b> commit, full test pass, store listing and screenshots, release</li>
+        </ul>
+        <h3 style="margin-top:8px"><span class="pill p">Later</span></h3>
+        <ul class="st">
+          <li><b>v1.4</b> click tracking, auto zoom, click ripples, keystrokes, on-page draw and blur, layout track, overlays</li>
+          <li><b>v1.5</b> on-device captions, edit by transcript, filler words, teleprompter</li>
+          <li><b>v1.6</b> share presets, bring-your-own-storage links</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Scorecard</span>
+    <h2>Feature by feature</h2>
+    <p class="muted">Sources: each product's public feature pages and listings, and the competitor table you shared. Loom and Screen Studio rows only list what those products are widely known for.</p>
+    <div class="tbl" role="region" aria-label="Feature comparison" tabindex="0">
+      <table>
+        <thead><tr><th>Capability</th><th class="gf">GoFully now</th><th>Screendrop</th><th>Cap</th><th>Loom</th><th>Screen Studio</th><th>Tella</th></tr></thead>
+        <tbody>
+          <tr><td>Screen, window, tab, camera-only</td><td class="gf"><span class="pill y">Have</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td></tr>
+          <tr><td>Start in one click from the toolbar</td><td class="gf"><span class="pill n">3 steps</span></td><td><span class="pill y">Picker bar</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td></tr>
+          <tr><td>Camera bubble on the page while recording</td><td class="gf"><span class="pill p">In PiP only</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td></tr>
+          <tr><td>Draw or blur on the page while recording</td><td class="gf"><span class="pill p">Redact mode exists, not wired to video</span></td><td><span class="dash">–</span></td><td><span class="pill y">Draw + blur</span></td><td><span class="pill y">Draw</span></td><td><span class="dash">–</span></td><td><span class="dash">–</span></td></tr>
+          <tr><td>Crash-safe recording and recovery</td><td class="gf"><span class="pill n">No</span></td><td><span class="pill y">Recovery</span></td><td><span class="pill y">Uploads as it records</span></td><td><span class="pill y">Yes</span></td><td><span class="dash">?</span></td><td><span class="pill y">Yes</span></td></tr>
+          <tr><td>Auto zoom on clicks</td><td class="gf"><span class="pill n">Manual zoom only</span></td><td><span class="pill y">Auto Zoom</span></td><td><span class="pill y">Auto + manual</span></td><td><span class="dash">–</span></td><td><span class="pill y">Signature</span></td><td><span class="pill y">Yes</span></td></tr>
+          <tr><td>Cursor smoothing, click ripples, idle hide</td><td class="gf"><span class="pill n">No</span></td><td><span class="pill y">Reconstructed cursor</span></td><td><span class="pill y">Full cursor config</span></td><td><span class="pill p">Click highlight</span></td><td><span class="pill y">Signature</span></td><td><span class="dash">–</span></td></tr>
+          <tr><td>Speed per clip</td><td class="gf"><span class="pill n">No</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td><td><span class="dash">–</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td></tr>
+          <tr><td>Camera layout changes over time</td><td class="gf"><span class="pill p">One layout per video</span></td><td><span class="pill y">Layout track</span></td><td><span class="pill y">Scene track</span></td><td><span class="dash">–</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Signature</span></td></tr>
+          <tr><td>Text, image and blur overlays on a timeline</td><td class="gf"><span class="pill n">No</span></td><td><span class="pill y">Text, image, blur, pixelate</span></td><td><span class="pill y">Text, image, masks, shapes</span></td><td><span class="dash">–</span></td><td><span class="pill p">Some</span></td><td><span class="pill p">Some</span></td></tr>
+          <tr><td>Keystroke captions</td><td class="gf"><span class="pill n">No</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Keyboard track</span></td><td><span class="dash">–</span></td><td><span class="pill y">Yes</span></td><td><span class="dash">–</span></td></tr>
+          <tr><td>Transcript, captions, edit by text</td><td class="gf"><span class="pill n">No</span></td><td><span class="pill y">On device</span></td><td><span class="pill y">Captions + filler words</span></td><td><span class="pill y">AI</span></td><td><span class="dash">–</span></td><td><span class="pill y">AI cleanup</span></td></tr>
+          <tr><td>Audio cleanup (noise, gain)</td><td class="gf"><span class="pill n">No</span></td><td><span class="pill y">Gain</span></td><td><span class="pill y">Noise, EQ, voice</span></td><td><span class="pill p">Some</span></td><td><span class="dash">–</span></td><td><span class="pill y">Yes</span></td></tr>
+          <tr><td>Saved style presets</td><td class="gf"><span class="pill n">No</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td><td><span class="dash">–</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">Yes</span></td></tr>
+          <tr><td>Fast export with progress, GIF</td><td class="gf"><span class="pill p">MP4/WebM, real time</span></td><td><span class="pill y">Yes</span></td><td><span class="pill y">GPU + GIF</span></td><td><span class="dash">n/a</span></td><td><span class="pill y">Presets</span></td><td><span class="pill y">Yes</span></td></tr>
+          <tr><td>Share link</td><td class="gf"><span class="pill n">No (on device)</span></td><td><span class="pill y">Your own Cloudflare</span></td><td><span class="pill y">Cloud or own S3</span></td><td><span class="pill y">Core</span></td><td><span class="pill p">Paid</span></td><td><span class="pill y">Yes</span></td></tr>
+          <tr><td>Free, no account, no watermark</td><td class="gf"><span class="pill y">Yes</span></td><td><span class="pill y">Free, macOS 26 only</span></td><td><span class="pill p">Free tier</span></td><td><span class="pill p">Limits</span></td><td><span class="pill n">$9–29/mo</span></td><td><span class="pill n">From $13/mo</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">UI and interaction</span>
+    <h2>Where we're behind competitors</h2>
+    <div class="gaps">
+      <div class="gap"><h3>Starting a recording</h3><p><span class="lbl">Screendrop</span>A floating picker bar: choose area, window or display, toggle camera and mic, countdown, go.</p><p><span class="lbl">GoFully</span>Popup, then a setup tab, then Start, then Chrome's picker. Make the popup buttons start right away and keep the setup tab for first run and device changes.</p></div>
+      <div class="gap"><h3>While recording</h3><p><span class="lbl">Screendrop / Cap</span>A small bar on the page with timer, pause, restart, delete, draw and blur, plus a draggable camera bubble.</p><p><span class="lbl">GoFully</span>A Picture-in-Picture window with camera, clock, pause and stop. Keep it, and add an on-page bar for the recorded tab with draw and blur using our existing annotation and Redact code.</p></div>
+      <div class="gap"><h3>Studio inspector</h3><p><span class="lbl">Screendrop</span>One short list: saved styles, canvas, frame, then each feature as a section whose switch folds its controls away. A zoom or clip clicked on the timeline opens its own page with a back link. Export stays pinned below.</p><p><span class="lbl">GoFully</span><b>Done on 15 Nov.</b> Short list with folding sections, remembered, saved styles strip, zoom page with a target pad, clip page with speed.</p></div>
+      <div class="gap"><h3>Timeline</h3><p><span class="lbl">Screendrop</span>A lane for each kind of item (clips, zoom, layout, text, redaction, image, audio), right-click "Add … at playhead", waveform, speed on clips.</p><p><span class="lbl">GoFully</span>Two lanes (clips and zoom), no waveform, no speed, no context menu.</p></div>
+      <div class="gap"><h3>Zoom</h3><p><span class="lbl">Screendrop</span>Auto Zoom, "Target pointer", a focus pad to place the zoom target, eased springs.</p><p><span class="lbl">GoFully</span>Manual blocks; click the preview to set focus. Add a focus pad, auto zoom from click data, and spring easing.</p></div>
+      <div class="gap"><h3>Look</h3><p><span class="lbl">Screendrop</span>Wallpapers, Unsplash backgrounds, saved style presets, camera cutout and beauty.</p><p><span class="lbl">GoFully</span>12 fixed backgrounds and sliders. Add your own image, a wallpaper pack and "Save style".</p></div>
+      <div class="gap"><h3>Export</h3><p><span class="lbl">Screendrop</span>Export sheet with presets, compression, live percent, reframing per aspect ratio.</p><p><span class="lbl">GoFully</span>Format, quality, fps, and the export takes as long as the video. Move to WebCodecs for faster-than-real-time, show a percent, add presets (X, LinkedIn, Slack, GIF).</p></div>
+      <div class="gap"><h3>Library</h3><p><span class="lbl">Screendrop</span>Searchable capture library with thumbnails and actions.</p><p><span class="lbl">GoFully</span>A grid with delete. Add search, rename, duplicate and storage used.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Keep and say louder</span>
+    <h2>What we have that they don't</h2>
+    <ul class="keep">
+      <li><b>Runs in Chrome on any OS.</b> Screendrop and Screen Studio are macOS only; Screendrop needs macOS 26.</li>
+      <li><b>No account, no upload, no watermark.</b> Loom, Tella and Screen Studio need accounts or plans.</li>
+      <li><b>Screenshots and video in one tool,</b> with the same studio feel for both.</li>
+      <li><b>Measure, Redact and full-page capture</b> already in the same extension.</li>
+      <li><b>Separate screen and camera tracks</b> from day one, like Screendrop and EchoWave.</li>
+      <li><b>No new permissions</b> needed for everything in v1.3 and v1.4 below.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">Plan</span>
+    <h2>What to ship, release by release</h2>
+    <p class="muted">v1.2.0 is already set aside for the text tool, editor shortcuts and Markdown export, so video starts at v1.3. Sizes: S is a day or two, M is under a week, L is one to two weeks.</p>
+
+    <div class="release">
+      <div class="rel-tag"><span class="v">v1.3</span><span class="t">Video launch: reliable and fast</span></div>
+      <div class="rel-body">
+        <p>Ship what is built, fix the flow, and make sure nobody loses a recording. Without these, every competitor beats us on first use.</p>
+        <div class="items">
+          <div class="item"><h3>Floating start bar</h3><span class="size">M</span><p>One floating bar picks the source and inputs, then turns into the recording controls. Popup buttons go straight to it with saved devices; the setup page goes away.</p><span class="from">Loom, Cap, Screendrop</span></div>
+          <div class="item"><h3>Crash-safe recording and recovery</h3><span class="size">M</span><p>Write MediaRecorder chunks to IndexedDB every second; on next open, offer "Recover recording". Also fixes memory use on long recordings.</p><span class="from">Screendrop recovery, Cap upload-while-recording</span></div>
+          <div class="item"><h3>Faster export with progress</h3><span class="size">L</span><p>Render frames with WebCodecs VideoEncoder and an MIT MP4 muxer, faster than real time, no dropped frames, with a percent bar. Keep the current path as fallback.</p><span class="from">Screen Studio, Cap, Screendrop</span></div>
+          <div class="item"><h3>New inspector and timeline</h3><span class="size">Done</span><p>Folding sections, saved styles, item pages, zoom target pad, right-click menu, timeline zoom, Export that fills as a progress bar. Still to add: audio waveform on clips.</p><span class="from">Inspired by Screendrop, Screen Studio</span></div>
+          <div class="item"><h3>Speed per clip and mic cleanup</h3><span class="size">Half done</span><p>Done: 0.5× to 4× on a selected clip, audio on/off and volume. Left: noise suppression and echo cancel switches (built into Chrome's mic).</p><span class="from">Screendrop, Cap, Tella</span></div>
+          <div class="item"><h3>Translations for all new text</h3><span class="size">S</span><p>Popup Video tab, recorder and Studio in de, es, fr, pt_BR like the rest of the extension.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="release">
+      <div class="rel-tag"><span class="v">v1.4</span><span class="t">Screen Studio polish</span></div>
+      <div class="rel-body">
+        <p>The features that make demos look produced. Click and key data come from the recorded tab, which our existing content scripts can already read.</p>
+        <div class="items">
+          <div class="item"><h3>Click and cursor tracking for tab recordings</h3><span class="size">M</span><p>Log clicks, cursor path and scroll from the recorded tab. Needs a spike to identify which tab the user picked in Chrome's dialog.</p><span class="from">Groundwork for the next three items</span></div>
+          <div class="item"><h3>Auto zoom on clicks</h3><span class="size">M</span><p>Generate zoom blocks from clicks, follow the cursor while zoomed, spring easing. Users edit them like manual zooms.</p><span class="from">Screen Studio, Cap, Screendrop</span></div>
+          <div class="item"><h3>Click ripples and cursor highlight</h3><span class="size">S</span><p>Drawn in the compositor from click data. Chrome cannot remove the real cursor from a capture, so full cursor replacement stays out of scope.</p><span class="from">Screen Studio, Camtasia, Loom</span></div>
+          <div class="item"><h3>Keystroke captions</h3><span class="size">S</span><p>Shortcut pills (⌘K, Enter) from the recorded tab, with typing in password fields always skipped.</p><span class="from">Screendrop, Cap</span></div>
+          <div class="item"><h3>On-page bar with draw and blur</h3><span class="size">M</span><p>Pause, stop, draw (reuse annotation tools), blur page areas (reuse Redact) and a draggable camera bubble on the recorded tab.</p><span class="from">Cap, Loom</span></div>
+          <div class="item"><h3>Layout track and clip transitions</h3><span class="size">M</span><p>Switch camera layout over time (full camera intro, bubble, split, hide), with crossfade between clips.</p><span class="from">Tella, Cap scenes, Screendrop</span></div>
+          <div class="item"><h3>Text, image and blur overlays</h3><span class="size">M</span><p>Timed text callouts with a few animations, logo or watermark, blur and pixelate boxes on their own lanes.</p><span class="from">Screendrop, Cap, Vmaker, EchoWave</span></div>
+          <div class="item"><h3>Style presets and custom backgrounds</h3><span class="size">S</span><p>Save the look (background, padding, corners, shadow, camera) and apply it to the next recording; upload your own background image.</p><span class="from">Screendrop, Screen Studio</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="release">
+      <div class="rel-tag"><span class="v">v1.5</span><span class="t">Captions and transcript, on device</span></div>
+      <div class="rel-body">
+        <p>The Descript and Loom AI layer, kept on the device to match our privacy story. Speech models are a one-time optional download.</p>
+        <div class="items">
+          <div class="item"><h3>Transcribe narration</h3><span class="size">L</span><p>Whisper in the browser (WebGPU, WASM fallback) after the user opts in to the model download. Word timings saved with the project.</p><span class="from">Screendrop, Cap, Descript</span></div>
+          <div class="item"><h3>Burned-in captions</h3><span class="size">M</span><p>Caption styles with word highlighting, position, size; export as SRT too.</p><span class="from">VEED, Cap, Screendrop</span></div>
+          <div class="item"><h3>Edit by transcript and remove filler words</h3><span class="size">L</span><p>Delete words in the transcript to cut the video; one button to drop "um", "uh" and long silences.</p><span class="from">Descript, Cap, Screendrop</span></div>
+          <div class="item"><h3>Auto title and chapters</h3><span class="size">S</span><p>Use Chrome's built-in on-device AI where available; hide the button where it isn't.</p><span class="from">Loom, Cap AI</span></div>
+          <div class="item"><h3>Teleprompter in the control window</h3><span class="size">S</span><p>Paste a script; it scrolls in the PiP window next to the camera.</p><span class="from">Screendrop</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="release">
+      <div class="rel-tag"><span class="v">v1.6</span><span class="t">Sharing, your way</span></div>
+      <div class="rel-body">
+        <p>Loom's core feature. Only build it after the decision below, because a hosted link changes the "stays on your device" promise.</p>
+        <div class="items">
+          <div class="item"><h3>Share presets without a server</h3><span class="size">S</span><p>Export sized for Slack, X, LinkedIn and email, compressed, then copied or downloaded in one click.</p><span class="from">CleanShot X, Screendrop</span></div>
+          <div class="item"><h3>Bring your own storage link</h3><span class="size">L</span><p>Upload to the user's own Cloudflare R2 or S3 bucket with a small player page; nothing goes through GoFully.</p><span class="from">Screendrop (Cloudflare), Cap (S3)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Your call</span>
+    <h2>Decisions before building</h2>
+    <ol class="decide">
+      <li><b>Share links or not.</b><span>Loom, Cap and Tella win on instant links. Our pitch is that nothing leaves the device. Bring-your-own storage keeps the promise; a GoFully cloud breaks it.</span></li>
+      <li><b>Tab recording permission.</b><span>Cap records tabs with the <code>tabCapture</code> permission, which is not in our locked list. Tab click tracking may work without it; if the spike fails, we either add it or limit auto zoom to tabs we can identify.</span></li>
+      <li><b>Model download for captions.</b><span>On-device transcription means a one-time download of roughly 40 to 150 MB. It should be opt-in and explained up front.</span></li>
+    </ol>
+    <p class="note"><b>How competitors are used.</b> Competitor products are references for features and interaction ideas only. GoFully's code, design and assets are its own; no competitor code or data is used.</p>
+  </section>
+</div>

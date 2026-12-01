@@ -30,3 +30,16 @@ demo-video/
 # Raw screenshots
 public/screenshot*
 
+
+# Launch video render scratch (scripts/launch-video)
+.video-work/
+
+# Release packages (built from source; uploaded to the stores, not kept in git)
+gofully-v*.zip
+
+# Third-party music and sound effects (Pixabay licence: no redistribution of the raw files)
+video/**/*.mp3
+video/**/*.m4a
+store-listing/video/*.m4a
+# Rendered launch videos (rebuild from video/launch-v2)
+store-listing/video/*.mp4

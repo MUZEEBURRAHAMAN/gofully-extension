@@ -26,6 +26,8 @@ export default defineConfig({
         welcome: resolve(__dirname, "src/welcome/welcome.ts"),
         review: resolve(__dirname, "src/review/review.ts"),
         guide: resolve(__dirname, "src/guide/guide.ts"),
+        recorder: resolve(__dirname, "src/video/recorder.ts"),
+        studio: resolve(__dirname, "src/video/studio.ts"),
       },
       output: {
         entryFileNames: "[name].js",

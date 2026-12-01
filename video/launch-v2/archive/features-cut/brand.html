@@ -1,0 +1,71 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <script src="assets/kit.js"></script>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
+    #brand-copy { position: absolute; left: 120px; top: 372px; width: 540px; color: #fff; }
+    #brand-copy .q { color: var(--sky); margin-bottom: 22px; }
+    #brand-copy .t { font-size: 72px; letter-spacing: -2.2px; }
+    /* The new system inside the selection the reveal left open: colour, type, type, shape. */
+    .brand-cell { position: absolute; left: 0; top: 0; width: 534px; height: 452px; border-radius: 36px; overflow: hidden; }
+    .brand-cap { position: absolute; left: 40px; bottom: 34px; font-size: 30px; font-weight: 600; letter-spacing: -0.3px; }
+    #brand-c1 { background: var(--sky); color: var(--navy); }
+    #brand-c1 .brand-big { position: absolute; left: 40px; top: 40px; font-size: 96px; font-weight: 700; letter-spacing: -3px; }
+    #brand-c1 .brand-hex { position: absolute; left: 40px; top: 156px; font-size: 34px; font-weight: 500; }
+    #brand-c1 .brand-chip { position: absolute; right: 40px; bottom: 34px; width: 120px; height: 120px; border-radius: 30px; background: var(--navy); }
+    #brand-c2 { background: #fff; color: var(--navy); }
+    #brand-c2 .brand-aa { position: absolute; left: 34px; top: -10px; font-size: 250px; font-weight: 600; letter-spacing: -10px; line-height: 1.1; }
+    #brand-c2 .brand-cap { color: var(--ink-2); }
+    #brand-c3 { background: var(--canvas); color: var(--navy); }
+    #brand-c3 .brand-aa { position: absolute; left: 40px; top: -30px; font-family: var(--serif); font-style: italic; font-size: 300px; line-height: 1.1; }
+    #brand-c3 .brand-cap { color: var(--ink-2); }
+    #brand-c4 { background: var(--navy-deep); color: #fff; }
+    .brand-ic { position: absolute; width: 112px; height: 112px; border-radius: 30px; background: rgba(106, 176, 255, 0.14); }
+    .brand-ic i { position: absolute; inset: 0; background: var(--sky); -webkit-mask: var(--m) center / 60px no-repeat; mask: var(--m) center / 60px no-repeat; }
+    #brand-selhost { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="brand" data-width="1920" data-height="1080">
+    <div id="brand-copy" class="clip" data-start="0" data-duration="3.715"><p class="q">New brand</p><h2 class="t">Built like a <em>studio</em></h2></div>
+    <div id="brand-cells" class="clip" data-start="0" data-duration="3.715" data-layout-allow-overlap>
+      <div id="brand-c1" class="brand-cell"><p class="brand-big">Sky</p><p class="brand-hex">#6AB0FF on Navy #014073</p><span class="brand-chip"></span></div>
+      <div id="brand-c2" class="brand-cell"><p class="brand-aa">Aa</p><p class="brand-cap">Inter, for everything you read</p></div>
+      <div id="brand-c3" class="brand-cell"><p class="brand-aa">Aa</p><p class="brand-cap">Instrument Serif, one word</p></div>
+      <div id="brand-c4" class="brand-cell">
+        <span class="brand-ic" style="left: 40px; top: 40px"><i style="--m: url(assets/icon-full-page.svg)"></i></span>
+        <span class="brand-ic" style="left: 172px; top: 40px"><i style="--m: url(assets/icon-region.svg)"></i></span>
+        <span class="brand-ic" style="left: 304px; top: 40px"><i style="--m: url(assets/icon-ruler.svg)"></i></span>
+        <span class="brand-ic" style="left: 40px; top: 172px"><i style="--m: url(assets/icon-blur.svg)"></i></span>
+        <span class="brand-ic" style="left: 172px; top: 172px"><i style="--m: url(assets/icon-text-ocr.svg)"></i></span>
+        <span class="brand-ic" style="left: 304px; top: 172px"><i style="--m: url(assets/icon-sparkles.svg)"></i></span>
+        <p class="brand-cap">Squircle corners, one icon set</p>
+      </div>
+    </div>
+    <div id="brand-selhost" class="clip" data-start="0" data-duration="3.715"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const B = GF.BEAT, $ = (q) => document.querySelector(q);
+      // The reveal's selection stays open over the right of the frame.
+      const s = GF.sel($("#brand-selhost"), 4, 22);
+      GF.selTo(tl, s, [748, 56, 1132, 968], 0, 0);
+
+      tl.fromTo("#brand-copy .q", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: GF.D.xs, ease: "power4.out" }, 0.1);
+      GF.blurIn(tl, $("#brand-copy .t"), 0.17);
+
+      // One cell a beat: each appears at 94 % and settles (the lockup frame's own move, Orbix R2).
+      const pos = [[772, 80], [1322, 80], [772, 548], [1322, 548]];
+      pos.forEach(([x, y], i) => {
+        tl.fromTo(`#brand-c${i + 1}`, { x: x + 16, y: y + 14, scale: 0.94, opacity: 0 }, { x, y, scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.25 + i * B);
+      });
+      tl.fromTo("#brand-c4 .brand-ic", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, stagger: 0.05, ease: "back.out(1.6)" }, 0.25 + 3 * B + 0.1);
+
+      // Out before the workspace: the cells blur away, the selection stays for the page to fill.
+      tl.to(".brand-cell", { opacity: 0, filter: "blur(10px)", duration: 0.2, stagger: 0.03, ease: "power3.in" }, 3.1);
+      GF.blurOut(tl, $("#brand-copy .t"), 3.25);
+      tl.to("#brand-copy .q", { opacity: 0, duration: 0.15 }, 3.25);
+
+      window.__timelines["brand"] = tl;
+    })();
+  </script>
+</template>

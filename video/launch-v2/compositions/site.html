@@ -1,0 +1,71 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <script src="assets/kit.js"></script>
+  <style>
+    /* Website, before (commit 8ebf73e, rebuilt locally) and after (gofully-extension.vercel.app), by scripts/launch-video/site-shots.mjs. */
+    #root { position: absolute; inset: 0; overflow: hidden; background: #faf9f7; }
+    #site-col { position: absolute; left: 0; top: 0; width: 700px; height: 1080px; background: var(--navy); transform-origin: 0 0; }
+    #site-q { position: absolute; left: 120px; top: 330px; color: var(--sky); }
+    #site-t { position: absolute; left: 120px; top: 372px; width: 540px; color: #fff; font-size: 72px; letter-spacing: -2.2px; }
+    #site-box { position: absolute; left: 750px; top: 190px; width: 1120px; height: 700px; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px -34px rgba(1, 64, 115, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.06); background: #fff; }
+    #site-old, #site-new { position: absolute; left: 0; top: 0; width: 1120px; height: 700px; }
+    #site-new { clip-path: inset(0 100% 0 0); }
+    /* The new site's first 3,600 px at the same scale as its hero, for the scroll. */
+    #site-tall { position: absolute; left: 0; top: 0; width: 1120px; height: 2800px; }
+    .site-label { position: absolute; left: 774px; top: 214px; padding: 8px 16px; border-radius: 12px; font-size: 28px; font-weight: 600; white-space: nowrap; }
+    #site-lb { background: #e3e2de; color: #1a1a19; }
+    #site-la { background: var(--navy); color: #fff; }
+    #site-wipe { position: absolute; left: 0; top: 168px; width: 6px; height: 744px; }
+    #site-wipe i { position: absolute; left: 0; top: 0; width: 6px; height: 100%; background: var(--sky); }
+    #site-wipe b { position: absolute; left: -11px; width: 28px; height: 28px; border-radius: 30%; background: #fff; border: 5px solid var(--sky); }
+    #site-url { position: absolute; left: 750px; top: 916px; width: 1120px; text-align: center; font-size: 28px; font-weight: 500; color: var(--ink-2); }
+  </style>
+  <div id="root" data-composition-id="site" data-width="1920" data-height="1080">
+    <div id="site-stage" class="clip" data-start="0" data-duration="7.5" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="site-box">
+        <img id="site-old" src="assets/rebrand/site-old-hero.webp" alt="GoFully website before the rebrand" />
+        <img id="site-tall" src="assets/rebrand/site-new-tall.webp" alt="GoFully website after the rebrand" />
+        <img id="site-new" src="assets/rebrand/site-new-hero.webp" alt="" />
+      </div>
+      <div id="site-wipe"><i></i><b style="top: -14px"></b><b style="bottom: -14px"></b></div>
+      <span id="site-lb" class="site-label">Before</span>
+      <span id="site-la" class="site-label">After</span>
+      <p id="site-url">gofully-extension.vercel.app</p>
+    </div>
+    <div id="site-col" class="clip" data-start="0" data-duration="7.5"></div>
+    <p id="site-q" class="q clip" data-start="0" data-duration="7.5">Website</p>
+    <h2 id="site-t" class="t clip" data-start="0" data-duration="7.5">A new home on the <em>web</em></h2>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q);
+      gsap.set("#site-tall, #site-la, #site-wipe", { opacity: 0 });
+      tl.fromTo("#site-box", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 0);
+      tl.fromTo("#site-q", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: GF.D.xs, ease: "power4.out" }, 0.05);
+      GF.blurIn(tl, $("#site-t"), 0.12);
+      tl.fromTo("#site-url", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
+
+      // The selection edge wipes the old homepage into the new one.
+      const w0 = 0.7, wd = 1.1;
+      tl.set("#site-wipe", { x: 747, opacity: 1 }, w0 - 0.01);
+      tl.to("#site-wipe", { x: 1867, duration: wd, ease: "power2.inOut" }, w0);
+      tl.fromTo("#site-new", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: wd, ease: "power2.inOut" }, w0);
+      tl.to("#site-lb", { opacity: 0, duration: 0.15 }, w0 + 0.05);
+      tl.to("#site-la", { opacity: 1, duration: 0.2 }, w0 + wd - 0.1);
+      tl.to("#site-wipe", { opacity: 0, duration: 0.2 }, w0 + wd);
+
+      // Then down the new site: the tall capture takes over at the same scale and the page scrolls.
+      tl.set("#site-tall", { opacity: 1 }, 2.2);
+      tl.set("#site-new, #site-old", { opacity: 0 }, 2.21);
+      tl.to("#site-la", { opacity: 0, duration: 0.2 }, 2.3);
+      tl.to("#site-tall", { y: -2100, duration: 4.4, ease: "power2.inOut" }, 2.4);
+
+      // Navy floods out from the column into the end card.
+      GF.blurOut(tl, $("#site-t"), 7.0);
+      tl.to("#site-q", { opacity: 0, duration: 0.15 }, 7.0);
+      tl.to("#site-col", { scaleX: 2.8, duration: 0.42, ease: "power2.inOut" }, 7.05);
+      window.__timelines["site"] = tl;
+    })();
+  </script>
+</template>

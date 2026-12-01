@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "GoFully - Captură de ecran pentru toată pagina, OCR și editor",
+    "message": "GoFully - Captură pagină întreagă, înregistrare ecran și OCR",
     "description": "Extension name in the store and toolbar (max 75 characters)"
   },
   "shortName": {
@@ -8,7 +8,7 @@
     "description": "Short name"
   },
   "appDesc": {
-    "message": "Studioul de capturi de ecran care rămâne pe dispozitivul tău: pagina întreagă, ascundere, măsurare, OCR, adnotări și PDF. Gratuit.",
+    "message": "Capturi și înregistrări de ecran pe dispozitivul tău: pagina întreagă, editor video, ascundere, măsurare, OCR și PDF. Gratuit.",
     "description": "Store short description (max 132 characters)"
   }
 }

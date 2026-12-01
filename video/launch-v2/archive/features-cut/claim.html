@@ -1,0 +1,66 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <script src="assets/kit.js"></script>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
+    #claim-venn { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #claim-venn circle.ring { fill: none; stroke: var(--sky); stroke-width: 3; }
+    .claim-label { position: absolute; left: 0; top: 0; width: 300px; text-align: center; color: #fff; font-size: 36px; font-weight: 600; letter-spacing: -0.4px; }
+    #claim-line { position: absolute; left: 0; top: 742px; width: 1920px; text-align: center; color: #fff; }
+    #claim-line .t { font-size: 76px; }
+    #claim-dot { position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; corner-shape: round; background: var(--sky); }
+  </style>
+  <div data-hf-id="hf-dc55" id="root" data-composition-id="claim" data-width="1920" data-height="1080">
+    <!-- Orbix R2, our values: three rings meet, and GoFully is where all three overlap. -->
+    <svg data-hf-id="hf-zymg" id="claim-venn" class="clip" data-start="0" data-duration="3.715" viewBox="0 0 1920 1080" data-layout-allow-overflow>
+      <defs data-hf-id="hf-mh0t">
+        <clipPath data-hf-id="hf-kgew" id="claim-ca"><circle data-hf-id="hf-363p" id="claim-ka" cx="0" cy="0" r="150" /></clipPath>
+        <clipPath data-hf-id="hf-r3i4" id="claim-cb" clip-path="url(#claim-ca)"><circle data-hf-id="hf-4mra" id="claim-kb" cx="0" cy="0" r="150" /></clipPath>
+      </defs>
+      <g data-hf-id="hf-nlvn" clip-path="url(#claim-cb)"><circle data-hf-id="hf-nj48" id="claim-lens" cx="0" cy="0" r="150" fill="#fff" /></g>
+      <circle data-hf-id="hf-nbf8" id="claim-r1" class="ring" cx="0" cy="0" r="150" pathLength="1" />
+      <circle data-hf-id="hf-sl6l" id="claim-r2" class="ring" cx="0" cy="0" r="150" pathLength="1" />
+      <circle data-hf-id="hf-kyea" id="claim-r3" class="ring" cx="0" cy="0" r="150" pathLength="1" />
+    </svg>
+    <div data-hf-id="hf-ckis" id="claim-labels" class="clip" data-start="0" data-duration="3.715">
+      <p data-hf-id="hf-ttog" id="claim-l1" class="claim-label">Capture</p>
+      <p data-hf-id="hf-joj9" id="claim-l2" class="claim-label">Edit</p>
+      <p data-hf-id="hf-hgrn" id="claim-l3" class="claim-label">Private</p>
+    </div>
+    <div data-hf-id="hf-f39j" id="claim-line" class="clip" data-start="0" data-duration="3.715"><h2 data-hf-id="hf-c6co" class="t">No account. No uploads. <em data-hf-id="hf-2kw1">Free.</em></h2></div>
+    <div data-hf-id="hf-ec0e" id="claim-dot" class="clip" data-start="0" data-duration="3.715"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const B = GF.BEAT, Y = 420;
+      const xs = [630, 960, 1290], meet = [850, 960, 1070];
+      // Rings draw in, a third of a beat apart (stroke 0 → 360°, 0.4 s ease-in-out).
+      [1, 2, 3].forEach((n, i) => {
+        tl.set(`#claim-r${n}`, { attr: { cx: xs[i], cy: Y } }, 0);
+        tl.fromTo(`#claim-r${n}`, { strokeDasharray: "0 1" }, { strokeDasharray: "1 0", duration: 0.4, ease: "power2.inOut" }, 0.2 + i * 0.15);
+        tl.fromTo(`#claim-l${n}`, { x: xs[i] - 150, y: Y - 24, opacity: 0, filter: "blur(6px)" }, { x: xs[i] - 150, y: Y - 24, opacity: 1, filter: "blur(0px)", duration: GF.D.xs }, 0.35 + i * 0.15);
+      });
+      GF.blurIn(tl, document.querySelector("#claim-line .t"), 0.75);
+
+      // They slide together on the beat; the shared lens fills white.
+      [1, 2, 3].forEach((n, i) => {
+        tl.to(`#claim-r${n}`, { attr: { cx: meet[i] }, duration: 0.45, ease: "expo.out" }, 3 * B);
+        tl.to(`#claim-l${n}`, { opacity: 0, filter: "blur(6px)", duration: 0.15 }, 3 * B);
+      });
+      tl.set("#claim-ka", { attr: { cx: meet[0], cy: Y } }, 0);
+      tl.set("#claim-kb", { attr: { cx: meet[1], cy: Y } }, 0);
+      tl.set("#claim-lens", { attr: { cx: meet[2], cy: Y } }, 0);
+      tl.fromTo("#claim-lens", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 3 * B + 0.4);
+
+      // Everything folds into the dot at the centre, which the end card turns into the mark.
+      GF.blurOut(tl, document.querySelector("#claim-line .t"), 3.15);
+      tl.to("#claim-venn", { scale: 0, transformOrigin: "960px 420px", duration: 0.35, ease: "power3.in" }, 3.2);
+      tl.set("#claim-dot", { x: 960 }, 0);
+      tl.fromTo("#claim-dot", { scale: 0 }, { scale: 1, duration: 0.2, ease: "back.out(2)" }, 3.45);
+      tl.fromTo("#claim-dot", { y: Y }, { y: 540, duration: 0.25, ease: "power2.inOut" }, 3.46);
+
+      window.__timelines["claim"] = tl;
+    })();
+  </script>
+</template>

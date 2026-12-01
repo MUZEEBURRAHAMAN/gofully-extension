@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New recording · GoFully</title>
+  <script src="ds/chrome-stub.js"></script>
+  <link rel="stylesheet" href="ds/tokens.css">
+  <link rel="stylesheet" href="ds/components.css">
+  <style>
+    html, body { margin: 0; min-height: 100%; }
+    body { min-height: 100vh; display: flex; flex-direction: column; background: var(--gf-bg-canvas); }
+    .top { display: flex; align-items: center; gap: var(--gf-s-2); padding: var(--gf-s-3) var(--gf-s-5); border-bottom: 1px solid var(--gf-border); background: var(--gf-bg-surface); }
+    .top img { width: 24px; height: 24px; }
+    .top .sp { flex: 1; }
+    main { flex: 1; display: grid; place-items: center; padding: var(--gf-s-6) var(--gf-s-4); }
+    .panel { width: min(560px, 100%); display: flex; flex-direction: column; gap: var(--gf-s-4); padding: var(--gf-s-6); border: 1px solid var(--gf-border); border-radius: var(--gf-r-xl); background: var(--gf-bg-surface); box-shadow: var(--gf-shadow-sm); }
+    .panel h1 { margin: 0; }
+    .panel > p { margin: -8px 0 0; color: var(--gf-text-2); }
+    .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gf-s-2); }
+    .mode { display: flex; flex-direction: column; align-items: center; gap: var(--gf-s-2); padding: var(--gf-s-4) var(--gf-s-2); border: 1px solid var(--gf-border); border-radius: var(--gf-r-lg); background: var(--gf-bg-surface); color: var(--gf-text-2); font: inherit; cursor: pointer; }
+    .mode:hover { border-color: var(--gf-border-strong); }
+    .mode[aria-pressed="true"] { border-color: var(--gf-brand); box-shadow: 0 0 0 3px var(--gf-accent-tint); color: var(--gf-text); }
+    .mode .gf-icon { color: var(--gf-brand); }
+    .row { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: var(--gf-s-3); }
+    .row label { color: var(--gf-text-2); }
+    .preview { position: relative; aspect-ratio: 16 / 9; border-radius: var(--gf-r-lg); overflow: hidden; background: #0a0a0a; display: none; }
+    .preview.on { display: block; }
+    /* Short windows: keep the whole setup card on screen without scrolling */
+    @media (max-height: 960px) {
+      main { padding-block: var(--gf-s-3); }
+      .panel { padding: var(--gf-s-4) var(--gf-s-5); gap: var(--gf-s-3); }
+      .setup > div { gap: var(--gf-s-3) !important; }
+      .preview { width: min(100%, calc(20vh * 16 / 9)); align-self: center; }
+      .mode { padding-block: var(--gf-s-2); flex-direction: row; justify-content: center; }
+      #meterRow { margin-top: calc(-1 * var(--gf-s-2)); }
+      .note { font-size: 12px; }
+    }
+    .preview video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    .meter { height: 6px; border-radius: 3px; background: var(--gf-bg-sunken); overflow: hidden; }
+    .meter i { display: block; height: 100%; width: 100%; background: var(--gf-success); transform: scaleX(0); transform-origin: left; transition: transform .08s; }
+    .switch { display: flex; align-items: center; gap: var(--gf-s-2); color: var(--gf-text); }
+    .note { margin: 0; color: var(--gf-text-3); }
+    .start { height: 44px; font-size: 15px; }
+    .start .dot { width: 10px; height: 10px; border-radius: 50%; corner-shape: round; background: #ff4d4f; }
+    /* While recording */
+    .live { display: none; flex-direction: column; align-items: center; gap: var(--gf-s-4); text-align: center; }
+    body.recording .setup { display: none; }
+    body.recording .live { display: flex; }
+    .clock { font: 600 48px/1 var(--gf-font-sans); font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+    .state { display: inline-flex; align-items: center; gap: 8px; color: var(--gf-text-2); }
+    .state i { width: 10px; height: 10px; border-radius: 50%; corner-shape: round; background: #ff4d4f; animation: blink 1.2s steps(2) infinite; }
+    body.paused .state i { animation: none; background: var(--gf-text-3); }
+    @keyframes blink { 50% { opacity: .25; } }
+    .live .acts { display: flex; gap: var(--gf-s-2); flex-wrap: wrap; justify-content: center; }
+    /* Page tools and the tracking note only apply to tab recordings. */
+    .live .tools, #trackNote { display: none; }
+    body.tracking .live .tools { display: flex; }
+    body.tracking #trackNote { display: block; color: var(--gf-text-3); margin: 0; }
+    body.bar #trackNote { display: none; }
+    .live .tools .gf-btn[aria-pressed="true"] { background: var(--gf-accent-tint); color: var(--gf-brand); }
+    .count { position: fixed; inset: 0; display: none; place-items: center; background: rgba(10, 10, 10, .55); color: #fff; font: 700 120px/1 var(--gf-font-sans); z-index: 5; }
+    .count.on { display: grid; }
+    .cleanups { display: flex; flex-wrap: wrap; gap: var(--gf-s-2) var(--gf-s-4); }
+    .recover { display: none; align-items: center; gap: var(--gf-s-3); flex-wrap: wrap; }
+    .recover.on { display: flex; }
+    .recover #recoverText { flex: 1; min-width: 200px; }
+    .recover-acts { display: flex; gap: var(--gf-s-2); }
+    /* Start bar: the same recorder in a small floating window opened from the popup */
+    body.bar .top { display: none; }
+    body.bar main { padding: var(--gf-s-3); place-items: start stretch; }
+    body.bar .panel { width: 100%; padding: var(--gf-s-3); border: 0; box-shadow: none; gap: var(--gf-s-3); background: transparent; }
+    body.bar .panel > .setup > div { gap: var(--gf-s-3) !important; }
+    body.bar .panel h1 { font-size: 15px; }
+    body.bar .panel > .setup p.gf-t-body { display: none; }
+    body.bar .modes .mode { flex-direction: column !important; gap: 4px; padding: var(--gf-s-2) 4px !important; font-size: 12px; }
+    body.bar .modes .mode .gf-t-body-medium { font-size: 12px; white-space: nowrap; }
+    body.bar .row { grid-template-columns: 96px 1fr; }
+    body.bar .preview { width: min(100%, 260px) !important; align-self: center; }
+    body.bar .note { font-size: 11px; }
+    body.bar.recording main { padding: var(--gf-s-2); }
+    body.bar .live { gap: var(--gf-s-2); flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    body.bar .live .clock { font-size: 22px; letter-spacing: 0; }
+    body.bar .live .acts { flex-wrap: nowrap; gap: 6px; }
+    body.bar .live .acts .gf-btn { height: 32px; padding-inline: 10px; font-size: 12px; }
+    body.bar .live .note { display: none; }
+    .err { display: none; }
+    .err.on { display: flex; }
+  </style>
+</head>
+<body class="gf">
+<header class="top">
+  <img src="assets/gofully-symbol.png" alt="">
+  <span class="gf-t-heading">GoFully</span>
+  <span class="sp"></span>
+  <a class="gf-btn gf-btn--ghost gf-btn--md" id="libraryLink" href="studio.html">Recordings</a>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="setup">
+      <div style="display:flex;flex-direction:column;gap:var(--gf-s-4)">
+        <div class="gf-banner gf-banner--warning recover" id="recoverBar" role="status"><span id="recoverText"></span><span class="recover-acts"><button class="gf-btn gf-btn--primary gf-btn--md" id="recoverBtn" type="button">Recover</button><button class="gf-btn gf-btn--ghost gf-btn--md" id="recoverDiscardBtn" type="button">Discard</button></span></div>
+        <h1 class="gf-t-title">New recording</h1>
+        <p class="gf-t-body">Everything is recorded and edited on your device.</p>
+        <div class="modes" role="group" aria-label="What to record">
+          <button class="mode" type="button" data-mode="screen" aria-pressed="true"><i class="gf-icon" data-icon="screen" data-size="22"></i><span class="gf-t-body-medium">Screen</span></button>
+          <button class="mode" type="button" data-mode="screen-camera" aria-pressed="false"><i class="gf-icon" data-icon="screen-camera" data-size="22"></i><span class="gf-t-body-medium">Screen + camera</span></button>
+          <button class="mode" type="button" data-mode="camera" aria-pressed="false"><i class="gf-icon" data-icon="webcam" data-size="22"></i><span class="gf-t-body-medium">Camera</span></button>
+        </div>
+        <div class="preview" id="camPreview"><video id="camVideo" muted playsinline></video></div>
+        <div class="row" id="camRow"><label for="camSelect">Camera</label><select class="gf-select" id="camSelect"></select></div>
+        <div class="row"><label for="micSelect">Microphone</label><select class="gf-select" id="micSelect"><option value="">No microphone</option></select></div>
+        <div class="row" id="meterRow"><span></span><div class="meter" aria-hidden="true"><i id="meterFill"></i></div></div>
+        <div class="row" id="cleanRow"><span class="gf-t-body" style="color:var(--gf-text-2)">Mic cleanup</span><div class="cleanups"><label class="switch"><input class="gf-check" type="checkbox" id="micNs" checked> <span>Noise suppression</span></label><label class="switch"><input class="gf-check" type="checkbox" id="micEc" checked> <span>Echo cancellation</span></label></div></div>
+        <div class="row" id="sysRow"><span class="gf-t-body" style="color:var(--gf-text-2)">Sound</span><label class="switch"><input class="gf-check" type="checkbox" id="sysAudio" checked> <span>Tab and system audio</span></label></div>
+        <div class="row"><label for="countdown">Countdown</label><select class="gf-select" id="countdown"><option value="0">Off</option><option value="3" selected>3 s</option><option value="5">5 s</option></select></div>
+        <div class="gf-banner gf-banner--error err" id="err" role="alert"><span id="errMsg"></span></div>
+        <button class="gf-btn gf-btn--primary gf-btn--md gf-btn--block start" id="startBtn" type="button"><span class="dot"></span><span>Start recording</span></button>
+        <p class="note gf-t-small" id="startNote">Chrome asks what to share: a tab, a window or your whole screen. Stop from the small control window or Chrome's "Stop sharing" bar.</p>
+      </div>
+    </div>
+
+    <div class="live" aria-live="polite">
+      <span class="state"><i></i><span id="stateText">Recording</span></span>
+      <div class="clock" id="clock">00:00</div>
+      <div class="acts">
+        <button class="gf-btn gf-btn--secondary gf-btn--md" id="pauseBtn" type="button">Pause</button>
+        <button class="gf-btn gf-btn--secondary gf-btn--md" id="restartBtn" type="button">Restart</button>
+        <button class="gf-btn gf-btn--danger gf-btn--md" id="discardBtn" type="button">Discard</button>
+        <button class="gf-btn gf-btn--primary gf-btn--md" id="stopBtn" type="button">Stop and edit</button>
+      </div>
+      <div class="acts tools" id="pageTools">
+        <button class="gf-btn gf-btn--secondary gf-btn--md" id="drawBtn" type="button" title="Draw on the recorded tab">Draw on page</button>
+        <button class="gf-btn gf-btn--secondary gf-btn--md" id="blurBtn" type="button" title="Hide private text on the recorded tab">Blur on page</button>
+      </div>
+      <p class="track-note gf-t-small" id="trackNote">Clicks and shortcuts in the tab are tracked for the Studio. Typing is never recorded.</p>
+      <p class="note gf-t-small">You can leave this tab. The recording keeps going until you stop it.</p>
+    </div>
+  </section>
+</main>
+<div class="count" id="count" aria-live="assertive"></div>
+<script src="recorder.ts" type="module"></script>
+</body>
+</html>

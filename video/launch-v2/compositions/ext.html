@@ -1,0 +1,86 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <script src="assets/kit.js"></script>
+  <style>
+    /* Extension UI, before (v1.1.2, gofully-v1.1.2.zip) and after (today's dist/), both rendered by scripts/launch-video/ui-pages.mjs. */
+    #root { position: absolute; inset: 0; overflow: hidden; background: #faf9f7; }
+    #ext-col { position: absolute; left: 0; top: 0; width: 700px; height: 1080px; background: var(--navy); }
+    #ext-q { position: absolute; left: 120px; top: 330px; color: var(--sky); }
+    .ext-t { position: absolute; left: 120px; top: 372px; width: 540px; color: #fff; font-size: 72px; letter-spacing: -2.2px; }
+    .ext-box { position: absolute; left: 750px; top: 172px; width: 1120px; height: 735px; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px -34px rgba(1, 64, 115, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.06); background: #fff; }
+    .ext-box img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+    .ext-new { clip-path: inset(0 100% 0 0); }
+    .ext-pop { position: absolute; top: 0; left: 0; width: 500px; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 70px -34px rgba(1, 64, 115, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.06); background: #fff; }
+    .ext-pop img { display: block; width: 100%; }
+    .ext-label { position: absolute; left: 0; top: 0; padding: 8px 16px; border-radius: 12px; font-size: 28px; font-weight: 600; letter-spacing: -0.2px; white-space: nowrap; }
+    .ext-before { background: #e3e2de; color: #1a1a19; }
+    .ext-after { background: var(--navy); color: #fff; }
+    /* The wipe is the selection's edge: a sky line with a handle at each end. */
+    #ext-wipe { position: absolute; left: 0; top: 150px; width: 6px; height: 779px; }
+    #ext-wipe i { position: absolute; left: 0; top: 0; width: 6px; height: 100%; background: var(--sky); }
+    #ext-wipe b { position: absolute; left: -11px; width: 28px; height: 28px; border-radius: 30%; background: #fff; border: 5px solid var(--sky); }
+  </style>
+  <div id="root" data-composition-id="ext" data-width="1920" data-height="1080">
+    <div id="ext-stage" class="clip" data-start="0" data-duration="14" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="ext-pop-old" class="ext-pop"><img src="assets/rebrand/old-popup.webp" alt="Popup, v1.1.2" /></div>
+      <div id="ext-pop-new" class="ext-pop"><img src="assets/rebrand/new-popup.webp" alt="Popup, today" /></div>
+      <div id="ext-b1" class="ext-box"><img src="assets/rebrand/old-welcome.webp" alt="Welcome page, v1.1.2" /><img class="ext-new" src="assets/rebrand/new-welcome.webp" alt="Welcome page, today" /></div>
+      <div id="ext-b2" class="ext-box"><img src="assets/rebrand/old-settings.webp" alt="Settings, v1.1.2" /><img class="ext-new" src="assets/rebrand/new-settings.webp" alt="Settings, today" /></div>
+      <div id="ext-b3" class="ext-box"><img src="assets/rebrand/old-editor.webp" alt="Editor, v1.1.2" /><img class="ext-new" src="assets/rebrand/new-editor.webp" alt="Editor, today" /></div>
+      <div id="ext-wipe"><i></i><b style="top: -14px"></b><b style="bottom: -14px"></b></div>
+      <span id="ext-lb" class="ext-label ext-before">Before · 1.1.2</span>
+      <span id="ext-la" class="ext-label ext-after">After · 1.1.3</span>
+    </div>
+    <div id="ext-col" class="clip" data-start="0" data-duration="14"></div>
+    <p id="ext-q" class="q clip" data-start="0" data-duration="14">Extension UI</p>
+    <h2 id="ext-t1" class="t ext-t clip" data-start="0" data-duration="3.5">The <em>popup</em></h2>
+    <h2 id="ext-t2" class="t ext-t clip" data-start="3.5" data-duration="3.5">The welcome <em>page</em></h2>
+    <h2 id="ext-t3" class="t ext-t clip" data-start="7" data-duration="3.5">The <em>settings</em></h2>
+    <h2 id="ext-t4" class="t ext-t clip" data-start="10.5" data-duration="3.5">The <em>editor</em></h2>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q);
+      const BOX = { x: 750, y: 172, w: 1120 };
+      gsap.set(".ext-box, #ext-pop-new, #ext-wipe, #ext-lb, #ext-la", { opacity: 0 });
+      tl.fromTo("#ext-q", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: GF.D.xs, ease: "power4.out" }, 0.1);
+      const title = (n, at, out) => { GF.blurIn(tl, $(`#ext-t${n}`), at); if (out) GF.blurOut(tl, $(`#ext-t${n}`), out); };
+
+      // ── Popup: side by side (the two are different heights) ─────────────────
+      title(1, 0.15, 3.3);
+      tl.fromTo("#ext-pop-old", { x: 1060, y: 160, opacity: 0, scale: 0.96 }, { x: 1060, y: 160, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 0.1);
+      tl.set("#ext-lb", { x: 1060, y: 96, opacity: 1 }, 0.3);
+      tl.to("#ext-pop-old", { x: 790, opacity: 0.55, scale: 0.92, transformOrigin: "50% 0%", duration: 0.6, ease: "expo.out" }, 0.9);
+      tl.to("#ext-lb", { x: 810, duration: 0.6, ease: "expo.out" }, 0.9);
+      tl.fromTo("#ext-pop-new", { x: 1400, y: 160, opacity: 0 }, { x: 1330, y: 160, opacity: 1, duration: 0.6, ease: "expo.out" }, 1.0);
+      tl.fromTo("#ext-la", { x: 1330, y: 96, opacity: 0 }, { x: 1330, y: 96, opacity: 1, duration: 0.3 }, 1.15);
+      tl.to("#ext-pop-old, #ext-pop-new, #ext-lb, #ext-la", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 3.3);
+
+      // ── Pages: the selection edge wipes v1.1.2 into today ───────────────────
+      const page = (n, at, out) => {
+        title(n + 1, at + 0.05, out ? at + 3.3 : null);
+        const box = `#ext-b${n}`;
+        tl.fromTo(box, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, at);
+        tl.set("#ext-lb", { x: BOX.x + 24, y: BOX.y + 24, opacity: 1, filter: "blur(0px)" }, at + 0.1);
+        tl.set("#ext-la", { x: BOX.x + 24, y: BOX.y + 24, opacity: 0, filter: "blur(0px)" }, at + 0.1);
+        // The wipe: the new design is revealed left to right under the moving edge.
+        const w0 = at + 0.7, wd = 1.0;
+        tl.set("#ext-wipe", { x: BOX.x - 3, opacity: 1 }, w0 - 0.01);
+        tl.to("#ext-wipe", { x: BOX.x + BOX.w - 3, duration: wd, ease: "power2.inOut" }, w0);
+        tl.fromTo(`${box} .ext-new`, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: wd, ease: "power2.inOut" }, w0);
+        tl.to("#ext-lb", { opacity: 0, duration: 0.15 }, w0 + 0.05);
+        tl.to("#ext-la", { opacity: 1, duration: 0.2 }, w0 + wd - 0.1);
+        tl.to("#ext-wipe", { opacity: 0, duration: 0.2 }, w0 + wd);
+        if (out) tl.to(box, { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, at + 3.3);
+      };
+      page(1, 3.5, true);
+      page(2, 7.0, true);
+      page(3, 10.5, false);
+      // The editor stays as the hand-off to the website scene.
+      GF.blurOut(tl, $("#ext-t4"), 13.75);
+      tl.to("#ext-b3, #ext-la", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 13.75);
+      window.__timelines["ext"] = tl;
+    })();
+  </script>
+</template>

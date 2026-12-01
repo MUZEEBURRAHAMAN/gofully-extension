@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "GoFully - Ganzer Bildschirm Screenshot, OCR & Editor",
+    "message": "GoFully - Ganzseitiger Screenshot, Bildschirmrekorder & OCR",
     "description": "Extension name for German"
   },
   "shortName": {
@@ -8,7 +8,7 @@
     "description": "Short extension name"
   },
   "appDesc": {
-    "message": "Das Screenshot-Studio, das auf deinem Gerät bleibt: ganze Seite, Schwärzen, Messen, OCR, Markieren, PDF. Kostenlos, ohne Konto.",
+    "message": "Screenshots und Bildschirmaufnahmen, die auf Ihrem Gerät bleiben: ganze Seite, Videoeditor, Schwärzen, Messen, OCR, PDF. Kostenlos.",
     "description": "Short description for German (max 132 chars)"
   }
 }

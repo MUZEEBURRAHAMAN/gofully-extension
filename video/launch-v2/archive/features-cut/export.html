@@ -1,0 +1,60 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <script src="assets/kit.js"></script>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--canvas); }
+    #export-vp { position: absolute; left: 700px; top: 0; width: 1220px; height: 1080px; overflow: hidden; }
+    #export-cam { position: absolute; left: 0; top: 0; width: 2560px; height: 1680px; transform-origin: 0 0; }
+    #export-cam img { position: absolute; left: 0; top: 0; width: 2560px; height: 1680px; }
+    .export-ring { position: absolute; left: 0; top: 0; border: 6px solid var(--sky); border-radius: 22px; }
+    #export-col { position: absolute; left: 0; top: 0; width: 700px; height: 1080px; background: var(--navy); transform-origin: 0 0; }
+    #export-copy { position: absolute; left: 120px; top: 372px; width: 520px; color: #fff; }
+    #export-copy .q { color: var(--sky); margin-bottom: 22px; }
+    #export-copy .t { font-size: 72px; letter-spacing: -2.2px; }
+  </style>
+  <div data-hf-id="hf-fho5" id="root" data-composition-id="export" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-crvr" id="export-vp" class="clip" data-start="0" data-duration="3.716" data-layout-allow-overflow>
+      <div data-hf-id="hf-wkad" id="export-cam">
+        <img data-hf-id="hf-frce" id="export-b3" src="assets/ui/beautify-3.webp" alt="Beautify: the capture on a gradient background" />
+        <img data-hf-id="hf-w9cj" id="export-b4" src="assets/ui/beautify-4.webp" alt="Saved as preset Launch post" />
+        <img data-hf-id="hf-jwvl" id="export-d4" src="assets/ui/delay-4.webp" alt="Result panel with export formats" />
+        <i data-hf-id="hf-ct7h" id="export-r1" class="export-ring"></i><i data-hf-id="hf-grbi" id="export-r2" class="export-ring"></i><i data-hf-id="hf-kpfj" id="export-r3" class="export-ring"></i><i data-hf-id="hf-onjk" id="export-r4" class="export-ring"></i>
+      </div>
+    </div>
+    <div data-hf-id="hf-28cy" id="export-col" class="clip" data-start="0" data-duration="3.716"></div>
+    <div data-hf-id="hf-p01v" id="export-copy" class="clip" data-start="0" data-duration="3.716"><p data-hf-id="hf-p6wm" class="q">Beautify and export</p><h2 data-hf-id="hf-yfft" class="t">Ready to share, <em data-hf-id="hf-oubo">your</em> way</h2></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const B = GF.BEAT, $ = (q) => document.querySelector(q);
+      const cam = $("#export-cam");
+      tl.set(cam, { x: 30, y: 40, scale: 0.62 }, 0);
+      gsap.set("#export-b4, #export-d4, .export-ring", { opacity: 0 });
+
+      // The home stage returns: the column slides back in, the beautified capture resolves beside it.
+      tl.fromTo("#export-col", { x: -700 }, { x: 0, duration: 0.4, ease: "expo.out" }, 0);
+      tl.fromTo("#export-vp", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, 0.05);
+      tl.fromTo("#export-copy .q", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: GF.D.xs, ease: "power4.out" }, 0.2);
+      GF.blurIn(tl, $("#export-copy .t"), 0.27);
+      tl.set("#export-b4", { opacity: 1 }, 2 * B);
+
+      // The result panel's real format row; each format lights on a beat.
+      tl.fromTo("#export-d4", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 1.5);
+      GF.camTo(tl, cam, [1816, 1120, 612, 160], 1.35, [610, 560], 1.5, 0.5);
+      const btn = [[1818, 1170, 96, 64], [1972, 1170, 96, 64], [2126, 1170, 112, 64], [2280, 1170, 142, 64]];
+      btn.forEach(([x, y, w, h], i) => {
+        const r = `#export-r${i + 1}`, at = 4 * B + i * B;
+        gsap.set(r, { x: x - 8, y: y - 8, width: w + 16, height: h + 16 });
+        tl.fromTo(r, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.25, ease: "expo.out" }, at);
+      });
+
+      // Navy floods the frame from the column into the claim.
+      GF.blurOut(tl, $("#export-copy .t"), 3.3);
+      tl.to("#export-copy .q", { opacity: 0, duration: 0.15 }, 3.3);
+      tl.to("#export-col", { scaleX: 2.8, duration: 0.4, ease: "power2.inOut" }, 3.3);
+
+      window.__timelines["export"] = tl;
+    })();
+  </script>
+</template>

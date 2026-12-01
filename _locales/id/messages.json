@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "GoFully - Screenshot Satu Halaman Penuh, OCR & Editor",
+    "message": "GoFully - Screenshot Satu Halaman Penuh, Perekam Layar & OCR",
     "description": "Extension name in the store and toolbar (max 75 characters)"
   },
   "shortName": {
@@ -8,7 +8,7 @@
     "description": "Short name"
   },
   "appDesc": {
-    "message": "Studio screenshot yang tetap di perangkat Anda: satu halaman penuh, sensor, ukur, OCR, anotasi, dan PDF. Gratis, tanpa akun.",
+    "message": "Screenshot dan rekaman layar yang tetap di perangkat Anda: satu halaman penuh, editor video, sensor, ukur, OCR, dan PDF. Gratis.",
     "description": "Store short description (max 132 characters)"
   }
 }

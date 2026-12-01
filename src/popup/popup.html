@@ -45,6 +45,25 @@
     .delay .gf-icon { display: inline-flex; color: var(--gf-text-3); }
     .delay-select { height: 28px; min-width: 0; width: auto; padding-block: 0; font-size: 12px; }
 
+    /* Image / Video switch */
+    .kind { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; border-radius: var(--gf-r-md); background: var(--gf-bg-sunken); flex: none; }
+    .kind button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; border: 0; border-radius: var(--gf-r-sm); background: transparent; color: var(--gf-text-2); font: 500 13px/1 var(--gf-font-sans); cursor: pointer; }
+    .kind button[aria-selected="true"] { background: var(--gf-bg-surface); color: var(--gf-text); box-shadow: var(--gf-shadow-xs); }
+    body.video-tab #modesSection, body.video-tab #unsupportedPanel, body.video-tab #statusLine { display: none !important; }
+    body.history-open .kind, body.is-capturing .kind, body.history-open #videoSection { display: none !important; }
+
+    /* Video */
+    #videoSection { display: none; grid-template-columns: 1fr 1fr; gap: var(--gf-s-3); }
+    body.video-tab #videoSection { display: grid; }
+    .rec-btn { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gf-s-2); min-width: 0; padding: 10px var(--gf-s-3); text-align: left; }
+    .rec-btn.primary { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: var(--gf-s-3); padding: 14px; }
+    .rec-btn.primary .m-text { flex: 1; }
+    .rec-dot { width: 10px; height: 10px; border-radius: 50%; corner-shape: round; background: #ff4d4f; flex: none; }
+    .rec-opts { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; padding: var(--gf-s-3); }
+    .rec-opt { display: flex; align-items: center; justify-content: space-between; gap: var(--gf-s-2); color: var(--gf-text-2); }
+    .rec-opt label { display: inline-flex; align-items: center; gap: var(--gf-s-2); cursor: pointer; }
+    .rec-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; color: var(--gf-text-3); }
+
     /* Unsupported page */
     #unsupportedPanel { display: none; flex-direction: column; align-items: center; gap: var(--gf-s-2); padding: var(--gf-s-6) var(--gf-s-2); text-align: center; }
     #unsupportedPanel.active { display: flex; }
@@ -149,6 +168,12 @@
 </header>
 
 <main>
+  <!-- Image or video -->
+  <div class="kind" role="tablist" aria-label="Capture type">
+    <button type="button" role="tab" id="kindImage" aria-selected="true"><i class="gf-icon" data-icon="image" data-size="16"></i>Image</button>
+    <button type="button" role="tab" id="kindVideo" aria-selected="false"><i class="gf-icon" data-icon="video" data-size="16"></i>Video</button>
+  </div>
+
   <!-- Popup / Page can't be captured -->
   <section id="unsupportedPanel" aria-live="polite">
     <i class="gf-ill" data-ill="page-cant-be-captured" data-width="160"></i>
@@ -212,6 +237,34 @@
       <span class="m-top"><span class="gf-tile gf-tile--32 gf-tile--lilac"><i class="gf-icon" data-icon="ruler" data-size="18"></i></span></span>
       <span class="m-text"><span class="m-name gf-t-body-medium" data-i18n="mode.measure_page.name">Measure</span><span class="m-desc gf-t-small" data-i18n="mode.measure_page.desc">Sizes, gaps and colors</span></span>
     </button>
+  </section>
+
+  <!-- Popup / Video: record the screen, the camera or both, then edit in the studio -->
+  <section id="videoSection" aria-label="Record video">
+    <button class="rec-btn primary gf-card gf-card--interactive" data-rec="screen" type="button">
+      <span class="gf-tile"><i class="gf-icon" data-icon="screen" data-size="20"></i></span>
+      <span class="m-text">
+        <span class="m-name gf-t-heading">Record screen</span>
+        <span class="m-desc gf-t-small">A tab, a window or your whole screen</span>
+      </span>
+      <span class="rec-dot" aria-hidden="true"></span>
+    </button>
+    <button class="rec-btn gf-card gf-card--interactive" data-rec="screen-camera" type="button">
+      <span class="gf-tile gf-tile--32 gf-tile--blue"><i class="gf-icon" data-icon="screen-camera" data-size="18"></i></span>
+      <span class="m-text"><span class="m-name gf-t-body-medium">Screen + camera</span><span class="m-desc gf-t-small">You in a bubble</span></span>
+    </button>
+    <button class="rec-btn gf-card gf-card--interactive" data-rec="camera" type="button">
+      <span class="gf-tile gf-tile--32 gf-tile--lilac"><i class="gf-icon" data-icon="webcam" data-size="18"></i></span>
+      <span class="m-text"><span class="m-name gf-t-body-medium">Camera only</span><span class="m-desc gf-t-small">Just you, talking</span></span>
+    </button>
+    <div class="rec-opts gf-card">
+      <div class="rec-opt"><label><input class="gf-check" type="checkbox" id="recMic" checked> <span class="gf-t-small">Microphone</span></label></div>
+      <div class="rec-opt"><label><input class="gf-check" type="checkbox" id="recSys" checked> <span class="gf-t-small">Tab and system audio</span></label></div>
+      <div class="rec-opt"><span class="gf-t-small">Countdown</span>
+        <select class="gf-select delay-select" id="recCountdown" aria-label="Countdown before recording"><option value="0">Off</option><option value="3" selected>3 s</option><option value="5">5 s</option></select>
+      </div>
+    </div>
+    <div class="rec-foot gf-t-small"><span>Edit every recording in Video Studio</span><button class="gf-btn gf-btn--ghost" id="recLibraryBtn" type="button">Recordings</button></div>
   </section>
 
   <!-- Last capture -->

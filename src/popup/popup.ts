@@ -137,6 +137,7 @@ document.getElementById("historyClearBtn")?.addEventListener("click", async () =
 });
 
 function openHistory(): void {
+  document.body.classList.add("history-open");
   modesSection.style.display = "none";
   statusLine.classList.remove("active");
   resultBar.classList.remove("active");
@@ -151,6 +152,7 @@ function openHistory(): void {
 }
 
 function closeHistory(): void {
+  document.body.classList.remove("history-open");
   historySection.classList.remove("active");
   modesSection.style.display = "grid";
   loadLastCaptureStatus();
@@ -796,3 +798,65 @@ function renderKeys(el: HTMLElement, combo: string, isMac: boolean): void {
 checkActiveTabSupport();
 loadLastCaptureStatus();
 updateShortcutLabels();
+
+// The Video tab's text follows the video screens' translations (de, es, fr, pt).
+void import("../video/i18n").then(({ translatePage }) => {
+  const kinds = document.querySelector<HTMLElement>(".kind");
+  const video = document.getElementById("videoSection");
+  if (kinds) void translatePage(kinds);
+  if (video) void translatePage(video);
+});
+
+// ── Image / Video ────────────────────────────────────────────────────────────
+// Video opens the recorder page: Chrome's share picker needs a click inside that page,
+// and recording keeps running after the popup closes.
+const kindImage = document.getElementById("kindImage") as HTMLButtonElement;
+const kindVideo = document.getElementById("kindVideo") as HTMLButtonElement;
+
+function setKind(kind: "image" | "video"): void {
+  document.body.classList.toggle("video-tab", kind === "video");
+  kindImage.setAttribute("aria-selected", String(kind === "image"));
+  kindVideo.setAttribute("aria-selected", String(kind === "video"));
+  void chrome.storage.local.set({ popupKind: kind });
+}
+kindImage.addEventListener("click", () => setKind("image"));
+kindVideo.addEventListener("click", () => setKind("video"));
+chrome.storage.local.get({ popupKind: "image", recMic: true, recSys: true, recCountdown: "3" }).then((s) => {
+  if (s.popupKind === "video") setKind("video");
+  (document.getElementById("recMic") as HTMLInputElement).checked = !!s.recMic;
+  (document.getElementById("recSys") as HTMLInputElement).checked = !!s.recSys;
+  (document.getElementById("recCountdown") as HTMLSelectElement).value = String(s.recCountdown);
+});
+
+document.querySelectorAll<HTMLButtonElement>(".rec-btn").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const mic = (document.getElementById("recMic") as HTMLInputElement).checked;
+    const sys = (document.getElementById("recSys") as HTMLInputElement).checked;
+    const cd = (document.getElementById("recCountdown") as HTMLSelectElement).value;
+    await chrome.storage.local.set({ recMic: mic, recSys: sys, recCountdown: cd });
+    const q = new URLSearchParams({ mode: btn.dataset.rec || "screen", mic: mic ? "1" : "0", sys: sys ? "1" : "0", cd });
+    // The start bar: a small floating window rather than a whole tab. It turns into the
+    // recording controls once Start is pressed. Falls back to a tab if windows can't be opened.
+    q.set("bar", "1");
+    const url = chrome.runtime.getURL(`recorder.html?${q}`);
+    const width = 380, height = btn.dataset.rec === "screen" ? 520 : 660; // the bar fits itself once loaded
+    const opened = async (place: boolean) => {
+      const w = place ? await chrome.windows.getCurrent() : null;
+      await chrome.windows.create({
+        url, type: "popup", width, height, focused: true,
+        // Near the top right of the current window; Chrome refuses spots that are mostly off screen.
+        ...(w ? { left: Math.max(0, (w.left ?? 0) + (w.width ?? width) - width - 24), top: Math.max(0, (w.top ?? 0) + 72) } : {}),
+      });
+    };
+    try { await opened(true); }
+    catch {
+      try { await opened(false); } // let Chrome place it
+      catch { await chrome.tabs.create({ url }); }
+    }
+    window.close();
+  });
+});
+document.getElementById("recLibraryBtn")?.addEventListener("click", async () => {
+  await chrome.tabs.create({ url: chrome.runtime.getURL("studio.html") });
+  window.close();
+});

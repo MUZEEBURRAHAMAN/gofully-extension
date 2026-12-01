@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "GoFully - Screenshot dell'intera pagina, OCR ed editor",
+    "message": "GoFully - Screenshot pagina intera, registrazione schermo e OCR",
     "description": "Extension name in the store and toolbar (max 75 characters)"
   },
   "shortName": {
@@ -8,7 +8,7 @@
     "description": "Short name"
   },
   "appDesc": {
-    "message": "Lo studio per screenshot che resta sul tuo dispositivo: pagina intera, oscuramento, misure, OCR, note e PDF. Gratis, senza account.",
+    "message": "Screenshot e registrazioni dello schermo che restano sul dispositivo: pagina intera, editor video, oscuramento, OCR, PDF. Gratis.",
     "description": "Store short description (max 132 characters)"
   }
 }

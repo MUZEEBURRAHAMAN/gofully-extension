@@ -1,0 +1,130 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <link rel="stylesheet" href="assets/ds/tokens.css" />
+  <link rel="stylesheet" href="assets/ds/components.film.css" />
+  <script src="assets/kit.js"></script>
+  <style>
+    /* GoFully DS v2 (src/ui/ds): the real tokens and component CSS, shown as a living spec sheet. */
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
+    #sys-copy { position: absolute; left: 120px; top: 372px; width: 540px; color: #fff; }
+    #sys-copy .t { font-size: 72px; letter-spacing: -2.2px; }
+    .sys-q { position: absolute; left: 120px; top: 330px; color: var(--sky); }
+    #sys-panel { position: absolute; left: 772px; top: 80px; width: 1084px; height: 920px; background: #faf9f7; border-radius: 36px; overflow: hidden; transform-origin: 0 0; }
+    .sys-sec { position: absolute; inset: 0; }
+    /* Colour */
+    .sys-sw { position: absolute; top: 48px; width: 182px; height: 824px; border-radius: 28px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: flex-end; font-size: 28px; font-weight: 600; letter-spacing: -0.3px; }
+    .sys-sw small { display: block; margin-top: 6px; font-size: 28px; font-weight: 500; opacity: 0.75; }
+    /* Type */
+    .sys-aa { position: absolute; top: 60px; color: var(--navy); line-height: 1; }
+    .sys-cap { position: absolute; font-size: 28px; font-weight: 600; color: var(--ink-2); }
+    #sys-line { position: absolute; left: 64px; top: 600px; width: 960px; font-size: 96px; font-weight: 600; letter-spacing: -1.6px; color: var(--ink); line-height: 1.1; }
+    #sys-line em { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.16em; color: var(--navy); }
+    /* Shape */
+    .sys-shape { position: absolute; top: 170px; width: 380px; height: 380px; border-radius: 96px; background: var(--sky); }
+    #sys-round { left: 110px; corner-shape: round; background: #c9cfd6; }
+    #sys-squircle { left: 594px; corner-shape: squircle; }
+    /* Icons */
+    .sys-ic { position: absolute; width: 136px; height: 136px; border-radius: 36px; background: #e8f3ff; }
+    .sys-ic i { position: absolute; inset: 0; background: var(--navy); -webkit-mask: var(--m) center / 72px no-repeat; mask: var(--m) center / 72px no-repeat; }
+    /* Components: the real DS markup at 2.6x (a static scale on the wrapper; GSAP moves the rows inside it) */
+    #sys-ui { position: absolute; left: 64px; top: 64px; width: 380px; transform: scale(2.6); transform-origin: 0 0; background: transparent; }
+    /* The DS's hover transitions run on the browser clock; the film is driven only by the timeline. */
+    #sys-ui *, #sys-ui *::before, #sys-ui *::after { transition: none !important; animation: none !important; }
+    .sys-row { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+  </style>
+  <div id="root" data-composition-id="system" data-width="1920" data-height="1080">
+    <div id="sys-copy" class="clip" data-start="0" data-duration="10.5"><h2 class="t">A new design <em>system</em></h2></div>
+    <p id="sys-q1" class="q sys-q clip" data-start="0" data-duration="2.1">Colour</p>
+    <p id="sys-q2" class="q sys-q clip" data-start="2.1" data-duration="2.1">Type</p>
+    <p id="sys-q3" class="q sys-q clip" data-start="4.2" data-duration="2.1">Shape</p>
+    <p id="sys-q4" class="q sys-q clip" data-start="6.3" data-duration="2.1">Icons</p>
+    <p id="sys-q5" class="q sys-q clip" data-start="8.4" data-duration="2.1">Components</p>
+    <div id="sys-panel" class="clip" data-start="0" data-duration="10.5" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="sys-s1" class="sys-sec">
+        <div class="sys-sw" style="left: 48px; background: #014073; color: #fff">Navy<small>#014073</small></div>
+        <div class="sys-sw" style="left: 246px; background: #6ab0ff; color: #014073">Sky<small>#6AB0FF</small></div>
+        <div class="sys-sw" style="left: 444px; background: #e8f3ff; color: #014073">Sky tint<small>#E8F3FF</small></div>
+        <div class="sys-sw" style="left: 642px; background: #fff; color: #1a1a19; box-shadow: inset 0 0 0 2px #e3e2de">Canvas<small>#FAF9F7</small></div>
+        <div class="sys-sw" style="left: 840px; background: #1a1a19; color: #fff">Ink<small>#1A1A19</small></div>
+      </div>
+      <div id="sys-s2" class="sys-sec">
+        <p class="sys-aa" style="left: 64px; font-size: 330px; font-weight: 600; letter-spacing: -14px">Aa</p>
+        <p class="sys-aa" style="left: 580px; top: 40px; font-family: var(--serif); font-style: italic; font-size: 380px">Aa</p>
+        <p class="sys-cap" style="left: 72px; top: 420px">Inter · for everything you read</p>
+        <p class="sys-cap" style="left: 590px; top: 420px">Instrument Serif · one word a line</p>
+        <p id="sys-line">Stays on your <em>device.</em></p>
+      </div>
+      <div id="sys-s3" class="sys-sec">
+        <div id="sys-round" class="sys-shape"></div>
+        <div id="sys-squircle" class="sys-shape"></div>
+        <p class="sys-cap" style="left: 116px; top: 600px">Before · round corners</p>
+        <p class="sys-cap" style="left: 600px; top: 600px; color: var(--navy)">After · 100% corner smoothing</p>
+      </div>
+      <div id="sys-s4" class="sys-sec"></div>
+      <div id="sys-s5" class="sys-sec">
+        <div id="sys-ui" class="gf">
+          <div class="sys-row"><button class="gf-btn gf-btn--md gf-btn--primary">Save PNG</button><button class="gf-btn gf-btn--md gf-btn--secondary">Copy</button><button class="gf-btn gf-btn--md gf-btn--ghost">Edit</button></div>
+          <div class="sys-row"><span class="gf-tag gf-tag--sky">Full page</span><span class="gf-tag gf-tag--green">Works offline</span><span class="gf-tag gf-tag--lilac">Capture text</span><span class="gf-tag gf-tag--peach">Beautify</span></div>
+          <div class="sys-row"><div class="gf-seg"><button>Light</button><button class="is-active" aria-pressed="true">Dark</button><button>System</button></div><span class="gf-keys"><kbd class="gf-kbd">⌘</kbd><kbd class="gf-kbd">⇧</kbd><kbd class="gf-kbd">F</kbd></span></div>
+          <div class="sys-row"><input class="gf-input" style="width: 100%" placeholder="Search in screenshots" /></div>
+          <div class="sys-row"><input class="gf-check" type="checkbox" checked /><span style="font-size: 14px">Skip sticky headers</span><input class="gf-slider" type="range" style="--gf-fill: 62%; width: 200px; margin-left: 16px" value="62" /></div>
+        </div>
+      </div>
+    </div>
+    <div id="sys-selhost" class="clip" data-start="0" data-duration="10.5"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q);
+      // The logo scene left the frame open over the stage; the canvas panel resolves inside it.
+      const s = GF.sel($("#sys-selhost"), 4, 22);
+      GF.selTo(tl, s, [748, 56, 1132, 968], 0, 0);
+      tl.fromTo("#sys-panel", { opacity: 0, scale: 0.97, x: 16, y: 14 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.5, ease: "expo.out" }, 0.05);
+      GF.blurIn(tl, $("#sys-copy .t"), 0.12);
+
+      // Icons: 18 from the one set, as DS tiles.
+      const icons = ["full-page", "visible", "region", "scrolling", "element", "draw", "text-ocr", "camera", "history", "blur", "beautify", "sparkles", "ruler", "timer", "qr-code", "pdf", "download", "shield"];
+      const grid = $("#sys-s4");
+      icons.forEach((k, i) => {
+        const t = document.createElement("span"); t.className = "sys-ic";
+        t.style.left = 64 + (i % 6) * 166 + "px"; t.style.top = 150 + Math.floor(i / 6) * 200 + "px";
+        const g = document.createElement("i"); g.style.setProperty("--m", `url(assets/icon-${k}.svg)`); t.appendChild(g); grid.appendChild(t);
+      });
+
+      // Each beat: its section enters its own way, the feature word above the title swaps, the last section leaves.
+      gsap.set(".sys-sec", { opacity: 0 });
+      const beat = (n, at) => {
+        tl.set(`#sys-s${n}`, { opacity: 1 }, at);
+        tl.fromTo(`#sys-q${n}`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: GF.D.xs, ease: "power4.out" }, at);
+        if (n > 1) tl.to(`#sys-s${n - 1}`, { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, at - 0.16);
+      };
+      // Colour: five swatches rise like stripes (Lloyds R8).
+      beat(1, 0.25);
+      tl.fromTo("#sys-s1 .sys-sw", { y: 900 }, { y: 0, duration: 0.6, stagger: 0.07, ease: "expo.out" }, 0.25);
+      // Type: the two faces, then the line set in both.
+      beat(2, 2.1);
+      tl.fromTo("#sys-s2 .sys-aa, #sys-s2 .sys-cap", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, stagger: 0.08, ease: "power4.out" }, 2.1);
+      GF.blurIn(tl, $("#sys-line"), 2.4, "var(--navy)", "rgba(1,64,115,0.35)");
+      // Shape: round corners against the squircle.
+      beat(3, 4.2);
+      tl.fromTo("#sys-round", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 4.2);
+      tl.fromTo("#sys-squircle", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 4.45);
+      tl.fromTo("#sys-s3 .sys-cap", { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.25 }, 4.5);
+      // Icons pop in reading order.
+      beat(4, 6.3);
+      tl.fromTo("#sys-s4 .sys-ic", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, stagger: 0.035, ease: "back.out(1.6)" }, 6.3);
+      // Components: the rows assemble.
+      beat(5, 8.4);
+      tl.fromTo("#sys-s5 .sys-row", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: "expo.out" }, 8.4);
+
+      // Out: the panel opens into the canvas the extension before/after sits on (object becomes the world).
+      GF.blurOut(tl, $("#sys-copy .t"), 10.05);
+      tl.to("#sys-q5", { opacity: 0, duration: 0.12 }, 10.05);
+      tl.to("#sys-s5", { opacity: 0, duration: 0.15 }, 10.0);
+      tl.to(s, { opacity: 0, duration: 0.1 }, 10.05);
+      tl.to("#sys-panel", { x: -72, y: -80, scaleX: 1220 / 1084, scaleY: 1080 / 920, borderRadius: 0, duration: 0.42, ease: "power2.inOut" }, 10.06);
+      window.__timelines["system"] = tl;
+    })();
+  </script>
+</template>

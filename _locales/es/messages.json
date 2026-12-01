@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "GoFully - Captura de Pantalla Completa, OCR y Editor",
+    "message": "GoFully - Captura de página completa, grabador de pantalla y OCR",
     "description": "Extension name for Spanish"
   },
   "shortName": {
@@ -8,7 +8,7 @@
     "description": "Short extension name"
   },
   "appDesc": {
-    "message": "El estudio de capturas que se queda en tu dispositivo: página completa, ocultar datos, medir, OCR, notas y PDF. Gratis, sin cuenta.",
+    "message": "Capturas y grabaciones de pantalla que se quedan en tu equipo: página completa, editor de vídeo, ocultar, medir, OCR y PDF. Gratis.",
     "description": "Short description for Spanish (max 132 chars)"
   }
 }

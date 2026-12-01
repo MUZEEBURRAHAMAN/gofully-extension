@@ -1,0 +1,59 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <script src="assets/kit.js"></script>
+  <style>
+    /* The previous look, exactly as shipped: v1.1.2 extension pages (gofully-v1.1.2.zip, rendered by
+       scripts/launch-video/ui-pages.mjs) and the website at commit 8ebf73e (scripts/launch-video/site-shots.mjs). */
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f1f1f2; }
+    #old-stage { position: absolute; inset: 0; }
+    .old-card { position: absolute; left: 0; top: 0; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.06); }
+    .old-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+    #old-site { width: 900px; height: 563px; }
+    #old-welcome { width: 780px; height: 512px; }
+    #old-settings { width: 780px; height: 512px; }
+    #old-popup { width: 480px; height: 498px; }
+    .old-line { position: absolute; left: 150px; top: 470px; width: 700px; color: #1a1a19; }
+    .old-line .t { font-size: 72px; letter-spacing: -2.4px; }
+    #old-icon { position: absolute; left: -100px; top: -100px; width: 200px; height: 200px; }
+  </style>
+  <div id="root" data-composition-id="old" data-width="1920" data-height="1080">
+    <div id="old-stage" class="clip" data-start="0" data-duration="6" data-layout-allow-overflow data-layout-allow-overlap>
+      <div id="old-site" class="old-card"><img src="assets/rebrand/site-old-hero.webp" alt="GoFully website before the rebrand" /></div>
+      <div id="old-welcome" class="old-card"><img src="assets/rebrand/old-welcome.webp" alt="GoFully 1.1.2 welcome page" /></div>
+      <div id="old-settings" class="old-card"><img src="assets/rebrand/old-settings.webp" alt="GoFully 1.1.2 settings" /></div>
+      <div id="old-popup" class="old-card"><img src="assets/rebrand/old-popup.webp" alt="GoFully 1.1.2 popup" /></div>
+    </div>
+    <div id="old-l1" class="old-line clip" data-start="0" data-duration="1.9"><h2 class="t">GoFully, until today</h2></div>
+    <div id="old-l2" class="old-line clip" data-start="1.95" data-duration="1.85"><h2 class="t">It grew into a studio</h2></div>
+    <div id="old-l3" class="old-line clip" data-start="3.85" data-duration="1.75"><h2 class="t">It needed a look to match</h2></div>
+    <img id="old-icon" class="clip" data-start="5.3" data-duration="0.7" src="assets/rebrand/old-icon.png" alt="GoFully 1.1.2 icon" />
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const $ = (q) => document.querySelector(q);
+      // Frame 0 is the thumbnail: the old popup and the first line are already there.
+      gsap.set("#old-popup", { x: 1100, y: 290 });
+      gsap.set("#old-site, #old-welcome, #old-settings", { opacity: 0 });
+
+      const line = (n, at, out) => {
+        const h = $(`#old-l${n} .t`);
+        if (at > 0) GF.blurIn(tl, h, at, "#1a1a19", "#1a1a19", 0);
+        GF.blurOut(tl, h, out);
+      };
+      line(1, 0, 1.72); line(2, 1.95, 3.62); line(3, 3.85, 5.3);
+
+      // It grew into a studio: the old welcome, settings and website gather behind the popup.
+      tl.fromTo("#old-site", { opacity: 0, x: 1180, y: 60 }, { opacity: 1, x: 960, y: 60, duration: 0.6, ease: "expo.out" }, 2.0);
+      tl.fromTo("#old-welcome", { opacity: 0, x: 1330, y: 300 }, { opacity: 1, x: 1110, y: 300, duration: 0.6, ease: "expo.out" }, 2.13);
+      tl.fromTo("#old-settings", { opacity: 0, x: 1220, y: 540 }, { opacity: 1, x: 1000, y: 540, duration: 0.6, ease: "expo.out" }, 2.26);
+      tl.to("#old-popup", { x: 900, y: 330, duration: 0.6, ease: "expo.out" }, 2.0);
+
+      // Everything folds into the old icon at the centre; the next scene turns it into the new mark.
+      tl.to(".old-card", { x: 960 - 200, y: 540 - 150, scale: 0.08, opacity: 0, duration: 0.42, ease: "power3.in", stagger: 0.04 }, 5.0);
+      tl.fromTo("#old-icon", { x: 960, y: 540, scale: 0.4, opacity: 0 }, { x: 960, y: 540, scale: 1, opacity: 1, duration: 0.4, ease: "expo.out" }, 5.35);
+
+      window.__timelines["old"] = tl;
+    })();
+  </script>
+</template>

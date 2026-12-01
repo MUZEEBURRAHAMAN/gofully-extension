@@ -1,0 +1,67 @@
+<template>
+  <link rel="stylesheet" href="assets/kit.css" />
+  <script src="assets/kit.js"></script>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #faf9f7; }
+    #payoff-stage { position: absolute; inset: 0; }
+    #payoff-cam { position: absolute; left: 0; top: 0; width: 2560px; height: 1680px; transform-origin: 0 0; }
+    #payoff-cam img { position: absolute; left: 0; top: 0; width: 2560px; height: 1680px; }
+    /* The stitch: one band of sky light crosses the frame as the pieces become one image. */
+    #payoff-sweep { position: absolute; top: -200px; left: 0; width: 260px; height: 1480px; }
+    #payoff-sweep i { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(106, 176, 255, 0), rgba(106, 176, 255, 0.55), rgba(255, 255, 255, 0.9), rgba(106, 176, 255, 0.55), rgba(106, 176, 255, 0)); transform: rotate(12deg); }
+    #payoff-copy { position: absolute; left: 150px; top: 380px; width: 720px; color: var(--navy); }
+    #payoff-copy .t { font-size: 96px; letter-spacing: -3px; }
+  </style>
+  <div data-hf-id="hf-s4vk" id="root" data-composition-id="payoff" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-gdmz" id="payoff-stage" class="clip" data-start="0" data-duration="7.43" data-layout-allow-overflow>
+      <div data-hf-id="hf-at3q" id="payoff-cam">
+        <img data-hf-id="hf-yc9k" id="payoff-p1" src="assets/ui/full-page-1.webp" alt="Northwind article, top of the page" />
+        <img data-hf-id="hf-vija" id="payoff-p3" src="assets/ui/full-page-3.webp" alt="Capturing full page, screen 4 of 9" />
+        <img data-hf-id="hf-2tnw" id="payoff-p4" src="assets/ui/full-page-4.webp" alt="Full page result, 1280 by 4,056 px, one image" />
+      </div>
+    </div>
+    <div data-hf-id="hf-dh96" id="payoff-sweep" class="clip" data-start="3.6" data-duration="0.6" data-layout-ignore><i data-hf-id="hf-wt6k"></i></div>
+    <div data-hf-id="hf-8xl9" id="payoff-copy" class="clip" data-start="4.3" data-duration="3.13"><h2 data-hf-id="hf-ewxg" class="t">The whole page. <em data-hf-id="hf-31f2">One image.</em></h2></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const B = GF.BEAT, $ = (q) => document.querySelector(q);
+      const cam = $("#payoff-cam");
+      const FULL = { x: 0, y: -90, scale: 0.75 };
+      tl.set(cam, FULL, 0);
+      gsap.set("#payoff-p3, #payoff-p4", { opacity: 0 });
+
+      // Whip in from below: the workspace left upward, the next page arrives on the same move.
+      tl.fromTo("#payoff-stage", { y: 640, filter: "blur(12px)" }, { y: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 0);
+
+      // The selection takes the whole viewport of the page...
+      const s = GF.sel(cam, 5, 30);
+      const view = [82, 440, 2396, 1160];
+      GF.selIn(tl, s, view, 0.5);
+      // ...then its bottom edge drags down past the frame while the page scrolls under it, screen by screen.
+      GF.selTo(tl, s, [82, -900, 2396, 3200], 1.4, 1.2, "power2.inOut");
+      tl.to("#payoff-p1", { y: -420, opacity: 0, filter: "blur(6px)", duration: 0.5, ease: "power2.in" }, 1.4);
+      tl.fromTo("#payoff-p3", { y: 420, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 1.75);
+      // Hold on "Screen 4 of 9" before the payoff.
+      GF.camTo(tl, cam, [162, 1278, 892, 270], 1.05, [700, 760], 2.3, 1.0);
+
+      // The stitch, on the bar: light crosses, and the result is one tall image.
+      tl.fromTo("#payoff-sweep", { x: -400 }, { x: 2200, duration: 0.5, ease: "power2.inOut" }, 3.6);
+      tl.set("#payoff-p3", { opacity: 0 }, 3.86);
+      tl.set("#payoff-p4", { opacity: 1 }, 3.84);
+      tl.set(s, { opacity: 0 }, 3.84);
+      // Pull back from the top of the image to the whole capture, card set right of centre.
+      GF.camTo(tl, cam, [980, 120, 600, 340], 1.7, [1180, 560], 3.84, 0.01);
+      GF.camTo(tl, cam, [940, 96, 680, 1124], 0.86, [1290, 560], 3.86, 1.3, "expo.out");
+      const s2 = GF.sel(cam, 5, 28);
+      GF.selFrame(tl, s2, [940, 96, 680, 1028], 4.7);
+      GF.blurIn(tl, $("#payoff-copy .t"), 4.4, "#2a78d6", "#2a78d6");
+
+      // Out: everything blurs off on the last beat.
+      tl.to("#payoff-stage, #payoff-copy", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power3.in" }, 7.2);
+
+      window.__timelines["payoff"] = tl;
+    })();
+  </script>
+</template>

@@ -26,6 +26,7 @@ const contentScripts = [
   "element-picker",
   "measure-overlay",
   "live-redact",
+  "rec-tracker",
 ];
 
 for (const name of contentScripts) {
@@ -190,6 +191,15 @@ const guideFixed = guideHtml.replace(
 );
 writeFileSync(resolve(dist, "guide.html"), guideFixed);
 
+// Video: recorder and studio pages
+for (const page of ["recorder", "studio"]) {
+  const html = readFileSync(resolve(__dirname, `src/video/${page}.html`), "utf8");
+  writeFileSync(
+    resolve(dist, `${page}.html`),
+    html.replace(new RegExp(`<script\\s+src="${page}\\.ts"\\s+type="module"><\\/script>`), `<script type="module" src="${page}.js"></script>`)
+  );
+}
+
 // Step 6: Design system (Figma "GoFully DS v2"): tokens, components, fonts, icons
 console.log("Step 6: Design system...");
 execSync("node scripts/ds-build.mjs", { stdio: "inherit", cwd: __dirname });
@@ -210,7 +220,7 @@ cpSync(resolve(__dirname, "node_modules/@fontsource-variable/inter/files/inter-l
 // carry no runtime icon code and glyphs inherit currentColor.
 const icons = JSON.parse(readFileSync(resolve(__dirname, "src/ui/ds/icons.source.json"), "utf8"));
 const ills = JSON.parse(readFileSync(resolve(__dirname, "src/ui/ds/illustrations.json"), "utf8"));
-for (const page of ["popup", "editor", "settings", "help", "welcome", "review", "guide"]) {
+for (const page of ["popup", "editor", "settings", "help", "welcome", "review", "guide", "recorder", "studio"]) {
   const file = resolve(dist, `${page}.html`);
   const html = readFileSync(file, "utf8").replace(
     /<i class="gf-ill([^"]*)" data-ill="([a-z0-9-]+)"(?: data-width="(\d+)")?><\/i>/g,

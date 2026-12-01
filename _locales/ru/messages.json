@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "GoFully - скриншот всей страницы, OCR и редактор",
+    "message": "GoFully - скриншот всей страницы, запись экрана и OCR",
     "description": "Extension name in the store and toolbar (max 75 characters)"
   },
   "shortName": {
@@ -8,7 +8,7 @@
     "description": "Short name"
   },
   "appDesc": {
-    "message": "Студия скриншотов, которая работает только на вашем устройстве: вся страница, скрытие данных, замеры, OCR, пометки и PDF. Бесплатно.",
+    "message": "Скриншоты и запись экрана только на вашем устройстве: вся страница, видеоредактор, скрытие данных, замеры, OCR и PDF. Бесплатно.",
     "description": "Store short description (max 132 characters)"
   }
 }

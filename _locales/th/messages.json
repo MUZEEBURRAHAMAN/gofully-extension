@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "GoFully - จับภาพหน้าจอทั้งหน้า, OCR และตัวแก้ไข",
+    "message": "GoFully - จับภาพทั้งหน้า, บันทึกหน้าจอ และ OCR",
     "description": "Extension name in the store and toolbar (max 75 characters)"
   },
   "shortName": {
@@ -8,7 +8,7 @@
     "description": "Short name"
   },
   "appDesc": {
-    "message": "สตูดิโอจับภาพหน้าจอที่ทำงานบนอุปกรณ์ของคุณ: ทั้งหน้า, ปิดบังข้อมูล, วัดขนาด, OCR, ใส่คำอธิบาย และ PDF ฟรี ไม่ต้องมีบัญชี",
+    "message": "จับภาพและบันทึกหน้าจอบนอุปกรณ์ของคุณ: ทั้งหน้า, ตัดต่อวิดีโอ, ปิดบังข้อมูล, วัดขนาด, OCR และ PDF ฟรี ไม่ต้องมีบัญชี",
     "description": "Store short description (max 132 characters)"
   }
 }

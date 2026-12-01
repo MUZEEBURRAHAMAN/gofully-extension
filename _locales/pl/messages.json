@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "GoFully - Zrzut całej strony, OCR i edytor",
+    "message": "GoFully - Zrzut całej strony, nagrywanie ekranu i OCR",
     "description": "Extension name in the store and toolbar (max 75 characters)"
   },
   "shortName": {
@@ -8,7 +8,7 @@
     "description": "Short name"
   },
   "appDesc": {
-    "message": "Studio zrzutów ekranu, które działa tylko na Twoim urządzeniu: cała strona, zamazywanie, pomiary, OCR, adnotacje i PDF. Za darmo.",
+    "message": "Zrzuty i nagrania ekranu, które zostają na Twoim urządzeniu: cała strona, edytor wideo, zamazywanie, pomiary, OCR i PDF. Za darmo.",
     "description": "Store short description (max 132 characters)"
   }
 }

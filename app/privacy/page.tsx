@@ -65,7 +65,7 @@ export default function PrivacyPage() {
       <PageHeader
         eyebrow="Legal & compliance"
         title="Privacy Policy"
-        meta={["Effective August 21, 2026", "Version 2.5", "100% on-device architecture"]}
+        meta={["Effective December 1, 2026", "Version 2.6", "100% on-device architecture"]}
       />
 
       {/* Body */}
@@ -91,6 +91,7 @@ export default function PrivacyPage() {
               </p>
               <ul className="gf-list">
                 <Bullet><strong style={{ color: "var(--gf-text)" }}>Zero Image Uploads:</strong> Screenshots (full-page, visible area, or selected region) are generated and rendered directly into local HTML5 Canvas elements in your device&rsquo;s memory.</Bullet>
+                <Bullet><strong style={{ color: "var(--gf-text)" }}>Zero Recording Uploads:</strong> Screen, camera and microphone recordings are made by your browser and saved only on your device. Nothing is streamed or uploaded (see section 3).</Bullet>
                 <Bullet><strong style={{ color: "var(--gf-text)" }}>Zero Text or OCR Exfiltration:</strong> Text recognized by the embedded WebAssembly OCR engine is processed strictly on your local CPU. No extracted text strings are ever sent over the network.</Bullet>
                 <Bullet><strong style={{ color: "var(--gf-text)" }}>Zero Tracking or Telemetry:</strong> We do not embed Google Analytics, Mixpanel, Segment, advertising trackers, fingerprinting scripts, or session recording SDKs in the extension.</Bullet>
                 <Bullet><strong style={{ color: "var(--gf-text)" }}>Zero User Accounts:</strong> GoFully does not require account creation, logins, email addresses, passwords, or personal credentials to function.</Bullet>
@@ -124,6 +125,13 @@ export default function PrivacyPage() {
                 <Bullet>When you close the GoFully editor tab, the temporary in-memory canvas is completely deallocated by your browser&rsquo;s garbage collector.</Bullet>
                 <Bullet>Exported files (PNG, WebP, PDF) are downloaded directly to your local file system via browser Blob URLs (blob:chrome-extension://...).</Bullet>
                 <Bullet>Data copied to the clipboard (such as extracted OCR text or images) is written directly using the standard browser Web Clipboard API without network calls.</Bullet>
+              </ul>
+              <h3 className="gf-heading-font font-semibold mt-6" style={{ fontSize: 15, color: "var(--gf-text)" }}>Screen, camera and microphone recordings</h3>
+              <ul className="gf-list mt-3">
+                <Bullet>GoFully records only after you press Start. Your browser asks you what to share (a tab, a window or the screen) and asks for camera and microphone access; GoFully gets nothing you don&rsquo;t allow there.</Bullet>
+                <Bullet>Recordings and your edits to them are stored in the extension&rsquo;s own browser storage (IndexedDB) on your device. While a recording runs, its pieces are also saved there every second so a crash doesn&rsquo;t lose it; they are deleted when you stop or discard.</Bullet>
+                <Bullet>When you record a browser tab, GoFully notes where you click, the pointer&rsquo;s path and keyboard shortcuts (such as Ctrl+K or Enter) in that tab, to draw click effects and shortcut captions in the Video Studio. Typed characters are never noted, and nothing at all is noted while you type in a password field. These notes stay with the recording on your device.</Bullet>
+                <Bullet>Exported videos (MP4 or WebM) are created on your device and saved through your browser&rsquo;s downloads. Delete a recording in the Video Studio library to remove it and everything noted with it.</Bullet>
               </ul>
             </div>
 

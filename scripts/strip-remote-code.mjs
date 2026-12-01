@@ -16,12 +16,19 @@ const REPLACEMENTS = [
   [/"https:\/\/tessdata\.projectnaptha\.com\/[0-9.]+"/g, '""'],
   // tesseract worker: default tesseract-core URL, only used when no corePath is given
   [/"https:\/\/cdn\.jsdelivr\.net\/npm\/tesseract\.js-core@v"\.concat\([^)]*\)\)/g, '""'],
+  // mediabunny: transparent (alpha) video builds its helper workers from function source text.
+  // GoFully never exports alpha video, and store review reads string-built code as concealment.
+  [/const blob = new Blob\(\[`\(\$\{colorAlpha(?:Merger|Splitter)WorkerCode\.toString\(\)\}\)\(\)`\], \{ type: "application\/javascript" \}\);/g,
+    'throw new Error("Transparent video is not supported in GoFully");'],
+  // ...and the decoder only reaches for that merger when a frame carries transparency data, which
+  // canvas-made WebM can. GoFully paints onto an opaque canvas, so it always ignores that data.
+  [/if \(!packet\.sideData\.alpha\) \{/g, "if (true) { // GoFully: transparency data is never used"],
   // jsPDF pdfobject viewer loader
   [/"https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/pdfobject\/[0-9.]+\/pdfobject\.min\.js"/g, '""'],
 ];
 // Code the review reads as obfuscation (violation "Red Titanium", Nov 2026): core-js's ActiveX/iframe
 // Object.create polyfill, pulled in by canvg. vite.config.ts aliases canvg to a stub; this keeps it out.
-const FORBIDDEN_CODE = ["activeXDocument", "NullProtoObjectViaIFrame", "node_modules/core-js/", "node_modules/html2canvas/", "node_modules/dompurify/"];
+const FORBIDDEN_CODE = ["WorkerCode.toString()", "activeXDocument", "NullProtoObjectViaIFrame", "node_modules/core-js/", "node_modules/html2canvas/", "node_modules/dompurify/"];
 const FORBIDDEN = ["cdn.jsdelivr.net", "cdnjs.cloudflare.com", "unpkg.com", "tessdata.projectnaptha.com", "esm.sh", "cdn.skypack.dev", "ajax.googleapis.com"];
 
 function files(dir) {
