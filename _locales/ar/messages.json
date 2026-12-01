@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "GoFully - لقطة شاشة للصفحة كاملة وOCR ومحرر",
+    "description": "Extension name in the store and toolbar (max 75 characters)"
+  },
+  "shortName": {
+    "message": "GoFully",
+    "description": "Short name"
+  },
+  "appDesc": {
+    "message": "استوديو لقطات الشاشة الذي يبقى على جهازك: الصفحة كاملة، والإخفاء، والقياس، وOCR، والتعليقات، وPDF. مجاني وبلا حساب.",
+    "description": "Store short description (max 132 characters)"
+  }
+}

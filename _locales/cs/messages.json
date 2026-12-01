@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "GoFully - Snímek celé stránky, OCR a editor",
+    "description": "Extension name in the store and toolbar (max 75 characters)"
+  },
+  "shortName": {
+    "message": "GoFully",
+    "description": "Short name"
+  },
+  "appDesc": {
+    "message": "Studio snímků obrazovky, které zůstává ve vašem zařízení: celá stránka, začernění, měření, OCR, poznámky a PDF. Zdarma, bez účtu.",
+    "description": "Store short description (max 132 characters)"
+  }
+}

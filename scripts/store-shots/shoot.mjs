@@ -4,6 +4,7 @@
 // Output: store-listing/screenshots/<name>.png at 1280 x 800, plus <name>@2x.png at 2560 x 1600.
 //
 // Usage: node build.mjs && node scripts/store-shots/shoot.mjs
+//        GF_ONLY=promo …   stops after the two promo tiles (small 440 x 280, marquee 1400 x 560)
 
 import { chromium } from "@playwright/test";
 import http from "node:http";
@@ -14,7 +15,8 @@ import sharp from "sharp";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../..");
-const EXT = path.join(ROOT, "dist");
+// GF_EXT renders from another unpacked build (e.g. the store package) instead of dist/.
+const EXT = process.env.GF_EXT ? path.resolve(process.env.GF_EXT) : path.join(ROOT, "dist");
 const PAGES = path.join(ROOT, "scripts/landing-shots");
 const OUT = path.join(ROOT, "store-listing/screenshots");
 const PORT = 8098;
@@ -307,6 +309,71 @@ await render("01-all-modes", `<style>
   await sharp(png).resize(440, 280).flatten({ background: "#014073" }).png().toFile(path.join(OUT, "promo-small.png"));
   console.log("wrote", path.relative(ROOT, path.join(OUT, "promo-small.png")));
   await tile.close();
+}
+
+// ─── Marquee promo tile (1400 x 560) ────────────────────────────────────────
+// The big tile the store uses when it features an extension. Same system as the small tile:
+// navy brand panel with the promise, and on the right the real popup over a captured page.
+{
+  const W = 1400, H = 560;
+  const tile = await composer.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
+  const mpH = Math.round(shot.height * (560 / 620));
+  await tile.setContent(`<!doctype html><html><head><style>
+    @font-face { font-family: "GoFully Inter"; font-weight: 100 900; src: url(${font("inter-latin-wght-normal.woff2")}) format("woff2"); }
+    @font-face { font-family: "GoFully Instrument Serif"; font-weight: 400; src: url(${font("instrument-serif-latin-400-normal.woff2")}) format("woff2"); }
+    ${TOKENS}
+    *, *::before, *::after { box-sizing: border-box; corner-shape: squircle; }
+    html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; background: var(--gf-brand); font-family: var(--gf-font-sans); -webkit-font-smoothing: antialiased; color: #fff; }
+    .glow { position: absolute; left: -160px; top: -220px; width: 760px; height: 620px; background: radial-gradient(closest-side, rgba(106,176,255,.26), transparent); }
+    .grid { position: absolute; border: 1px solid rgba(255,255,255,.07); border-radius: 22px; }
+    .logo { position: absolute; left: 56px; top: 52px; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600; letter-spacing: -.3px; }
+    .logo span { width: 44px; height: 44px; border-radius: 12px; background: #fff; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+    .logo img { width: 30px; height: 30px; }
+    h1 { position: absolute; left: 56px; top: 134px; width: 520px; margin: 0; font: 400 60px/64px var(--gf-font-serif); letter-spacing: -.6px; }
+    h1 em { color: var(--gf-sky); }
+    .sub { position: absolute; left: 58px; top: 296px; width: 470px; margin: 0; font-size: 19px; line-height: 29px; color: rgba(255,255,255,.8); }
+    .chips { position: absolute; left: 56px; bottom: 52px; display: flex; gap: 5px; padding: 6px; border-radius: 14px; background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.2); }
+    .chips i { width: 38px; height: 38px; border-radius: 10px; background: var(--gf-accent-tint); color: var(--gf-brand); display: grid; place-items: center; }
+    .chips svg { width: 20px; height: 20px; }
+    .right { position: absolute; left: 640px; top: 12px; right: 12px; bottom: 12px; border-radius: 20px; background: var(--gf-bg-canvas); overflow: hidden; }
+    .bar { position: absolute; left: 28px; right: -20px; top: 28px; height: 40px; border-radius: 11px 0 0 11px; background: var(--gf-bg-surface); border: 1px solid var(--gf-border); display: flex; align-items: center; gap: 9px; padding: 0 14px; color: var(--gf-text-2); }
+    .bar i { width: 8px; height: 8px; border-radius: 50%; corner-shape: round; background: var(--gf-border-strong); }
+    .url { flex: 1; height: 26px; margin-left: 10px; border-radius: 13px; background: var(--gf-bg-sunken); display: flex; align-items: center; padding: 0 12px; font-size: 12.5px; }
+    .page { position: absolute; left: 28px; top: 80px; width: 560px; height: ${mpH}px; border-radius: 14px; overflow: hidden; border: 1px solid var(--gf-border); box-shadow: 0 28px 56px -18px rgba(26,26,25,.28); background: #fff; }
+    .page img { width: 100%; display: block; }
+    .toast { position: absolute; left: 60px; bottom: 26px; z-index: 3; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px 0 7px; border-radius: 11px; background: var(--gf-bg-surface); border: 1px solid var(--gf-border); box-shadow: 0 10px 24px -8px rgba(26,26,25,.22); font-size: 13px; font-weight: 500; color: var(--gf-text); white-space: nowrap; }
+    .toast .t { width: 24px; height: 24px; border-radius: 7px; background: var(--gf-accent-tint); display: grid; place-items: center; }
+    .toast .t img { width: 15px; height: 15px; }
+    .toast .tag { padding: 2px 8px; border-radius: 999px; background: var(--gf-tint-green-bg); color: var(--gf-tint-green-ink); font-size: 11.5px; }
+    .pop { position: absolute; left: 470px; top: 54px; width: 270px; border-radius: 13px; border: 1px solid var(--gf-border); box-shadow: 0 30px 60px -16px rgba(26,26,25,.38); overflow: hidden; z-index: 2; }
+    .pop img { width: 100%; display: block; }
+  </style></head><body>
+    <div class="glow"></div>
+    <span class="grid" style="left:-50px;top:300px;width:300px;height:220px"></span><span class="grid" style="left:250px;top:420px;width:320px;height:220px"></span>
+    <div class="logo"><span><img src="${LOGO}"></span>GoFully</div>
+    <h1>The screenshot studio that <em>stays on your device.</em></h1>
+    <p class="sub">Full page, redact, measure, OCR, markup and PDF. Free, no account.</p>
+    <div class="chips">${popup.icons.map((i) => `<i>${i.svg}</i>`).join("")}</div>
+    <div class="right">
+      <div class="bar"><i></i><i></i><i></i><span class="url">🔒&nbsp; app.ledgerly.example/customers</span></div>
+      <div class="page"><img src="${dataUrl(shot.buf)}"></div>
+      <div class="toast"><span class="t"><img src="${LOGO}"></span>Full page captured · 1280 × 4056 px<span class="tag">1 image</span></div>
+      <div class="pop"><img src="${dataUrl(popup.buf)}"></div>
+    </div>
+  </body></html>`);
+  await tile.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); });
+  const png = await tile.screenshot({ type: "png" });
+  fs.writeFileSync(path.join(OUT, "promo-marquee@2x.png"), png);
+  await sharp(png).resize(W, H).flatten({ background: "#014073" }).png().toFile(path.join(OUT, "promo-marquee.png"));
+  console.log("wrote", path.relative(ROOT, path.join(OUT, "promo-marquee.png")));
+  await tile.close();
+}
+
+if (process.env.GF_ONLY === "promo") {
+  await composer.close();
+  await ctx.close();
+  server.close();
+  process.exit(0);
 }
 
 // ─── 02 · Redact before you capture ──────────────────────────────────────────

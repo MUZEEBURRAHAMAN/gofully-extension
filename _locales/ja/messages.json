@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "GoFully - ページ全体のスクリーンショット、OCR＆エディター",
+    "description": "Extension name in the store and toolbar (max 75 characters)"
+  },
+  "shortName": {
+    "message": "GoFully",
+    "description": "Short name"
+  },
+  "appDesc": {
+    "message": "端末内で完結するスクリーンショットスタジオ。ページ全体、墨消し、計測、OCR、注釈、PDF。無料・アカウント不要。",
+    "description": "Store short description (max 132 characters)"
+  }
+}

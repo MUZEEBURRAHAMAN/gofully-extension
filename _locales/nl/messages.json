@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "GoFully - Screenshot van hele pagina, OCR en editor",
+    "description": "Extension name in the store and toolbar (max 75 characters)"
+  },
+  "shortName": {
+    "message": "GoFully",
+    "description": "Short name"
+  },
+  "appDesc": {
+    "message": "De screenshotstudio die op je apparaat blijft: hele pagina, afschermen, meten, OCR, aantekeningen en PDF. Gratis, geen account.",
+    "description": "Store short description (max 132 characters)"
+  }
+}

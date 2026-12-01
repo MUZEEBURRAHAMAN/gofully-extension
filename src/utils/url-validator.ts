@@ -34,7 +34,8 @@ export function isSupportedCapturePage(url?: string | null): PageSupportResult {
     cleanUrl.startsWith("https://chromewebstore.google.com") ||
     cleanUrl.startsWith("https://chrome.google.com/webstore") ||
     cleanUrl.startsWith("http://chromewebstore.google.com") ||
-    cleanUrl.startsWith("http://chrome.google.com/webstore")
+    cleanUrl.startsWith("http://chrome.google.com/webstore") ||
+    cleanUrl.startsWith("https://microsoftedge.microsoft.com/addons")
   ) {
     return {
       supported: false,

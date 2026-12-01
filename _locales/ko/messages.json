@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "GoFully - 전체 페이지 스크린샷, OCR 및 편집기",
+    "description": "Extension name in the store and toolbar (max 75 characters)"
+  },
+  "shortName": {
+    "message": "GoFully",
+    "description": "Short name"
+  },
+  "appDesc": {
+    "message": "기기 안에서만 작동하는 스크린샷 스튜디오: 전체 페이지, 가리기, 측정, OCR, 주석, PDF. 무료, 계정 불필요.",
+    "description": "Store short description (max 132 characters)"
+  }
+}

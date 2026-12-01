@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "GoFully - Chụp toàn trang, OCR và trình chỉnh sửa",
+    "description": "Extension name in the store and toolbar (max 75 characters)"
+  },
+  "shortName": {
+    "message": "GoFully",
+    "description": "Short name"
+  },
+  "appDesc": {
+    "message": "Studio chụp màn hình chạy ngay trên thiết bị của bạn: toàn trang, che thông tin, đo đạc, OCR, chú thích và PDF. Miễn phí.",
+    "description": "Store short description (max 132 characters)"
+  }
+}

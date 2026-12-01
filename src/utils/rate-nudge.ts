@@ -4,8 +4,16 @@
 // without an extra setAccessLevel call), and durability isn't a concern
 // here, so local keeps this simple.
 
-export const RATE_URL =
+const CHROME_RATE_URL =
   "https://chromewebstore.google.com/detail/gofully/akfbmhmdlbmljklgajkgoekobofhhofc";
+/** Fill in with the Edge Add-ons listing once it is published; until then Edge users aren't asked to rate. */
+const EDGE_RATE_URL = "";
+
+/** Running in Microsoft Edge (the same package is published to both stores). */
+export const isEdge = () => typeof navigator !== "undefined" && /\bEdg\//.test(navigator.userAgent);
+
+/** Where "Rate GoFully" goes: the store this copy was installed from. Empty when there is none yet. */
+export const RATE_URL = isEdge() ? EDGE_RATE_URL : CHROME_RATE_URL;
 
 const STATE_KEY = "gf_rate";
 const PENDING_KEY = "gf_rate_pending";
@@ -62,6 +70,7 @@ export async function recordCaptureCompleted(): Promise<void> {
  * immediately after every capture).
  */
 export async function claimPendingRateNudge(): Promise<boolean> {
+  if (!RATE_URL) return false; // no store listing to send people to (Edge, before it's published)
   try {
     const stored = await chrome.storage.local.get(PENDING_KEY);
     if (!(stored as Record<string, unknown>)[PENDING_KEY]) return false;
@@ -74,6 +83,7 @@ export async function claimPendingRateNudge(): Promise<boolean> {
 
 /** User clicked "Yes, rate it" (or the persistent header button). */
 export async function markRatedYes(): Promise<void> {
+  if (!RATE_URL) return;
   try {
     const state = await getState();
     state.status = "rated";

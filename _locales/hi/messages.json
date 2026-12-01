@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "GoFully - पूरे पेज का स्क्रीनशॉट, OCR और एडिटर",
+    "description": "Extension name in the store and toolbar (max 75 characters)"
+  },
+  "shortName": {
+    "message": "GoFully",
+    "description": "Short name"
+  },
+  "appDesc": {
+    "message": "स्क्रीनशॉट स्टूडियो जो आपके डिवाइस पर ही रहता है: पूरा पेज, छिपाना, माप, OCR, मार्कअप और PDF। मुफ़्त, अकाउंट नहीं चाहिए।",
+    "description": "Store short description (max 132 characters)"
+  }
+}

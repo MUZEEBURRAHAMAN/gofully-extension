@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "GoFully - Captura de pantalla completa, OCR y editor",
+    "description": "Extension name in the store and toolbar (max 75 characters)"
+  },
+  "shortName": {
+    "message": "GoFully",
+    "description": "Short name"
+  },
+  "appDesc": {
+    "message": "El estudio de capturas que se queda en tu dispositivo: página completa, ocultar datos, medir, OCR, notas y PDF. Gratis, sin cuenta.",
+    "description": "Store short description (max 132 characters)"
+  }
+}

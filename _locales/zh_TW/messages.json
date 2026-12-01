@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "GoFully - 整頁截圖、OCR 文字辨識與編輯器",
+    "description": "Extension name in the store and toolbar (max 75 characters)"
+  },
+  "shortName": {
+    "message": "GoFully",
+    "description": "Short name"
+  },
+  "appDesc": {
+    "message": "完全在本機運作的截圖工作室：整頁截圖、遮蔽、測量、OCR、標註與 PDF。免費，不需帳號。",
+    "description": "Store short description (max 132 characters)"
+  }
+}

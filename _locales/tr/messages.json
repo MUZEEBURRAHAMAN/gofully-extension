@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "GoFully - Tam Sayfa Ekran Görüntüsü, OCR ve Düzenleyici",
+    "description": "Extension name in the store and toolbar (max 75 characters)"
+  },
+  "shortName": {
+    "message": "GoFully",
+    "description": "Short name"
+  },
+  "appDesc": {
+    "message": "Cihazınızda kalan ekran görüntüsü stüdyosu: tam sayfa, gizleme, ölçüm, OCR, not ekleme ve PDF. Ücretsiz, hesap gerekmez.",
+    "description": "Store short description (max 132 characters)"
+  }
+}

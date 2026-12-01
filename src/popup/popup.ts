@@ -5,7 +5,7 @@ import { generateFilename } from "../utils/image";
 import { isSupportedCapturePage, type PageSupportResult } from "../utils/url-validator";
 import { applyTheme, watchTheme } from "../utils/theme";
 import { initI18n, t, watchLanguage } from "../utils/i18n";
-import { markRatedYes } from "../utils/rate-nudge";
+import { markRatedYes, RATE_URL } from "../utils/rate-nudge";
 import { icon } from "../ui/ds/icons";
 import { illustration } from "../ui/ds/illustrations";
 
@@ -104,6 +104,8 @@ document.getElementById("helpBtn")?.addEventListener("click", () => {
   chrome.tabs.create({ url: chrome.runtime.getURL("help.html") });
 });
 
+// The star rates GoFully in the store it came from; hidden where there's no listing yet (Edge, for now).
+if (!RATE_URL) document.getElementById("rateUsBtn")?.setAttribute("hidden", "");
 document.getElementById("rateUsBtn")?.addEventListener("click", () => {
   markRatedYes().catch(() => {});
 });

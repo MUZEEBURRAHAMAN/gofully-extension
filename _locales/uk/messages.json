@@ -1,0 +1,14 @@
+{
+  "appName": {
+    "message": "GoFully - знімок усієї сторінки, OCR і редактор",
+    "description": "Extension name in the store and toolbar (max 75 characters)"
+  },
+  "shortName": {
+    "message": "GoFully",
+    "description": "Short name"
+  },
+  "appDesc": {
+    "message": "Студія знімків екрана, що працює лише на вашому пристрої: уся сторінка, приховування, вимірювання, OCR, позначки й PDF. Безкоштовно.",
+    "description": "Store short description (max 132 characters)"
+  }
+}
