@@ -63,9 +63,6 @@ const RELEASES: Release[] = [
         items: [
           <><strong>Multi-tab batch capture</strong> — capture several open tabs in one action, export as one file.</>,
           <><strong>Structured table extraction</strong> — detect tables in a capture and export as CSV, not just flat text.</>,
-          <><strong>Screen recording</strong> — capture short clips, not just stills.</>,
-          <><strong>GoFully Studio</strong> — a standalone workspace for organizing and editing captures beyond the popup.</>,
-          <><strong>Video annotation</strong> — the same arrows, callouts, and blur tools, extended to recordings.</>,
         ],
       },
     ],
@@ -76,12 +73,59 @@ const RELEASES: Release[] = [
     ),
   },
   {
+    id: "v1-3-0",
+    tag: "v1.3.0",
+    status: "latest",
+    date: "December 2026",
+    title: "Screen recording and the Video Studio",
+    summary: "Record your screen, your camera or both, then edit the recording into a polished video and export an MP4, all on your device. No account, no watermark, no length limit and no new permissions.",
+    highlights: [
+      { title: "Record", body: "Record a tab, a window or your whole screen, with your camera and microphone. Noise suppression and echo cancellation clean up your voice, and the recorder opens as a small window that turns into Pause and Stop.", shot: { src: "/landing/record-2.webp", alt: "The New recording window centred over a web page", w: 2560, h: 1680 } },
+      { title: "The Video Studio", body: "Trim, split and speed up clips, zoom in, add text, images and blur boxes, place your camera and pick a background. Sound has its own lane, and eye switches turn sound or picture off.", shot: { src: "/landing/record-3.webp", alt: "The Video Studio with a zoom, a text callout and the timeline lanes", w: 2560, h: 1680 } },
+      { title: "Auto zoom and clicks", body: "Record a tab and GoFully notes your clicks and shortcuts there. Auto zoom adds zooms that follow your cursor, with click ripples and shortcut captions. Typed characters are never recorded.", shot: { src: "/landing/record-5.webp", alt: "A zoom on a click next to the Clicks and keys controls", w: 2560, h: 1680 } },
+      { title: "Export", body: "Name the file, pick MP4 or WebM, the resolution and frame rate, and see a preview and the size first. Export usually takes a fraction of the recording's length.", shot: { src: "/landing/record-4.webp", alt: "The Export dialog with a preview, the file name and settings", w: 2560, h: 1680 } },
+    ],
+    groups: [
+      {
+        title: "Recording",
+        items: [
+          "Screen, Screen + camera or Camera only, from the popup's new Video tab.",
+          "Microphone with noise suppression and echo cancellation, tab and system sound, and a 3, 5 or 10 second countdown.",
+          "A small Start bar window, centred, that turns into Pause, Restart, Discard and Stop at the bottom of the screen, plus a floating control window.",
+          "Crash-safe: each second is saved on your device as you record, and a lost recording is offered back next time.",
+          "When you record a tab: Draw on page and Blur on page, and clicks and shortcuts noted for the Video Studio (never typed characters, nothing in password fields).",
+        ],
+      },
+      {
+        title: "Video Studio",
+        items: [
+          "Trim, split, delete and speed up clips (0.5× to 4×), with fades between clips.",
+          "Zooms you aim yourself, or Auto zoom from your clicks, following the cursor.",
+          "Camera as a bubble, a circle, split or full screen, with layout changes for part of the video.",
+          "Text callouts in four styles with animations, images and logos, and blur or pixelate boxes that stay put when you zoom.",
+          "Click ripples, a cursor highlight and shortcut captions from tab recordings.",
+          "Twelve backgrounds or your own image, padding, corners, shadow, 16:9, 9:16, 1:1 and 4:5, saved styles and a look for every new recording.",
+          "Sound on its own lane with a waveform, and eye switches for sound and picture.",
+          "Export MP4 or WebM at 720p, 1080p or original size, 30 or 60 fps, with a preview, the file name and a size estimate first. Fast export renders on your device, several times faster than real time.",
+          "A short tour the first time you open it, and How it works to replay it. In English, German, Spanish, French and Portuguese.",
+        ],
+      },
+      {
+        title: "Measure and the store",
+        items: [
+          "Measure shows borders and corners, checks numbers against a 4 or 8 px grid, captures the measurements (Capture specs), and Shift-drag measures every element in an area.",
+          "The store name and description now come in 25 languages.",
+        ],
+      },
+    ],
+  },
+  {
     id: "v1-1-3",
     tag: "v1.1.3",
-    status: "latest",
+    status: "shipped",
     date: "November 2026",
     title: "Redact, measure and draw on the live page, and a full redesign",
-    summary: "The biggest release so far, now on the Chrome Web Store. New tools that work on the live page, a new after-capture stack, a stronger editor and a new look, with no new permissions.",
+    summary: "New tools that work on the live page, a new after-capture stack, a stronger editor and a new look, with no new permissions.",
     highlights: [
       { title: "Redact page", body: "Hide emails, card numbers, phone numbers, ID numbers and API keys on the live page before you capture. Click anything else to hide it too, and Done puts the page back.", shot: { src: "/landing/redact-page-3.webp", alt: "Emails, a card number and an API key covered on a live billing page", w: 2560, h: 1680 } },
       { title: "Measure", body: "Hover any element to see what it is, its size, padding, margin and text style. Click one to see the gap to another, drag for a free ruler, and pick any colour on screen.", shot: { src: "/landing/measure-3.webp", alt: "Two cards measured with the 20 px gap between them", w: 2560, h: 1680 } },

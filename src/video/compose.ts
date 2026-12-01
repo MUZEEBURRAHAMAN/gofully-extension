@@ -76,6 +76,8 @@ export interface Project {
   bgImage?: string;
   /** Drawn from the tracked clicks, cursor and keys. */
   cursor?: { clicks: boolean; highlight: boolean; keys: boolean };
+  /** The eye switch on the clip lane: leave the footage out (background, text and images stay). */
+  videoHidden?: boolean;
 }
 
 export const DEFAULT_SPLIT = { side: "right" as const, screen: "fill" as const, width: 45, spacing: 4 };
@@ -379,6 +381,7 @@ export function compose(
   t: number,
   info: FrameInfo = {},
 ): void {
+  if (p.videoHidden) { screen = null; camera = null; }
   frameEvents = info.events ?? null;
   const cam = camera && camera.videoWidth && (p.camera.enabled || !screen) ? camera : null;
   const lay = cam ? layoutAt(p, t) : null;

@@ -116,6 +116,35 @@
 @media (min-width: 900px) { .band { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px; } .bandFlip .bandShot { order: -1; } }
 
 /* ── Tools grid ── */
+/* /demo page */
+.demoPage { padding: 8px 0 96px; }
+.demoNote { margin: 28px auto 0; max-width: 640px; text-align: center; color: var(--gf-text-3); font-size: 14px; line-height: 1.6; }
+.demoNote a { color: var(--gf-link); }
+
+/* Interactive demo teaser on the home page */
+.teaser { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 40px; text-align: left; }
+.teaserShot { position: relative; display: block; border-radius: var(--gf-r-xl); overflow: hidden; border: 1px solid var(--gf-border); box-shadow: var(--gf-shadow-lg); background: var(--gf-bg-surface); }
+.teaserShot img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+.teaserShot:hover img { transform: scale(1.015); }
+.teaserShot:focus-visible { outline: 2px solid var(--gf-ring); outline-offset: 3px; }
+.teaserPlay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px 0 18px; border-radius: 999px; background: var(--gf-navy); color: var(--gf-white); font-size: 16px; font-weight: 600; box-shadow: var(--gf-shadow-lg); }
+.teaserList { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.teaserItem { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--gf-r-md); color: var(--gf-text); text-decoration: none; transition: background .15s; }
+.teaserItem:hover { background: var(--gf-bg-hover); }
+.teaserItem:focus-visible { outline: 2px solid var(--gf-ring); outline-offset: 1px; }
+.teaserItem > :first-child { flex: none; }
+.teaserText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.teaserText strong { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; }
+.teaserText > span { color: var(--gf-text-3); font-size: 13.5px; }
+.teaserArrow { flex: none; display: inline-flex; color: var(--gf-text-3); }
+.teaserAll { margin: 12px 0 0 12px; }
+@media (min-width: 980px) { .teaser { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; } }
+
+/* Feature groups: a short heading, then the bands for that half of GoFully */
+.bandGroup { scroll-margin-top: 72px; }
+.groupHead { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.groupHead .lead { margin-top: 0; }
+
 .grid3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 48px; text-align: left; }
 .tool { display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid var(--gf-border); border-radius: var(--gf-r-lg); background: var(--gf-bg-surface); }
 .toolTop { display: flex; align-items: center; justify-content: space-between; }

@@ -18,7 +18,7 @@ const SUGGESTED_LINKS = [
   {
     title: "Core Features",
     desc: "Explore scrolling capture, local OCR, markup editor, and beautifier.",
-    href: "/#features",
+    href: "/demo",
     tag: "Tools",
     icon: "sparkles" as IconName,
   },

@@ -58,7 +58,7 @@
     .rec-btn { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gf-s-2); min-width: 0; padding: 10px var(--gf-s-3); text-align: left; }
     .rec-btn.primary { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: var(--gf-s-3); padding: 14px; }
     .rec-btn.primary .m-text { flex: 1; }
-    .rec-dot { width: 10px; height: 10px; border-radius: 50%; corner-shape: round; background: #ff4d4f; flex: none; }
+    .rec-dot { width: 10px; height: 10px; border-radius: 50%; corner-shape: round; background: var(--gf-error); flex: none; }
     .rec-opts { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; padding: var(--gf-s-3); }
     .rec-opt { display: flex; align-items: center; justify-content: space-between; gap: var(--gf-s-2); color: var(--gf-text-2); }
     .rec-opt label { display: inline-flex; align-items: center; gap: var(--gf-s-2); cursor: pointer; }
@@ -264,7 +264,7 @@
         <select class="gf-select delay-select" id="recCountdown" aria-label="Countdown before recording"><option value="0">Off</option><option value="3" selected>3 s</option><option value="5">5 s</option></select>
       </div>
     </div>
-    <div class="rec-foot gf-t-small"><span>Edit every recording in Video Studio</span><button class="gf-btn gf-btn--ghost" id="recLibraryBtn" type="button">Recordings</button></div>
+    <div class="rec-foot gf-t-small"><span>Edit every recording in Video Studio</span><button class="gf-btn gf-btn--ghost" id="recLibraryBtn" type="button">My recordings</button></div>
   </section>
 
   <!-- Last capture -->

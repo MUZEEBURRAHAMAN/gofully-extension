@@ -99,7 +99,16 @@
     .zoom.ov.sel { background: #ea580c; color: #fff; box-shadow: none; }
     .zoom .lbl-t { overflow: hidden; text-overflow: ellipsis; }
     .lane.zooms.thin { height: 34px; }
-    .gutter .g-lay, .gutter .g-ov { height: 34px; }
+    .gutter .g-lay, .gutter .g-ov, .gutter .g-aud { height: 34px; }
+    /* Eye switches: show or hide the video, play or silence the sound */
+    .eye { width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--gf-text-2); cursor: pointer; display: grid; place-items: center; padding: 0; }
+    .eye:hover { background: var(--gf-bg-hover); color: var(--gf-text); }
+    .eye[aria-pressed="false"] { color: var(--gf-text-placeholder); }
+    .eye:focus-visible { outline: 2px solid var(--gf-brand); outline-offset: 1px; }
+    .lane.off .clip, .lane.off .aud { opacity: .35; }
+    .aud { position: absolute; top: 3px; bottom: 3px; border-radius: 6px; background-color: var(--gf-accent-tint); background-repeat: no-repeat; cursor: pointer; overflow: hidden; box-shadow: inset 0 0 0 1px var(--gf-accent-border); }
+    .aud.sel { outline: 2px solid var(--gf-brand); outline-offset: 1px; }
+    .aud .wave { position: absolute; inset: 2px 0; background-repeat: no-repeat; opacity: .9; pointer-events: none; }
     .stage.ov-drag #preview { cursor: move; }
     .ov-text { width: 100%; box-sizing: border-box; min-height: 64px; padding: 8px 10px; border: 1px solid var(--gf-border); border-radius: 8px; background: var(--gf-bg-surface); color: var(--gf-text); font: 13px/1.4 var(--gf-font-sans); resize: vertical; }
     .ov-text:focus { outline: 2px solid var(--gf-brand); outline-offset: -1px; }
@@ -226,6 +235,41 @@
     .confirm div { width: 340px; display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 14px; background: var(--gf-bg-surface); box-shadow: var(--gf-shadow-overlay); }
     .confirm p { margin: 0; color: var(--gf-text-2); }
     .confirm nav { display: flex; justify-content: flex-end; gap: 8px; }
+    .confirm h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--gf-text); }
+
+    /* Export dialog */
+    .xdlg { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; background: rgba(10,10,10,.45); padding: 16px; }
+    .xcard { width: min(520px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; background: var(--gf-bg-surface); box-shadow: var(--gf-shadow-overlay); }
+    .xprev { border-radius: 10px; overflow: hidden; background: var(--gf-bg-sunken); display: grid; place-items: center; max-height: 260px; }
+    .xprev canvas { display: block; max-width: 100%; max-height: 260px; }
+    .xcard h2 { margin: 2px 0 0; font-size: 20px; font-weight: 700; letter-spacing: -.2px; color: var(--gf-text); }
+    .xbody { display: flex; flex-direction: column; gap: 10px; }
+    .xfield { display: flex; flex-direction: column; gap: 6px; }
+    .xl { font-size: 12.5px; font-weight: 600; color: var(--gf-text-2); }
+    .xrow { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 10px; }
+    .xrow .tog { justify-self: start; }
+    .xinfo { margin: 0; font-size: 12.5px; color: var(--gf-text-3); font-variant-numeric: tabular-nums; }
+    .xbar { height: 8px; border-radius: 99px; background: var(--gf-bg-sunken); overflow: hidden; }
+    .xbar span { display: block; height: 100%; width: 0; background: var(--gf-brand); border-radius: 99px; transition: width .2s; }
+    .xsaved { margin: 0; font-size: 14px; color: var(--gf-text); }
+    .xnav { display: flex; justify-content: flex-end; gap: 8px; }
+
+    /* First-visit tour: the hole lights up one part of the Studio, the card explains it */
+    .tour { position: fixed; inset: 0; z-index: 50; }
+    .tour-hole { position: fixed; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(10,10,10,.55); outline: 2px solid var(--gf-sky); outline-offset: 2px; transition: all .25s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+    .tour-card { position: fixed; width: 320px; padding: 18px; border-radius: 14px; background: var(--gf-bg-surface); box-shadow: var(--gf-shadow-overlay); transition: left .25s, top .25s; }
+    .tour-card h3 { margin: 0 28px 6px 0; font-size: 15px; font-weight: 600; color: var(--gf-text); }
+    .tour-card p { margin: 0 0 14px; font-size: 13px; line-height: 1.5; color: var(--gf-text-2); }
+    .tour-x { position: absolute; right: 10px; top: 10px; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--gf-text-3); cursor: pointer; }
+    .tour-x:hover { background: var(--gf-bg-hover); }
+    .tour-foot { display: flex; align-items: center; gap: 8px; }
+    .tour-foot #tourStep { flex: 1; font-size: 12px; color: var(--gf-text-3); }
+    .tour-dots { display: none; }
+    .name-row { display: flex; align-items: center; height: 38px; border: 1px solid var(--gf-border-strong); border-radius: 8px; background: var(--gf-bg-surface); padding: 0 10px; gap: 4px; }
+    .name-row:focus-within { outline: 2px solid var(--gf-brand); outline-offset: -1px; border-color: transparent; }
+    .name-row input:focus, .name-row input:focus-visible { outline: none !important; box-shadow: none !important; }
+    .name-row input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 14px var(--gf-font-sans); color: var(--gf-text); }
+    .name-row span { color: var(--gf-text-3); font-size: 13px; }
     @media (prefers-reduced-motion: reduce) { .grow, .chev, .tog i, .tog i::after, .saved { transition: none; } }
   </style>
 </head>
@@ -235,7 +279,8 @@
   <div class="title"><b id="recTitle">Video Studio</b><span id="recMeta"></span></div>
   <span class="saved" id="saved" aria-live="polite"><i class="gf-icon" data-icon="check" data-size="14"></i>Saved</span>
   <div class="acts">
-    <a class="gf-btn gf-btn--ghost gf-btn--md" id="libBtn" href="studio.html">Recordings</a>
+    <button class="gf-btn gf-btn--ghost gf-btn--md hidden" id="tourBtn" type="button" title="A short tour of the Video Studio"><i class="gf-icon" data-icon="help" data-size="16"></i>How it works</button>
+    <a class="gf-btn gf-btn--ghost gf-btn--md" id="libBtn" href="studio.html">My recordings</a>
     <a class="gf-btn gf-btn--secondary gf-btn--md" id="newBtn" href="recorder.html"><i class="gf-icon" data-icon="record" data-size="16"></i>New recording</a>
     <button class="gb hidden" id="inspBtn" type="button" aria-pressed="true" title="Hide inspector (⌘I)" aria-label="Show or hide the inspector"><i class="gf-icon" data-icon="layers" data-size="18"></i></button>
   </div>
@@ -244,7 +289,7 @@
 <!-- Library: every recording on this device -->
 <section class="library hidden" id="library">
   <div class="lib-h">
-    <h1 class="gf-t-title">Recordings</h1>
+    <h1 class="gf-t-title">My recordings</h1>
     <input class="gf-input" id="libSearch" type="search" placeholder="Search recordings" aria-label="Search recordings">
   </div>
   <div class="gf-banner gf-banner--warning hidden lib-recover" id="libRecover" role="status"><span id="libRecoverText"></span><span class="lib-recover-acts"><button class="gf-btn gf-btn--primary gf-btn--md" id="libRecoverBtn" type="button">Recover</button><button class="gf-btn gf-btn--ghost gf-btn--md" id="libRecoverDiscard" type="button">Discard</button></span></div>
@@ -296,16 +341,18 @@
         </div>
       </div>
       <div class="tracks">
-        <div class="gutter" aria-hidden="true">
-          <span class="g-clip" title="Clips"><i class="gf-icon" data-icon="play" data-size="16"></i></span>
-          <span class="g-zoom" title="Zooms"><i class="gf-icon" data-icon="zoom-in" data-size="16"></i></span>
-          <span class="g-lay" id="gLay" title="Camera layout"><i class="gf-icon" data-icon="webcam" data-size="16"></i></span>
-          <span class="g-ov" title="Text, images and blur"><i class="gf-icon" data-icon="text" data-size="16"></i></span>
+        <div class="gutter">
+          <span class="g-clip"><button class="eye" id="videoEye" type="button" aria-pressed="true" aria-label="Video on"></button></span>
+          <span class="g-aud" id="gAud"><button class="eye" id="audioEye" type="button" aria-pressed="true" aria-label="Sound on"></button></span>
+          <span class="g-zoom" title="Zooms" aria-hidden="true"><i class="gf-icon" data-icon="zoom-in" data-size="16"></i></span>
+          <span class="g-lay" id="gLay" title="Camera layout" aria-hidden="true"><i class="gf-icon" data-icon="webcam" data-size="16"></i></span>
+          <span class="g-ov" title="Text, images and blur" aria-hidden="true"><i class="gf-icon" data-icon="text" data-size="16"></i></span>
         </div>
         <div class="lanes-scroll" id="lanesScroll">
           <div class="lanes" id="lanes">
             <div class="ruler" id="ruler"></div>
             <div class="lane" id="clipLane"></div>
+            <div class="lane zooms thin" id="audLane"></div>
             <div class="lane zooms" id="zoomLane"><span class="lane-hint" id="zoomHint">Right-click or press Z to add a zoom at the playhead</span></div>
             <div class="lane zooms thin" id="layLane"><span class="lane-hint" id="layHint">Change the camera layout for part of the video: Add, then Camera layout</span></div>
             <div class="lane zooms thin" id="ovLane"><span class="lane-hint" id="ovHint">Add text, an image or a blur box at the playhead (T)</span></div>
@@ -516,12 +563,50 @@
           <div class="segs" id="qSeg"><button type="button" data-v="720">720p</button><button type="button" data-v="1080">1080p</button><button type="button" data-v="0">Original</button></div>
           <div class="lbl">Frame rate</div>
           <div class="segs" id="fpsSeg"><button type="button" data-v="30">30 fps</button><button type="button" data-v="60">60 fps</button></div>
+          <label class="check" style="margin-top:6px"><input type="checkbox" id="askName">Show export options first</label>
           <hr style="border:0;border-top:1px solid var(--gf-border);margin:4px 0">
           <button class="wide" id="rawBtn" type="button"><i class="gf-icon" data-icon="download" data-size="16"></i>Download original recording</button>
         </div>
       </div>
     </div>
   </aside>
+</div>
+<!-- Export: preview, name and settings, then progress and the saved file, in one dialog -->
+<div class="xdlg hidden" id="exportDialog" role="dialog" aria-modal="true" aria-labelledby="xTitle">
+  <div class="xcard">
+    <div class="xprev"><canvas id="xPreview" width="640" height="360"></canvas></div>
+    <h2 id="xTitle">Export your video</h2>
+    <div class="xbody" id="xSetup">
+      <label class="xfield"><span class="xl">File name</span><span class="name-row"><input id="xName" type="text" spellcheck="false" autocomplete="off" aria-label="File name"><span id="xExt">.mp4</span></span></label>
+      <div class="xrow"><span class="xl">Format</span><div class="segs" id="xFmt"><button type="button" data-v="mp4">MP4</button><button type="button" data-v="webm">WebM</button></div></div>
+      <div class="xrow"><span class="xl">Resolution</span><div class="segs" id="xQ"><button type="button" data-v="720">720p</button><button type="button" data-v="1080">1080p</button><button type="button" data-v="0">Original</button></div></div>
+      <div class="xrow"><span class="xl">Frame rate</span><div class="segs" id="xFps"><button type="button" data-v="30">30 fps</button><button type="button" data-v="60">60 fps</button></div></div>
+      <div class="xrow" id="xSoundRow"><span class="xl">Sound</span><label class="tog" title="Include sound"><input type="checkbox" id="xSound" aria-label="Include sound"><i></i></label></div>
+      <p class="xinfo" id="xInfo"></p>
+      <label class="check"><input type="checkbox" id="xAsk" checked>Show these options every time</label>
+    </div>
+    <div class="xbody hidden" id="xRun">
+      <div class="xbar"><span id="xBar"></span></div>
+      <p class="xinfo"><b id="xPct">0%</b> · <span id="xLeft"></span></p>
+    </div>
+    <div class="xbody hidden" id="xDone"><p class="xsaved" id="xSaved"></p></div>
+    <nav class="xnav">
+      <button class="gf-btn gf-btn--secondary gf-btn--md" id="xCancel" type="button">Cancel</button>
+      <button class="gf-btn gf-btn--secondary gf-btn--md hidden" id="xShow" type="button">Show in folder</button>
+      <button class="gf-btn gf-btn--primary gf-btn--md" id="xStart" type="button"><i class="gf-icon" data-icon="download" data-size="16"></i>Export</button>
+    </nav>
+  </div>
+</div>
+
+<!-- First-visit tour -->
+<div class="tour hidden" id="tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+  <div class="tour-hole" id="tourHole"></div>
+  <div class="tour-card" id="tourCard">
+    <button class="tour-x" id="tourClose" type="button" aria-label="Close the tour">✕</button>
+    <h3 id="tourTitle"></h3>
+    <p id="tourBody"></p>
+    <div class="tour-foot"><span id="tourStep"></span><span class="tour-dots" id="tourDots"></span><button class="gf-btn gf-btn--secondary gf-btn--md" id="tourPrev" type="button">Previous</button><button class="gf-btn gf-btn--primary gf-btn--md" id="tourNext" type="button">Next</button></div>
+  </div>
 </div>
 <script src="studio.ts" type="module"></script>
 </body>

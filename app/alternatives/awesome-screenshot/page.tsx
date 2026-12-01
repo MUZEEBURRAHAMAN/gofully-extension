@@ -30,7 +30,7 @@ const articleJsonLd = {
     "A feature-by-feature comparison of GoFully vs Awesome Screenshot. Free on-device OCR, zero cloud lock-in.",
   isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
   datePublished: "2026-09-07",
-  dateModified: "2026-09-08",
+  dateModified: "2026-12-01",
   author: {
     "@type": "Organization",
     name: "GoFully",
@@ -49,6 +49,8 @@ const articleJsonLd = {
 
 const ROWS = [
   { feature: "Full page scrolling capture", gofully: "Yes, fast & free", awesome: "Yes", gofullyYes: true, awesomeYes: true },
+  { feature: "Screen recording", gofully: "Free, saved on your device", awesome: "Yes, uploaded to its cloud by default", gofullyYes: true, awesomeYes: true },
+  { feature: "Video editing", gofully: "Zooms, text, blur, camera layouts", awesome: "Basic trimming", gofullyYes: true, awesomeYes: false },
   { feature: "Local OCR text extraction", gofully: "Yes, 100% on-device", awesome: "Requires paid Cloud", gofullyYes: true, awesomeYes: false },
   { feature: "Privacy blur & redaction", gofully: "Included free", awesome: "Limited on free tier", gofullyYes: true, awesomeYes: false },
   { feature: "Mockup & beautifier backgrounds", gofully: "Included free", awesome: "Not offered", gofullyYes: true, awesomeYes: false },

@@ -1,22 +1,24 @@
 # GoFully
 
-> The screenshot studio that stays on your device. A free Chrome extension to capture a full page, one element, a region or a scrolling panel; hide private details before you capture; measure spacing and colors; read text and QR codes on-device; mark up, beautify and export to PNG, JPG, WebP or PDF. No account, no uploads.
+> The screenshot and screen recording studio that stays on your device. A free Chrome extension to capture a full page, one element, a region or a scrolling panel; record your screen, camera and microphone and edit the video in the Video Studio; hide private details; measure spacing and colors; read text and QR codes on-device; mark up, beautify and export to PNG, JPG, WebP, PDF, MP4 or WebM. No account, no uploads, no watermark.
 
-Status: v1.1.3 is live on the Chrome Web Store (November 2026).
+Status: v1.3.0 (December 2026) adds screen recording and the Video Studio.
 
 ## Key facts
 
-- Name: GoFully (Chrome Web Store title: "GoFully - Full Page Screenshot, OCR & Editor"). Not to be confused with GoFullPage, a different extension from a different developer.
-- What it is: a free Chrome extension for full page screenshots and screenshot editing.
+- Name: GoFully (Chrome Web Store title: "GoFully - Full Page Screenshot, Screen Recorder & OCR"). Not to be confused with GoFullPage, a different extension from a different developer.
+- What it is: a free Chrome extension for full page screenshots, screen recording, and editing both.
 - Price: free, every feature, no paid tier.
 - Account: none. No sign-up, no login.
-- Privacy: capture, OCR, redaction and editing run on the device. Screenshots are never uploaded; there is no analytics or tracking.
+- Privacy: capture, recording, OCR, redaction and editing run on the device. Screenshots and recordings are never uploaded; there is no analytics or tracking.
 - Browsers: Google Chrome and Chromium browsers (Microsoft Edge, Brave, Opera).
 - Capture modes: full page (scrolling), visible area, selected region, single element, scrolling panel.
 - Editing: arrows, shapes, text, highlighter, step numbers, blur, pixelate, black-box redaction, crop, beautify backgrounds and window frames.
 - Text: on-device OCR in English, Spanish, French, German, Portuguese and Simplified Chinese; QR code and barcode reading.
-- Export: PNG, JPG, WebP, multi-page PDF; copy to clipboard.
-- Languages of the interface: English, German, Spanish, French, Brazilian Portuguese.
+- Screen recording: a tab, a window or the whole screen; Screen + camera or Camera only; microphone with noise suppression and echo cancellation; tab and system sound; crash-safe (saved on the device every second); no length limit and no watermark.
+- Video Studio: trim, split, speed (0.5x to 4x), zooms, Auto zoom from clicks (tab recordings), click ripples, cursor highlight, shortcut captions, text, image and blur overlays, camera layouts and layout changes, backgrounds or your own image, fades, separate sound lane, saved styles.
+- Export: PNG, JPG, WebP, multi-page PDF; copy to clipboard. Videos: MP4 or WebM at 720p, 1080p or original size, 30 or 60 fps.
+- Languages of the interface: English, German, Spanish, French, Brazilian Portuguese. Store listing in 25 languages.
 - Install: https://chromewebstore.google.com/detail/gofully-full-page-screens/akfbmhmdlbmljklgajkgoekobofhhofc
 
 ## Core Features & Capabilities
@@ -33,7 +35,14 @@ Status: v1.1.3 is live on the Chrome Web Store (November 2026).
 - [Flexible High-Resolution Export](https://gofully-extension.vercel.app/guides/how-to-save-webpage-as-pdf): Export to paginated A4 PDF, PNG, WebP, JPG with unified quality control, and 4K UHD.
 - [Local Screenshot History](https://gofully-extension.vercel.app/): Rolling history of your last 50 captures stored only in browser local storage, searchable by the text inside each screenshot, with optional full-image reopening for the last 10.
 
-## New in v1.1.3
+## New in v1.3.0
+
+- [Record your screen in Chrome](https://gofully-extension.vercel.app/guides/how-to-record-your-screen-in-chrome): record a tab, a window or the whole screen with camera and microphone, then edit and export an MP4. Recordings stay on the device.
+- [Product demos with Auto zoom](https://gofully-extension.vercel.app/guides/how-to-make-a-product-demo-video): when a tab is recorded, GoFully notes clicks, the pointer path and shortcuts there (never typed characters, nothing in password fields); Auto zoom turns clicks into zooms that follow the cursor.
+- Export dialog: preview, file name, format, resolution, frame rate, sound and a size estimate; export renders on the device, usually several times faster than real time.
+- Measure: borders and corners, a 4 or 8 px grid check, Capture specs, and Shift-drag area specs.
+
+## Added in v1.1.3
 
 - Redact page: covers emails, card numbers, phone numbers, ID numbers, IBANs, IP addresses and API keys on the live page, in text and form fields, plus anything the user clicks. It keeps covering text that loads later, so full-page captures stay covered. Done restores the page. Runs on the device.
 - Measure: hover any element to see what it is, its size, padding, margin and text style; click one and hover another for the gap; drag a free ruler; pick any color on screen as hex.
@@ -43,11 +52,15 @@ Status: v1.1.3 is live on the Chrome Web Store (November 2026).
 
 ## Comparison & Alternatives
 
-- [GoFully Alternatives Hub](https://gofully-extension.vercel.app/alternatives): Feature-by-feature comparison against GoFullPage, Awesome Screenshot, FireShot, and Nimbus.
+- [GoFully Alternatives Hub](https://gofully-extension.vercel.app/alternatives): Feature-by-feature comparison against GoFullPage, Awesome Screenshot, FireShot, Nimbus, Loom and Screencastify.
+- [GoFully vs Loom](https://gofully-extension.vercel.app/alternatives/loom): records and edits on the device with no account and no 5-minute cap vs cloud video messaging with share links.
+- [GoFully vs Screencastify](https://gofully-extension.vercel.app/alternatives/screencastify): no watermark and no video count vs a classroom-focused recorder with a 10-video free plan.
 - [GoFully vs GoFullPage](https://gofully-extension.vercel.app/alternatives/gofullpage): 100% free capture with local OCR, free annotations, and redaction vs paywalled editing.
 - [GoFully vs Awesome Screenshot](https://gofully-extension.vercel.app/alternatives/awesome-screenshot): Zero cloud uploads and no account required vs cloud tracking and paywalls.
 - [GoFully vs FireShot](https://gofully-extension.vercel.app/alternatives/fireshot): Modern CleanShot design and free multi-page PDF export vs legacy UI and paid pro license.
 - [GoFully vs Nimbus Capture](https://gofully-extension.vercel.app/alternatives/nimbus): Lightweight, offline performance vs bloated cloud-sync software.
+
+- [Interact with GoFully](https://gofully-extension.vercel.app/demo): eleven short demos of the real extension on a real page, from screen recording to full page capture.
 
 ## Guides & Documentation
 

@@ -5,10 +5,11 @@
 // progress bar while it runs.
 
 import { ICONS } from "../ui/ds/icons";
-import { getRecording, listRecordings, deleteRecording, saveProject, formatTime, type Recording } from "./recordings-db";
+import { getRecording, listRecordings, deleteRecording, saveProject, renameRecording, formatTime, type Recording } from "./recordings-db";
 import { orphanedSessions, recoverSession, discardSession } from "./live-store";
 import { fastExport, FastExportUnsupported } from "./fast-export";
 import { translatePage, tr } from "./i18n";
+import { startTour, type TourStep } from "./tour";
 import {
   BACKGROUNDS, compose, canvasSize, defaultProject, normalizeProject, totalLength, clipLength,
   outputToSource, sourceToOutput, type Project, type Zoom, type Look,
@@ -331,6 +332,18 @@ const scroller = $("lanesScroll");
 const lanes = $("lanes");
 const clipLane = $("clipLane");
 const zoomLane = $("zoomLane");
+const audLane = $("audLane");
+
+const EYE_ON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+const EYE_OFF = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.6 3.6M6.6 6.6C3.6 8.6 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>`;
+/** An eye switch: open eye when the track is in the video, crossed out when it's left out. */
+function setEye(b: HTMLElement, on: boolean, what: "Sound" | "Video"): void {
+  b.innerHTML = on ? EYE_ON : EYE_OFF;
+  b.setAttribute("aria-pressed", String(on));
+  const label = tr(on ? `${what} on: click to turn it off` : `${what} off: click to turn it on`);
+  b.setAttribute("aria-label", label);
+  b.title = label;
+}
 const layLane = $("layLane");
 const ovLane = $("ovLane");
 const laneW = () => lanes.clientWidth;
@@ -418,6 +431,15 @@ function select(kind: SelKind | null, v?: number | string): void {
 function renderTimeline(): void {
   renderRuler();
   clipLane.querySelectorAll(".clip").forEach((n) => n.remove());
+  audLane.querySelectorAll(".aud").forEach((n) => n.remove());
+  // Eye switches: the lanes they control fade when off.
+  const soundOn = project.audio!.enabled, videoOn = !project.videoHidden;
+  audLane.classList.toggle("off", !soundOn);
+  clipLane.classList.toggle("off", !videoOn);
+  setEye($("audioEye"), soundOn, "Sound");
+  setEye($("videoEye"), videoOn, "Video");
+  audLane.classList.toggle("hidden", !rec.hasAudio);
+  $("gAud").classList.toggle("hidden", !rec.hasAudio);
   zoomLane.querySelectorAll(".zoom").forEach((n) => n.remove());
   const k = pps();
   let x = 0;
@@ -433,13 +455,30 @@ function renderTimeline(): void {
       el.style.backgroundSize = `${(duration * k) / sp}px 100%`;
       el.style.backgroundPosition = `${(-c.start * k) / sp}px 0`;
     }
-    el.innerHTML = `${wave ? '<span class="wave"></span>' : ""}<span class="name"></span>${sp !== 1 ? `<span class="speed">${sp}×</span>` : ""}<span class="handle l"></span><span class="handle r"></span>`;
-    const wv = el.querySelector<HTMLElement>(".wave");
-    if (wv) {
-      wv.style.backgroundImage = `url("${wave}")`;
-      wv.style.backgroundSize = `${(duration * k) / sp}px 100%`;
-      wv.style.backgroundPosition = `${(-c.start * k) / sp}px 0`;
-      wv.classList.toggle("muted", !project.audio!.enabled);
+    el.innerHTML = `<span class="name"></span>${sp !== 1 ? `<span class="speed">${sp}×</span>` : ""}<span class="handle l"></span><span class="handle r"></span>`;
+    // The sound of this clip, on its own lane right under it.
+    if (rec.hasAudio) {
+      const a = document.createElement("div");
+      a.className = `aud${i === selClip ? " sel" : ""}`;
+      a.style.left = `${x + 1}px`;
+      a.style.width = `${Math.max(6, w - 2)}px`;
+      a.title = tr("Sound of clip {n}", { n: i + 1 });
+      if (wave) {
+        const wv = document.createElement("span");
+        wv.className = "wave";
+        wv.style.backgroundImage = `url("${wave}")`;
+        wv.style.backgroundSize = `${(duration * k) / sp}px 100%`;
+        wv.style.backgroundPosition = `${(-c.start * k) / sp}px 0`;
+        a.append(wv);
+      }
+      a.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        e.stopPropagation();
+        const r = audLane.getBoundingClientRect();
+        void seekOut((e.clientX - r.left) / k);
+        select("clip", i);
+      });
+      audLane.append(a);
     }
     el.querySelector(".name")!.textContent = w > 56 ? (i === 0 ? rec.title.replace(/^Recording · /, "") : tr("Clip {n}", { n: i + 1 })) : "";
     el.addEventListener("pointerdown", (e) => {
@@ -598,7 +637,7 @@ async function buildWave(): Promise<void> {
   c.width = bars * bw;
   c.height = H;
   const g = c.getContext("2d")!;
-  g.fillStyle = "rgba(255,255,255,.92)";
+  g.fillStyle = "#1667f2";
   for (let i = 0; i < bars; i++) {
     const h = max ? Math.max(1, (peaks[i] / max) * (H - 2)) : 1;
     g.fillRect(i * bw, (H - h) / 2, bw - 1, h);
@@ -970,6 +1009,8 @@ function initPanel(): void {
   toggle("zoomOn", () => project.zoomEnabled !== false, (v) => { project.zoomEnabled = v; });
   $("zoomAdd").addEventListener("click", addZoom);
   toggle("audioOn", () => project.audio!.enabled, (v) => { project.audio!.enabled = v; renderTimeline(); });
+  $("audioEye").addEventListener("click", () => edit(() => { project.audio!.enabled = !project.audio!.enabled; }));
+  $("videoEye").addEventListener("click", () => edit(() => { project.videoHidden = !project.videoHidden; }));
   slider("volume", () => project.audio!.volume, (v) => { project.audio!.volume = v; }, (v) => `${v}%`);
 
   const selZ = () => project.zooms.find((z) => z.id === selZoom);
@@ -988,6 +1029,10 @@ function initPanel(): void {
   seg("fmtSeg", () => project.export.format, (v) => { project.export.format = v as "mp4" | "webm"; });
   seg("qSeg", () => String(project.export.quality), (v) => { project.export.quality = Number(v) as 720 | 1080 | 0; });
   seg("fpsSeg", () => String(project.export.fps), (v) => { project.export.fps = Number(v) as 30 | 60; });
+  const ask = $<HTMLInputElement>("askName");
+  ask.addEventListener("change", () => setAskForName(ask.checked));
+  segs.push(() => { ask.checked = askForName(); });
+  initExportDialog();
   initFolding();
   initDockResize();
   initPad();
@@ -1264,6 +1309,7 @@ let statusOverride = "";
 let lastExportPath = "";
 
 function renderStatus(): void {
+  if (exporting) $("xLeft").textContent = statusOverride;
   if (statusOverride) { $("status").textContent = statusOverride; return; }
   const short = project.export.quality || Math.min(rec.width, rec.height);
   const { w, h } = canvasSize(project, rec.width, rec.height, short);
@@ -1278,12 +1324,22 @@ function pickExportType(fmt: "mp4" | "webm"): { type: string; ext: string } {
 }
 
 function setProgress(f: number): void {
+  const pct = Math.round(clamp(f, 0, 1) * 100);
   $("exFill").style.transform = `scaleX(${clamp(f, 0, 1)})`;
-  $("exLab").textContent = tr("Exporting {n}%", { n: Math.round(f * 100) });
+  $("exLab").textContent = tr("Exporting {n}%", { n: pct });
+  $("xBar").style.width = `${pct}%`;
+  $("xPct").textContent = `${pct}%`;
 }
 
+/** Export: with "Show these options every time" on, the dialog comes first; otherwise go straight on. */
 async function exportVideo(): Promise<void> {
   if (exporting) { cancelExport = true; return; }
+  if (askForName()) { openExportDialog(); return; }
+  await runExport(defaultBase());
+}
+
+async function runExport(base: string): Promise<void> {
+  exportBase = base;
   pause();
   closeMenus();
   exporting = true;
@@ -1311,8 +1367,8 @@ async function exportVideo(): Promise<void> {
       },
     });
     if (!res) { statusOverride = "Export cancelled"; finishExport(false); return; }
-    const name = `${rec.title.replace(/[^\w ·:-]+/g, "").replace(/[·:]/g, "-")}.${res.ext}`;
-    lastDownload = await download(res.blob, name);
+    const name = await saveExport(res.blob, res.ext);
+    if (name === null) { statusOverride = tr("Export not saved"); finishExport(false); return; }
     statusOverride = tr("Saved {name}", { name });
     lastExportPath = "fast";
     document.body.dataset.exportPath = lastExportPath;
@@ -1408,10 +1464,9 @@ async function exportVideo(): Promise<void> {
     await stopped;
     if (!cancelExport) {
       const blob = new Blob(chunks, { type: type || "video/webm" });
-      const name = `${rec.title.replace(/[^\w ·:-]+/g, "").replace(/[·:]/g, "-")}.${ext}`;
-      lastDownload = await download(blob, name);
-      statusOverride = tr("Saved {name}", { name });
-      ok = true;
+      const name = await saveExport(blob, ext);
+      if (name === null) statusOverride = tr("Export not saved");
+      else { statusOverride = tr("Saved {name}", { name }); ok = true; }
     } else {
       statusOverride = "Export cancelled";
     }
@@ -1424,8 +1479,124 @@ async function exportVideo(): Promise<void> {
   }
 }
 
+// ── The export dialog ────────────────────────────────────────────────────────
+
+const ASK_KEY = "gfExportAskName";
+const askForName = () => { try { return localStorage.getItem(ASK_KEY) !== "0"; } catch { return true; } };
+const setAskForName = (on: boolean) => { try { localStorage.setItem(ASK_KEY, on ? "1" : "0"); } catch { /* storage off */ } };
+
+/** A file name the OS accepts: no path characters, no trailing dots or spaces, not too long. */
+const cleanName = (s: string) => s.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, "-").replace(/\s+/g, " ").trim().replace(/[. ]+$/, "").slice(0, 120);
+const defaultBase = () => cleanName(rec.title.replace(/·/g, "-")) || "GoFully recording";
+/** The name (without extension) the running export is saved under. */
+let exportBase = "";
+
+/** Save the export under the chosen name, and keep that name as the recording's title. */
+async function saveExport(blob: Blob, ext: string): Promise<string | null> {
+  const base = exportBase || defaultBase();
+  const name = `${base}.${ext}`;
+  lastDownload = await download(blob, name);
+  if (base !== defaultBase()) {
+    rec.title = base;
+    $("recTitle").textContent = base;
+    document.title = `${base} · GoFully`;
+    void renameRecording(rec.id, base);
+  }
+  return name;
+}
+
+const dlg = () => $("exportDialog");
+const dialogOpen = () => !dlg().classList.contains("hidden");
+
+function exportState(state: "setup" | "run" | "done"): void {
+  $("xSetup").classList.toggle("hidden", state !== "setup");
+  $("xRun").classList.toggle("hidden", state !== "run");
+  $("xDone").classList.toggle("hidden", state !== "done");
+  $("xStart").classList.toggle("hidden", state !== "setup");
+  $("xShow").classList.toggle("hidden", state !== "done" || lastDownload === null);
+  $("xCancel").textContent = tr(state === "setup" ? "Cancel" : state === "run" ? "Cancel export" : "Done");
+  $("xTitle").textContent = tr(state === "setup" ? "Export your video" : state === "run" ? "Exporting your video" : "Your video is ready");
+}
+
+/** Size, length and a rough file size for the settings chosen. */
+function renderExportInfo(): void {
+  const short = project.export.quality || Math.min(rec.width, rec.height);
+  const { w, h } = canvasSize(project, rec.width, rec.height, short);
+  const secs = totalLength(project);
+  const sound = rec.hasAudio && project.audio!.enabled;
+  const mb = ((w * h * project.export.fps * 0.12 + (sound ? 160_000 : 0)) * secs) / 8 / 1_000_000;
+  $("xInfo").textContent = tr("{w} × {h} · {time} · about {mb} MB", { w, h, time: formatTime(secs), mb: mb < 10 ? mb.toFixed(1) : Math.round(mb) });
+  $("xExt").textContent = `.${project.export.format}`;
+  $<HTMLInputElement>("xSound").checked = project.audio!.enabled;
+  $("xSoundRow").classList.toggle("hidden", !rec.hasAudio);
+}
+
+function openExportDialog(): void {
+  pause();
+  closeMenus();
+  // The preview is the frame under the playhead, drawn the way it will be exported.
+  const pv = $<HTMLCanvasElement>("xPreview");
+  const { w, h } = canvasSize(project, rec.width, rec.height, 360);
+  pv.width = w;
+  pv.height = h;
+  compose(pv.getContext("2d")!, w, h, project, screenV, cameraV, master.currentTime, { out: outTime, events: evs() });
+  const name = $<HTMLInputElement>("xName");
+  name.value = defaultBase();
+  $<HTMLInputElement>("xAsk").checked = true;
+  exportState("setup");
+  renderExportInfo();
+  dlg().classList.remove("hidden");
+  name.focus();
+  name.select();
+}
+
+function closeExportDialog(): void {
+  dlg().classList.add("hidden");
+  $("exportBtn").focus();
+}
+
+function initExportDialog(): void {
+  seg("xFmt", () => project.export.format, (v) => { project.export.format = v as "mp4" | "webm"; });
+  seg("xQ", () => String(project.export.quality), (v) => { project.export.quality = Number(v) as 720 | 1080 | 0; });
+  seg("xFps", () => String(project.export.fps), (v) => { project.export.fps = Number(v) as 30 | 60; });
+  segs.push(() => { if (dialogOpen()) renderExportInfo(); });
+  $<HTMLInputElement>("xSound").addEventListener("change", (e) => edit(() => { project.audio!.enabled = (e.target as HTMLInputElement).checked; }));
+  const name = $<HTMLInputElement>("xName");
+  name.addEventListener("input", () => { ($("xStart") as HTMLButtonElement).disabled = !cleanName(name.value); });
+  $("xStart").addEventListener("click", () => {
+    const base = cleanName(name.value);
+    if (!base) return;
+    setAskForName($<HTMLInputElement>("xAsk").checked);
+    exportState("run");
+    setProgress(0);
+    void runExport(base);
+  });
+  $("xCancel").addEventListener("click", () => {
+    if (exporting) { cancelExport = true; return; }
+    closeExportDialog();
+  });
+  $("xShow").addEventListener("click", () => { if (lastDownload !== null) chrome.downloads.show(lastDownload); });
+  dlg().addEventListener("keydown", (e) => {
+    e.stopPropagation(); // the Studio's shortcuts stay out of the way
+    if (e.key === "Escape") { e.preventDefault(); if (exporting) cancelExport = true; else closeExportDialog(); }
+    else if (e.key === "Enter" && !$("xStart").classList.contains("hidden") && (e.target as HTMLElement).tagName !== "BUTTON") { e.preventDefault(); $("xStart").click(); }
+  });
+  dlg().addEventListener("click", (e) => { if (e.target === dlg() && !exporting) closeExportDialog(); });
+}
+
 /** Reset the export capsule after either exporter finishes, fails or is cancelled. */
 function finishExport(ok: boolean): void {
+  if (dialogOpen()) {
+    if (ok) {
+      $("xSaved").textContent = statusOverride;
+      exportState("done");
+    } else if (/failed/i.test(statusOverride)) {
+      $("xSaved").textContent = statusOverride;
+      exportState("done");
+    } else {
+      closeExportDialog(); // cancelled
+    }
+  }
   const cap = $("exportBtn");
   exporting = false;
   cap.classList.remove("run");
@@ -1534,6 +1705,30 @@ function initStageDrag(): void {
   });
 }
 
+// ── First-visit tour ─────────────────────────────────────────────────────────
+
+const TOUR_KEY = "gfStudioTourDone";
+const el = (id: string) => () => document.getElementById(id);
+const TOUR: TourStep[] = [
+  { target: el("stage"), title: "Your video", body: "This is exactly what you'll export. Drag text and images around right here, and press Space to play." },
+  { target: () => $("playBtn").closest<HTMLElement>(".cluster"), title: "Play and jump", body: "Play, pause, or jump to the start or end. The arrow keys move the playhead a tenth of a second; with Shift, a whole second." },
+  { target: el("clipLane"), title: "Your recording", body: "Drag either end of a clip to trim it. Press S to split at the playhead, and click a clip to speed it up or delete it. The eye hides the video." },
+  { target: el("audLane"), title: "Sound", body: "The sound has its own lane, so you can see where people talk. Its eye turns the sound off or on for the whole video." },
+  { target: el("zoomLane"), title: "Zooms", body: "Press Z to zoom in at the playhead, then click the zoom to aim it. Recorded a tab? Auto zoom places them where you clicked." },
+  { target: el("layLane"), title: "Camera layout", body: "Switch the camera for part of the video: a full-camera intro, a bubble, a split, or hide it." },
+  { target: el("ovLane"), title: "Text, images and blur", body: "Press T for text, or use Add for an image, a logo or a blur box over something private." },
+  { target: () => $("splitBtn").closest<HTMLElement>(".cluster"), title: "Edit tools", body: "Split, delete, undo and redo. Everything is saved on this device as you go." },
+  { target: el("addBtn"), title: "Add", body: "Everything you can put on the timeline: zooms, camera layouts, text, images and blur boxes." },
+  { target: el("lookPage"), title: "The look", body: "Styles, canvas size, background, padding, corners, shadow, camera, clicks and keys, fades and sound. Changes show on the video straight away." },
+  { target: el("exportBtn"), title: "Export", body: "Name the file, pick the format, resolution and frame rate, and save an MP4 or WebM. It's made on your device." },
+];
+
+function runTour(): void {
+  select(null);
+  pause();
+  startTour(TOUR, () => { try { localStorage.setItem(TOUR_KEY, "1"); } catch { /* storage off */ } });
+}
+
 // ── Inspector visibility ─────────────────────────────────────────────────────
 
 function setInspector(show: boolean): void {
@@ -1586,6 +1781,12 @@ async function openEditor(recId: string): Promise<void> {
   void buildStrip();
   void buildWave();
   setPlayIcon();
+  $("tourBtn").classList.remove("hidden");
+  $("tourBtn").addEventListener("click", runTour);
+  // The first time someone opens the Studio, show them around once everything has drawn.
+  let toured = true;
+  try { toured = localStorage.getItem(TOUR_KEY) === "1"; } catch { /* storage off: don't nag */ }
+  if (!toured) setTimeout(runTour, 600);
 
   $("playBtn").addEventListener("click", () => (playing ? pause() : void play()));
   $("startBtn").addEventListener("click", () => { pause(); void seekOut(0); scroller.scrollLeft = 0; });

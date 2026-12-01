@@ -28,7 +28,16 @@ async function fitBar(): Promise<void> {
     const main = getComputedStyle(document.querySelector("main")!);
     const content = (document.querySelector(".panel") as HTMLElement).getBoundingClientRect().height
       + parseFloat(main.paddingTop) + parseFloat(main.paddingBottom);
-    await chrome.windows.update(tab.windowId, { height: Math.round(content + chromeH), width: 380 });
+    const height = Math.round(content + chromeH), width = 380;
+    const win = await chrome.windows.get(tab.windowId);
+    const recording = document.body.classList.contains("recording");
+    const scr = screen as Screen & { availLeft?: number; availTop?: number }; // Chrome has these; the DOM types don't
+    // Setting up: stay centred where the popup put it, growing or shrinking about the middle.
+    // Recording: move to the bottom centre of the screen, out of the way of what's being recorded.
+    const place = recording
+      ? { left: Math.round((scr.availLeft ?? 0) + (scr.availWidth - width) / 2), top: Math.round((scr.availTop ?? 0) + scr.availHeight - height - 24) }
+      : { left: Math.round((win.left ?? 0) + ((win.width ?? width) - width) / 2), top: Math.max(0, Math.round((win.top ?? 0) + ((win.height ?? height) - height) / 2)) };
+    await chrome.windows.update(tab.windowId, { height, width, ...place }).catch(() => chrome.windows.update(tab.windowId, { height, width }));
   } catch { /* a normal tab: nothing to fit */ }
 }
 

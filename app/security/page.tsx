@@ -34,6 +34,11 @@ const STEPS = [
     icon: "full-page" as IconName,
   },
   {
+    n: "RECORD",
+    body: "Your browser records the screen, camera and microphone you allow. Every second is saved to the extension's storage on your device, and videos are edited and exported there too.",
+    icon: "video" as IconName,
+  },
+  {
     n: "EXTRACT",
     body: "A local WebAssembly model reads text off the image on your CPU. Nothing is uploaded for recognition.",
     icon: "text-ocr" as IconName,
@@ -53,12 +58,12 @@ const PERMISSIONS = [
   },
   {
     name: "tabs",
-    body: "Coordinates a capture against the specific tab you started it on, and reads that tab's title/URL for export metadata.",
+    body: "Coordinates a capture against the specific tab you started it on, and reads that tab's title/URL for export metadata. When you record a browser tab, it lists your open tabs once to find which one you chose to share.",
     icon: "layers" as IconName,
   },
   {
     name: "scripting",
-    body: "Injects the page-measurement, sticky-header, and lazy-load helper scripts needed to stitch a full-page capture — only on the tab you're capturing.",
+    body: "Injects the page-measurement, sticky-header, and lazy-load helper scripts needed to stitch a full-page capture — only on the tab you're capturing. When you record a tab, it briefly sets an identifier in each open tab to find the one you shared (reading nothing from them), then runs a small script in that tab only that notes clicks, the pointer path and shortcuts for the Video Studio — never typed characters, nothing in password fields.",
     icon: "scroll" as IconName,
   },
   {
@@ -68,17 +73,17 @@ const PERMISSIONS = [
   },
   {
     name: "downloads",
-    body: "Needed so a PNG, JPG, WebP, or PDF export can save straight to your downloads folder when you choose to save one.",
+    body: "Needed so a PNG, JPG, WebP, PDF, MP4 or WebM export can save straight to your downloads folder when you choose to save one.",
     icon: "download" as IconName,
   },
   {
     name: "storage",
-    body: "Keeps your editor preferences, capture history, and in-progress result on your machine only — never synced to a server.",
+    body: "Keeps your editor preferences, capture history, video styles and in-progress result on your machine only — never synced to a server. Recordings live in the extension's own IndexedDB on your device.",
     icon: "history" as IconName,
   },
   {
     name: "host_permissions (all sites)",
-    body: "Full-page and scrolling-area capture need to run on whatever site you're actively viewing when you invoke them — this is user-initiated per page, never a background scan.",
+    body: "Full-page capture, the page tools and tab recording need to run on whatever site you're viewing or recording when you start them — this is user-initiated per page, never a background scan.",
     icon: "language" as IconName,
   },
 ];

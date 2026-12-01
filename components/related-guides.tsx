@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { coverFor } from "@/components/site/guide-covers";
 
 export interface GuideMeta {
   slug: string;
@@ -9,6 +11,22 @@ export interface GuideMeta {
 }
 
 export const ALL_GUIDES: GuideMeta[] = [
+  {
+    slug: "how-to-record-your-screen-in-chrome",
+    title: "How to Record Your Screen in Chrome (With Your Camera and Sound)",
+    subtitle:
+      "Record a tab, a window or your whole screen with your camera and mic, then edit and export an MP4. Free, no watermark.",
+    tag: "Screen Recording",
+    readTime: "5 min read",
+  },
+  {
+    slug: "how-to-make-a-product-demo-video",
+    title: "How to Make a Product Demo Video with Auto Zoom",
+    subtitle:
+      "Turn a tab recording into a polished demo: zooms on your clicks, ripples, captions, text and blur, exported on your device.",
+    tag: "Screen Recording",
+    readTime: "6 min read",
+  },
   {
     slug: "how-to-draw-on-a-live-website",
     title: "How to Draw on Any Live Website and Capture It with Your Marks",
@@ -158,6 +176,9 @@ export function RelatedGuides({ currentSlug }: { currentSlug: string }) {
         <div className="gf-grid-3">
           {related.map((guide) => (
             <Link key={guide.slug} href={`/guides/${guide.slug}`} className="gf-card-link">
+              <div className="gf-card-cover">
+                <Image src={coverFor(guide.slug)} alt="" fill sizes="(min-width: 1000px) 340px, (min-width: 640px) 50vw, 100vw" />
+              </div>
               <div className="gf-card-top">
                 <span className="gf-badge gf-badge--neutral gf-badge--sm">{guide.tag}</span>
                 <span>{guide.readTime}</span>

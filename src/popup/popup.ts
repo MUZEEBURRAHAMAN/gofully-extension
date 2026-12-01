@@ -844,8 +844,11 @@ document.querySelectorAll<HTMLButtonElement>(".rec-btn").forEach((btn) => {
       const w = place ? await chrome.windows.getCurrent() : null;
       await chrome.windows.create({
         url, type: "popup", width, height, focused: true,
-        // Near the top right of the current window; Chrome refuses spots that are mostly off screen.
-        ...(w ? { left: Math.max(0, (w.left ?? 0) + (w.width ?? width) - width - 24), top: Math.max(0, (w.top ?? 0) + 72) } : {}),
+        // Centred on the current window; Chrome refuses spots that are mostly off screen.
+        ...(w ? {
+          left: Math.max(0, Math.round((w.left ?? 0) + ((w.width ?? width) - width) / 2)),
+          top: Math.max(0, Math.round((w.top ?? 0) + ((w.height ?? height) - height) / 2)),
+        } : {}),
       });
     };
     try { await opened(true); }

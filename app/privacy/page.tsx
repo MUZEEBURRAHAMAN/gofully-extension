@@ -32,7 +32,7 @@ const PERMISSIONS = [
   },
   {
     name: "scripting",
-    body: "Used exclusively when capturing high-resolution full-page screenshots to automate smooth viewport scroll positions, suppress fixed/sticky headers during scrolling, and ensure pixel-perfect image stitching.",
+    body: "Used when capturing full-page screenshots to automate scroll positions, suppress fixed/sticky headers and stitch the image, for the on-page tools you start, and, when you record a browser tab, to find that tab and note clicks and shortcuts there for the Video Studio (never typed characters).",
   },
 ];
 

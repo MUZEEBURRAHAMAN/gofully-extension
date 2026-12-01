@@ -30,7 +30,7 @@ const articleJsonLd = {
     "Compare GoFully and Nimbus Capture: lightweight performance, on-device OCR, and free annotation without cloud lock-in.",
   isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
   datePublished: "2026-09-07",
-  dateModified: "2026-09-08",
+  dateModified: "2026-12-01",
   author: {
     "@type": "Organization",
     name: "GoFully",
@@ -49,6 +49,8 @@ const articleJsonLd = {
 
 const ROWS = [
   { feature: "Full page scrolling capture", gofully: "Yes, fast & free", nimbus: "Yes", gofullyYes: true, nimbusYes: true },
+  { feature: "Screen recording", gofully: "Free, no length limit", nimbus: "Yes; longer recordings need a paid plan", gofullyYes: true, nimbusYes: false },
+  { feature: "Video editing", gofully: "Zooms, text, blur, camera layouts", nimbus: "Basic trimming", gofullyYes: true, nimbusYes: false },
   { feature: "Local OCR text extraction", gofully: "Yes, on-device", nimbus: "Requires Premium Plan", gofullyYes: true, nimbusYes: false },
   { feature: "Redaction & privacy blur", gofully: "Included free", nimbus: "Requires Pro tier", gofullyYes: true, nimbusYes: false },
   { feature: "Paginated PDF export", gofully: "Free & Instant", nimbus: "Paid subscription", gofullyYes: true, nimbusYes: false },

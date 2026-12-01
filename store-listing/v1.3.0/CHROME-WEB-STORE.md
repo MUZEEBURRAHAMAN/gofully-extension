@@ -8,7 +8,7 @@ Follow the dashboard tabs top to bottom. Each block is one field.
 
 ## 1. Package tab
 Upload: **`gofully-v1.3.0.zip`** (project root, 19.1 MB, version 1.3.0,
-SHA-256 `c4fa335829bf40133f39b054e516c2efedc4579b674aa0ec98dc6bedd026bc95`).
+SHA-256 `d7b9050e55e80e4761a34d692ef74dfb399d9d4849b7af2e1087ba3ca8bc8161`).
 
 The name and summary come from the package, in 25 languages:
 - Name: **GoFully - Full Page Screenshot, Screen Recorder & OCR**

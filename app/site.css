@@ -243,7 +243,8 @@
 .gf-sec-head .gf-badge { align-self: center; }
 .gf-sec-head h2 { margin: 0; }
 .gf-flow { max-width: 1072px; margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); counter-reset: gf-flow; }
-@media (min-width: 820px) { .gf-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 820px) { .gf-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .gf-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .gf-flow-item { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid var(--gf-border); border-radius: var(--gf-r-lg); background: var(--gf-bg-surface); counter-increment: gf-flow; }
 .gf-flow-item::after { content: "0" counter(gf-flow); position: absolute; top: 22px; right: 24px; font-size: 13px; font-weight: 500; color: var(--gf-text-3); font-variant-numeric: tabular-nums; }
 .gf-flow-item h3 { margin: 8px 0 0; font-size: 17px; }

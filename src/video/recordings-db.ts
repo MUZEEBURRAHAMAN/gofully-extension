@@ -73,6 +73,14 @@ export async function saveProject(id: string, project: unknown): Promise<void> {
   await saveRecording(r);
 }
 
+/** Rename a recording (the Studio's title and the default file name of its exports). */
+export async function renameRecording(id: string, title: string): Promise<void> {
+  const r = await getRecording(id);
+  if (!r) return;
+  r.title = title;
+  await saveRecording(r);
+}
+
 export function recordingTitle(ts: number): string {
   const d = new Date(ts);
   const date = d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });

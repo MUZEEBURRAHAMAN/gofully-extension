@@ -9,13 +9,15 @@ const DMCA_ID = "77c114b5-c41b-44ac-9991-85a94ab2a971";
 
 const COLUMNS: Array<{ title: string; links: Array<{ label: string; href: string }> }> = [
   { title: "Product", links: [
-    { label: "Features", href: "/#features" },
+    { label: "Features", href: "/#record" },
+    { label: "Live demo", href: "/demo" },
     { label: "Use cases", href: "/#use-cases" },
     { label: "Security", href: "/security" },
     { label: "Roadmap", href: "/roadmap" },
   ] },
   { title: "Guides", links: [
     { label: "Full page screenshot", href: "/guides/how-to-take-full-page-screenshot-chrome" },
+    { label: "Record your screen", href: "/guides/how-to-record-your-screen-in-chrome" },
     { label: "Blur sensitive info", href: "/guides/how-to-blur-sensitive-info-in-screenshots" },
     { label: "Extract text (OCR)", href: "/guides/how-to-extract-unselectable-text" },
     { label: "Beautify screenshots", href: "/guides/how-to-beautify-screenshots" },
@@ -26,6 +28,8 @@ const COLUMNS: Array<{ title: string; links: Array<{ label: string; href: string
     { label: "vs Awesome Screenshot", href: "/alternatives/awesome-screenshot" },
     { label: "vs FireShot", href: "/alternatives/fireshot" },
     { label: "vs Nimbus", href: "/alternatives/nimbus" },
+    { label: "vs Loom", href: "/alternatives/loom" },
+    { label: "vs Screencastify", href: "/alternatives/screencastify" },
     { label: "All alternatives", href: "/alternatives" },
   ] },
   { title: "Help", links: [{ label: "FAQ", href: "/faq" }, { label: "Support", href: "/support" }] },
@@ -58,7 +62,7 @@ export function SiteFooterIndustry({ activeHref }: { activeHref?: string; showRo
               <Image src="/brand/gofully-symbol.png" alt="" width={28} height={28} />
               <span>GoFully</span>
             </Link>
-            <p>Full-page screenshots, editing and OCR that stay on your device. Free, with no account.</p>
+            <p>Full-page screenshots, screen recording, editing and OCR that stay on your device. Free, with no account.</p>
           </div>
           <div className="gf-foot-cols">
             {COLUMNS.map((c) => (

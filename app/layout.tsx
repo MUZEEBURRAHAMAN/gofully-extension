@@ -8,14 +8,25 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   metadataBase: new URL("https://gofully-extension.vercel.app"),
   title: {
-    default: "GoFully: Free Full Page Screenshot Extension for Chrome",
+    default: "GoFully: Free Full Page Screenshot & Screen Recorder for Chrome",
     template: "%s | GoFully",
   },
   applicationName: "GoFully",
   description:
-    "Free Chrome extension for full page screenshots, element and area capture, redaction, OCR and markup. Everything stays on your device, with no account.",
+    "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Everything stays on your device, with no account.",
   keywords: [
     "full page screenshot",
+    "screen recorder",
+    "chrome screen recorder",
+    "record screen chrome",
+    "screen recording extension",
+    "free screen recorder no watermark",
+    "record tab with audio",
+    "webcam recorder",
+    "screen recording video editor",
+    "auto zoom screen recording",
+    "loom alternative",
+    "screencastify alternative",
     "screenshot",
     "scrolling screenshot",
     "screen capture",
@@ -85,9 +96,9 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   openGraph: {
-    title: "GoFully: Free Full Page Screenshot Extension for Chrome",
+    title: "GoFully: Free Full Page Screenshot & Screen Recorder for Chrome",
     description:
-      "Free Chrome extension for full page screenshots, element and area capture, redaction, OCR and markup. Everything stays on your device, with no account.",
+      "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Everything stays on your device, with no account.",
     url: "https://gofully-extension.vercel.app",
     siteName: "GoFully",
     images: [
@@ -95,7 +106,7 @@ export const metadata: Metadata = {
         url: "https://gofully-extension.vercel.app/og-image.png",
         width: 1200,
         height: 630,
-        alt: "GoFully, the screenshot studio that stays on your device",
+        alt: "GoFully, the screenshot and screen recording studio that stays on your device",
       },
     ],
     locale: "en_US",
@@ -103,8 +114,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GoFully: Free Full Page Screenshot Extension for Chrome",
-    description: "Free Chrome extension for full page screenshots, element and area capture, redaction, OCR and markup. Everything stays on your device, with no account.",
+    title: "GoFully: Free Full Page Screenshot & Screen Recorder for Chrome",
+    description: "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Everything stays on your device, with no account.",
     images: ["https://gofully-extension.vercel.app/og-image.png"],
   },
 };
@@ -121,7 +132,7 @@ const jsonLd = {
     {
       "@type": "SoftwareApplication",
       "@id": "https://gofully-extension.vercel.app/#software",
-      "name": "GoFully: Full Page Screenshot, OCR & Visual Editor",
+      "name": "GoFully: Full Page Screenshot, Screen Recorder & OCR",
       "alternateName": [
         "GoFully Screenshot Tool",
         "Go Fully",
@@ -130,7 +141,9 @@ const jsonLd = {
         "Scrolling Screenshot Tool",
         "Chrome Screenshot Editor",
         "Screenshot Annotate Tool",
-        "Chrome Screenshot Extension"
+        "Chrome Screenshot Extension",
+        "Chrome Screen Recorder",
+        "GoFully Video Studio"
       ],
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Google Chrome, Chromium, Brave, Microsoft Edge",
@@ -147,16 +160,21 @@ const jsonLd = {
         "worstRating": "1"
       },
       "description":
-        "The screenshot studio for Chrome that stays on your device: full page, element and area capture, redact before you capture, measure, on-device OCR, markup and PDF export.",
+        "The screenshot and screen recording studio for Chrome that stays on your device: full page, element and area capture, screen and camera recording with a video editor, redact before you capture, measure, on-device OCR, markup and PDF export.",
       "url": "https://gofully-extension.vercel.app/",
       "image": "https://gofully-extension.vercel.app/logo.png",
       "screenshot": "https://gofully-extension.vercel.app/og-image.png",
-      "softwareVersion": "1.1.3",
+      "softwareVersion": "1.3.0",
       "installUrl": "https://chromewebstore.google.com/detail/gofully-full-page-screens/akfbmhmdlbmljklgajkgoekobofhhofc",
       "author": { "@id": "https://gofully-extension.vercel.app/#person" },
       "publisher": { "@id": "https://gofully-extension.vercel.app/#organization" },
       "featureList": [
         "Full page scrolling screenshot capture",
+        "Screen recording of a tab, a window or the whole screen, with camera and microphone",
+        "Video Studio: trim, split, speed, zooms, text, image and blur overlays, camera layouts and backgrounds",
+        "Auto zoom from your clicks, click ripples and keyboard shortcut captions (tab recordings)",
+        "Crash-safe recording saved on the device every second",
+        "Fast MP4 and WebM export at 720p, 1080p or original size, 30 or 60 fps, no watermark",
         "Selected region and visible area capture",
         "Scrolling inner-element capture",
         "On-device WebAssembly OCR in 6 languages (English, Spanish, French, German, Portuguese, Chinese)",
@@ -178,7 +196,7 @@ const jsonLd = {
       "name": "GoFully",
       "alternateName": ["GoFully Extension", "GoFully Screenshot Tool", "GoFully Full Page Screenshot", "Go Fully"],
       "description":
-        "The screenshot studio that stays on your device: capture, redact, measure, read text, mark up and share.",
+        "The screenshot and screen recording studio that stays on your device: capture, record, redact, measure, read text, mark up and share.",
       "publisher": { "@id": "https://gofully-extension.vercel.app/#organization" },
     },
     {

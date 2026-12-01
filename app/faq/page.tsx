@@ -7,14 +7,14 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions — Full Page Capture & OCR",
+  title: "Frequently Asked Questions — Screenshots, Screen Recording & OCR",
   description:
-    "Find answers to frequently asked questions about GoFully: full page scrolling screenshots, on-device OCR, redaction, browser permissions, and export formats.",
+    "Answers about GoFully: full page screenshots, screen recording and the Video Studio, on-device OCR, redaction, browser permissions, and export formats.",
   alternates: { canonical: "https://gofully-extension.vercel.app/faq" },
   openGraph: {
     title: "Frequently Asked Questions — GoFully",
     description:
-      "Find answers to common questions about GoFully full page screenshots, local OCR, and privacy.",
+      "Answers to common questions about GoFully full page screenshots, screen recording, local OCR, and privacy.",
     url: "https://gofully-extension.vercel.app/faq",
     siteName: "GoFully",
   },
@@ -28,6 +28,61 @@ export const metadata: Metadata = {
 
 const FAQ_GROUPS = [
   {
+    category: "Screen recording (new in 1.3)",
+    items: [
+      {
+        q: "Can GoFully record my screen?",
+        a: "Yes. Open the popup, switch to Video and pick Record screen, Screen + camera or Camera only. Your browser asks what to share: a tab, a window or your whole screen. Stop opens the recording in the Video Studio.",
+        plainAnswer: "Yes. Open the popup, switch to Video and pick Record screen, Screen + camera or Camera only. Your browser asks what to share: a tab, a window or your whole screen. Stop opens the recording in the Video Studio.",
+      },
+      {
+        q: "Is screen recording free? Is there a watermark or a time limit?",
+        a: "It's free, with no watermark. GoFully sets no limit on how long you record; a recording is limited only by the free space on your device.",
+        plainAnswer: "It's free, with no watermark. GoFully sets no limit on how long you record; a recording is limited only by the free space on your device.",
+      },
+      {
+        q: "Where are my recordings stored?",
+        a: "In the extension's own storage on your device (IndexedDB). They're never uploaded. Open My recordings in the Video Studio to see them all, and delete one to remove it and its edits.",
+        plainAnswer: "In the extension's own storage on your device (IndexedDB). They're never uploaded. Open My recordings in the Video Studio to see them all, and delete one to remove it and its edits.",
+      },
+      {
+        q: "What happens if the browser crashes while I'm recording?",
+        a: "Each second is saved on your device as you record. The next time you open the recorder or the Video Studio, GoFully offers to recover the recording or throw it away.",
+        plainAnswer: "Each second is saved on your device as you record. The next time you open the recorder or the Video Studio, GoFully offers to recover the recording or throw it away.",
+      },
+      {
+        q: "Can I record my camera too?",
+        a: "Yes. Screen + camera records both, and the Video Studio puts you in a bubble, a circle, side by side or full screen, and can switch layouts for part of the video. Camera only records just you.",
+        plainAnswer: "Yes. Screen + camera records both, and the Video Studio puts you in a bubble, a circle, side by side or full screen, and can switch layouts for part of the video. Camera only records just you.",
+      },
+      {
+        q: "How does Auto zoom work?",
+        a: "When you record a browser tab, GoFully notes your clicks and the pointer's path in that tab. In the Video Studio, Auto zoom turns the clicks into zooms that follow your cursor. Each zoom is an ordinary block on the timeline you can move, resize or delete. Window and screen recordings use manual zooms.",
+        plainAnswer: "When you record a browser tab, GoFully notes your clicks and the pointer's path in that tab. In the Video Studio, Auto zoom turns the clicks into zooms that follow your cursor. Each zoom is an ordinary block on the timeline you can move, resize or delete. Window and screen recordings use manual zooms.",
+      },
+      {
+        q: "Does GoFully record what I type?",
+        a: "No. In a recorded tab it notes only shortcuts with ⌘, Ctrl or Alt and named keys such as Enter or Esc, to show as captions. Typed characters are never noted, and nothing at all is noted while you type in a password field.",
+        plainAnswer: "No. In a recorded tab it notes only shortcuts with ⌘, Ctrl or Alt and named keys such as Enter or Esc, to show as captions. Typed characters are never noted, and nothing at all is noted while you type in a password field.",
+      },
+      {
+        q: "Which video formats can I export?",
+        a: "MP4 or WebM, at 720p, 1080p or the original size, at 30 or 60 frames per second, with or without sound. The Export dialog shows a preview and an estimate of the file size, and you choose the file name.",
+        plainAnswer: "MP4 or WebM, at 720p, 1080p or the original size, at 30 or 60 frames per second, with or without sound. The Export dialog shows a preview and an estimate of the file size, and you choose the file name.",
+      },
+      {
+        q: "Can I blur something private in a recording?",
+        a: "Yes. Add a blur box from Add or the right-click menu, drag it over what to hide and choose Blur or Pixelate. It stays over that spot when you zoom. While recording a tab, Blur on page also covers emails, card numbers and keys on the live page.",
+        plainAnswer: "Yes. Add a blur box from Add or the right-click menu, drag it over what to hide and choose Blur or Pixelate. It stays over that spot when you zoom. While recording a tab, Blur on page also covers emails, card numbers and keys on the live page.",
+      },
+      {
+        q: "Does screen recording need new permissions?",
+        a: "No. 1.3 asks for no new permissions. Your browser itself asks what to share, and asks for camera and microphone access, when you start a recording.",
+        plainAnswer: "No. 1.3 asks for no new permissions. Your browser itself asks what to share, and asks for camera and microphone access, when you start a recording.",
+      },
+    ],
+  },
+  {
     category: "General",
     items: [
       {
@@ -37,7 +92,7 @@ const FAQ_GROUPS = [
       },
       {
         q: "Is GoFully the same as GoFullPage?",
-        a: "No. GoFully and GoFullPage are separate extensions from different developers with similar names. GoFully is a free screenshot studio: full page, element and area capture, redaction, measuring, on-device OCR, markup and PDF export, all without an account or uploads.",
+        a: "No. GoFully and GoFullPage are separate extensions from different developers with similar names. GoFully is a free screenshot and screen recording studio: full page, element and area capture, screen recording with a video editor, redaction, measuring, on-device OCR, markup and PDF export, all without an account or uploads.",
         plainAnswer: "No. GoFully and GoFullPage are separate extensions from different developers. GoFully is a free, on-device screenshot studio with full page capture, redaction, OCR, markup and PDF export, and no account.",
       },
       {
@@ -57,8 +112,8 @@ const FAQ_GROUPS = [
     items: [
       {
         q: "Does anything get uploaded to a server?",
-        a: "No. Capture, OCR, and editing all run locally in your browser — nothing is transmitted.",
-        plainAnswer: "No. Capture, OCR, and editing all run locally in your browser — nothing is transmitted.",
+        a: "No. Capture, recording, OCR, and editing all run locally in your browser — nothing is transmitted.",
+        plainAnswer: "No. Capture, recording, OCR, and editing all run locally in your browser — nothing is transmitted.",
       },
       {
         q: "What permissions does the extension need?",
@@ -69,8 +124,8 @@ const FAQ_GROUPS = [
       },
       {
         q: "Is my captured data stored anywhere?",
-        a: "Only on your device. The last capture sits in session memory until you close the browser. History keeps thumbnails, page titles, addresses and OCR text in local storage, and Clear All deletes them. Nothing is uploaded.",
-        plainAnswer: "Only on your device. The last capture sits in session memory until you close the browser. History keeps thumbnails, page titles, addresses and OCR text in local storage, and Clear All deletes them. Nothing is uploaded.",
+        a: "Only on your device. The last capture sits in session memory until you close the browser. History keeps thumbnails, page titles, addresses and OCR text in local storage, and Clear All deletes them. Recordings and their edits are kept in the extension's storage until you delete them in My recordings. Nothing is uploaded.",
+        plainAnswer: "Only on your device. The last capture sits in session memory until you close the browser. History keeps thumbnails, page titles, addresses and OCR text in local storage, and Clear All deletes them. Recordings and their edits are kept in the extension's storage until you delete them in My recordings. Nothing is uploaded.",
       },
     ],
   },
@@ -125,7 +180,7 @@ const FAQ_GROUPS = [
     ],
   },
   {
-    category: "New in 1.1.3",
+    category: "Added in 1.1.3",
     items: [
       {
         q: "Can I hide private details on the page before I capture it?",

@@ -287,3 +287,157 @@ test.describe("TS-VID-V14 clicks and keys", () => {
     await expect(vpage.locator("#curSec")).toBeHidden();
   });
 });
+
+test.describe("TS-VID-V14 sound lane and eye switches", () => {
+  test("TC-VID-V14-050 the eye on the clip lane leaves the footage out and brings it back", async ({ vpage, base }) => {
+    const id = await seedRecording(vpage, { seconds: 3 });
+    await openStudio(vpage, base, id);
+    await vpage.click('#bgGrid button[data-v="black"]');
+    await expect(vpage.locator("#videoEye")).toHaveAttribute("aria-pressed", "true");
+    expect(isScreenColour(await previewPixel(vpage, 0.5, 0.5))).toBe(true);
+    await vpage.click("#videoEye");
+    await expect(vpage.locator("#videoEye")).toHaveAttribute("aria-pressed", "false");
+    await expect(vpage.locator("#clipLane")).toHaveClass(/off/);
+    const px = await previewPixel(vpage, 0.5, 0.5);
+    expect(px[0] + px[1] + px[2]).toBeLessThan(40); // only the black background
+    expect((await savedProject(vpage, id)).videoHidden).toBe(true);
+    await vpage.click("#videoEye");
+    expect(isScreenColour(await previewPixel(vpage, 0.5, 0.5))).toBe(true);
+  });
+
+  test("TC-VID-V14-051 sound has its own lane, and its eye turns the sound off and on", async ({ vpage, base }) => {
+    const id = await seedRecording(vpage, { seconds: 3 });
+    await openStudio(vpage, base, id);
+    await expect(vpage.locator("#audLane .aud")).toHaveCount(1);
+    await expect(vpage.locator("#clipLane .clip .wave")).toHaveCount(0);
+    await vpage.click("#audioEye");
+    await expect(vpage.locator("#audioEye")).toHaveAttribute("aria-pressed", "false");
+    await expect(vpage.locator("#audLane")).toHaveClass(/off/);
+    await expect(vpage.locator("#audioOn")).not.toBeChecked(); // the Audio section follows
+    expect((await savedProject(vpage, id)).audio.enabled).toBe(false);
+    // Clicking a sound block selects its clip.
+    await vpage.locator("#audLane .aud").click();
+    await expect(vpage.locator("#clipPage")).toBeVisible();
+  });
+
+  test("TC-VID-V14-052 recordings without sound have no sound lane", async ({ vpage, base }) => {
+    await openStudio(vpage, base, await seedRecording(vpage, { seconds: 3, audio: false }));
+    await expect(vpage.locator("#audLane")).toBeHidden();
+    await expect(vpage.locator("#audioEye")).toBeHidden();
+  });
+});
+
+test.describe("TS-VID-V14 export dialog", () => {
+  /** Count the names GoFully hands to chrome.downloads (Playwright renames the files it intercepts). */
+  const spyNames = (page: Page) => page.evaluate(() => {
+    const w = window as unknown as { __names: string[] };
+    w.__names = [];
+    const real = chrome.downloads.download.bind(chrome.downloads);
+    (chrome.downloads as { download: typeof real }).download = ((o: chrome.downloads.DownloadOptions) => { w.__names.push(o.filename ?? ""); return real(o); }) as typeof real;
+  });
+  const askOn = (page: Page) => page.evaluate(() => localStorage.removeItem("gfExportAskName"));
+
+  test("TC-VID-V14-055 Export opens a dialog with a preview, the name and the settings; the file and recording take the name", async ({ vpage, base }) => {
+    const id = await seedRecording(vpage, { seconds: 3 });
+    await openStudio(vpage, base, id);
+    await askOn(vpage);
+    await spyNames(vpage);
+    await vpage.click("#exportBtn");
+    const d = vpage.locator("#exportDialog");
+    await expect(d).toBeVisible();
+    await expect(vpage.locator("#xName")).toBeFocused();
+    await expect(vpage.locator("#xName")).toHaveValue(/Recording - test/);
+    await expect(d.locator("#xExt")).toHaveText(".mp4");
+    await expect(d.locator("#xInfo")).toContainText(/1920 × 1080 · 00:0\d · about [\d.]+ MB/);
+    // The preview is the current frame, not an empty box.
+    const lit = await vpage.locator("#xPreview").evaluate((c: HTMLCanvasElement) => { const px = c.getContext("2d")!.getImageData(c.width / 2, c.height / 2, 1, 1).data; return px[0] + px[1] + px[2]; });
+    expect(lit).toBeGreaterThan(0);
+    // Settings change the info line and the extension, and are the project's export settings.
+    await d.locator('#xQ button[data-v="720"]').click();
+    await d.locator('#xFmt button[data-v="webm"]').click();
+    await expect(d.locator("#xInfo")).toContainText("1280 × 720");
+    await expect(d.locator("#xExt")).toHaveText(".webm");
+    await vpage.locator("#xName").fill("Invoice demo: v2");
+    const dl = vpage.waitForEvent("download", { timeout: 60000 });
+    await vpage.click("#xStart");
+    await dl;
+    await expect(d.locator("#xDone")).toBeVisible({ timeout: 30000 });
+    await expect(d.locator("#xSaved")).toContainText("Invoice demo- v2.webm");
+    expect(await vpage.evaluate(() => (window as unknown as { __names: string[] }).__names)).toEqual(["Invoice demo- v2.webm"]); // ":" can't be in a file name
+    await expect(vpage.locator("#recTitle")).toHaveText("Invoice demo- v2");
+    const p = await savedProject(vpage, id);
+    expect(p.export).toMatchObject({ format: "webm", quality: 720 });
+    await d.locator("#xCancel").click(); // "Done"
+    await expect(d).toBeHidden();
+  });
+
+  test("TC-VID-V14-056 Cancel closes the dialog without exporting", async ({ vpage, base }) => {
+    await openStudio(vpage, base, await seedRecording(vpage, { seconds: 3 }));
+    await askOn(vpage);
+    let downloaded = false;
+    vpage.on("download", () => { downloaded = true; });
+    await vpage.click("#exportBtn");
+    await expect(vpage.locator("#exportDialog")).toBeVisible();
+    await vpage.keyboard.press("Escape");
+    await expect(vpage.locator("#exportDialog")).toBeHidden();
+    await vpage.click("#exportBtn");
+    await vpage.click("#xCancel");
+    await expect(vpage.locator("#exportDialog")).toBeHidden();
+    await vpage.waitForTimeout(500);
+    expect(downloaded).toBe(false);
+  });
+
+  test("TC-VID-V14-057 untick Show these options every time and the next Export saves straight away", async ({ vpage, base }) => {
+    await openStudio(vpage, base, await seedRecording(vpage, { seconds: 3 }));
+    await askOn(vpage);
+    await vpage.click("#exportBtn");
+    await vpage.locator("#xAsk").uncheck();
+    let dl = vpage.waitForEvent("download", { timeout: 60000 });
+    await vpage.click("#xStart");
+    await dl;
+    await vpage.locator("#xCancel").click();
+    dl = vpage.waitForEvent("download", { timeout: 60000 });
+    await vpage.click("#exportBtn");
+    await dl;
+    await expect(vpage.locator("#exportDialog")).toBeHidden();
+    await vpage.click("#exOptBtn");
+    await expect(vpage.locator("#askName")).not.toBeChecked();
+  });
+});
+
+test.describe("TS-VID-V14 first-visit tour", () => {
+  test("TC-VID-V14-060 the first visit walks through each part of the editor, once", async ({ vpage, base }) => {
+    const id = await seedRecording(vpage, { seconds: 3 });
+    await vpage.evaluate(() => localStorage.removeItem("gfStudioTourDone"));
+    await openStudio(vpage, base, id);
+    const tour = vpage.locator("#tour");
+    await expect(tour).toBeVisible({ timeout: 5000 });
+    await expect(vpage.locator("#tourTitle")).toHaveText("Your video");
+    const total = Number((await vpage.locator("#tourStep").textContent())!.match(/of (\d+)/)![1]);
+    expect(total).toBeGreaterThanOrEqual(8); // no camera: the layout step is skipped
+    await expect(vpage.locator("#tourPrev")).toBeHidden();
+    const titles = [await vpage.locator("#tourTitle").textContent()];
+    for (let i = 1; i < total; i++) { await vpage.click("#tourNext"); titles.push(await vpage.locator("#tourTitle").textContent()); }
+    expect(titles).toEqual(expect.arrayContaining(["Your recording", "Sound", "Zooms", "Text, images and blur", "Export"]));
+    expect(titles).not.toContain("Camera layout");
+    await expect(vpage.locator("#tourNext")).toHaveText("Done");
+    await vpage.screenshot({ path: "tests/results/video-v14/tour-last.png" });
+    await vpage.click("#tourPrev");
+    await expect(vpage.locator("#tourStep")).toHaveText(`Step ${total - 1} of ${total}`);
+    await vpage.keyboard.press("Escape");
+    await expect(tour).toBeHidden();
+    // Not again on the next visit, but How it works replays it.
+    await openStudio(vpage, base, id);
+    await vpage.waitForTimeout(1200);
+    await expect(tour).toBeHidden();
+    await vpage.click("#tourBtn");
+    await expect(tour).toBeVisible();
+    await expect(vpage.locator("#tourStep")).toHaveText(`Step 1 of ${total}`);
+  });
+
+  test("TC-VID-V14-061 the top bar says My recordings", async ({ vpage, base }) => {
+    await openStudio(vpage, base, await seedRecording(vpage, { seconds: 3 }));
+    await expect(vpage.locator("#libBtn")).toHaveText("My recordings");
+    await expect(vpage.locator("#tourBtn")).toBeVisible();
+  });
+});

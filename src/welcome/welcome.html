@@ -27,12 +27,21 @@
     .feature h2 { margin: 0; }
     .feature p { margin: 0; color: var(--gf-text-2); }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: var(--gf-s-1); }
+    .feature--wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: var(--gf-s-5); }
+    .feature--wide > .gf-tile { align-self: flex-start; }
+    .wide-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--gf-s-3); }
+    .wide-title { display: flex; align-items: center; gap: var(--gf-s-2); }
+    .wide-acts { display: flex; flex-direction: column; gap: var(--gf-s-2); flex: none; }
+    .wide-acts .gf-btn { justify-content: center; }
     .privacy { display: flex; align-items: center; gap: var(--gf-s-3); padding: var(--gf-s-4) var(--gf-s-5); border-radius: var(--gf-r-lg); background: var(--gf-tint-blue-bg); color: var(--gf-tint-blue-ink); }
-    .privacy span { flex: 1; font-weight: 500; }
+    .privacy-text { flex: 1; min-width: 200px; font-weight: 500; }
     #getStartedBtn { white-space: nowrap; }
     @media (max-width: 900px) {
       .hero { grid-template-columns: minmax(0, 1fr); gap: var(--gf-s-6); }
       .features { grid-template-columns: minmax(0, 1fr); }
+      .feature--wide { flex-direction: column; align-items: flex-start; }
+      .wide-acts { flex-direction: row; flex-wrap: wrap; }
+      .privacy { flex-wrap: wrap; align-items: flex-start; }
       .hero-title { font-size: 40px; line-height: 44px; }
     }
   </style>
@@ -48,7 +57,7 @@
       <div class="hero-copy">
         <span class="gf-tag gf-tag--green">Installed and ready</span>
         <h1 class="hero-title gf-t-display-xl">Welcome to GoFully</h1>
-        <p class="hero-desc gf-t-body-l">Capture a whole page, a region or one element. Mark it up, hide what’s private, and save it. Everything runs on your device.</p>
+        <p class="hero-desc gf-t-body-l">Capture a whole page, a region or one element, or record your screen and edit the video. Mark it up, hide what’s private, and save it. Everything runs on your device.</p>
         <div class="gf-card pin">
           <span class="gf-tile gf-tile--32"><i class="gf-icon" data-icon="pin" data-size="18"></i></span>
           <div class="pin-text">
@@ -63,6 +72,18 @@
     </section>
 
     <section class="features" aria-label="What GoFully does">
+      <article class="gf-card feature feature--wide" id="recordCard">
+        <span class="gf-tile gf-tile--peach"><i class="gf-icon" data-icon="video" data-size="20"></i></span>
+        <div class="wide-copy">
+          <div class="wide-title"><h2 class="gf-t-title">Record your screen</h2><span class="gf-tag gf-tag--green">New</span></div>
+          <p class="gf-t-body">Record a tab, a window or your whole screen, with your camera and mic. Then trim it, zoom in on your clicks, add text and blur in the Video Studio, and export an MP4. No watermark, no time limit.</p>
+          <div class="tags"><span class="gf-tag">Screen</span><span class="gf-tag">Screen + camera</span><span class="gf-tag">Camera</span><span class="gf-tag">Auto zoom</span><span class="gf-tag">MP4</span></div>
+        </div>
+        <div class="wide-acts">
+          <a class="gf-btn gf-btn--primary gf-btn--md" id="recordNowBtn" href="recorder.html"><i class="gf-icon" data-icon="record" data-size="16"></i>Record now</a>
+          <a class="gf-btn gf-btn--secondary gf-btn--md" id="studioBtn" href="studio.html">Open Video Studio</a>
+        </div>
+      </article>
       <article class="gf-card feature">
         <span class="gf-tile"><i class="gf-icon" data-icon="full-page" data-size="20"></i></span>
         <h2 class="gf-t-title">Capture any part of the page</h2>
@@ -77,9 +98,9 @@
       </article>
       <article class="gf-card feature">
         <span class="gf-tile gf-tile--peach"><i class="gf-icon" data-icon="edit" data-size="20"></i></span>
-        <h2 class="gf-t-title">Annotate, redact, share</h2>
-        <p class="gf-t-body">Arrows, shapes, numbered steps and callouts. Blur or auto-redact private details first.</p>
-        <div class="tags"><span class="gf-tag">Auto-redact</span></div>
+        <h2 class="gf-t-title">Annotate, redact, measure</h2>
+        <p class="gf-t-body">Arrows, shapes, numbered steps and callouts. Hide private details on the live page or in the editor, and measure sizes and gaps on any site.</p>
+        <div class="tags"><span class="gf-tag">Redact page</span><span class="gf-tag">Auto-redact</span><span class="gf-tag">Measure</span></div>
       </article>
       <article class="gf-card feature">
         <span class="gf-tile gf-tile--green"><i class="gf-icon" data-icon="download" data-size="20"></i></span>
@@ -91,7 +112,7 @@
 
     <div class="privacy">
       <i class="gf-icon" data-icon="shield" data-size="20"></i>
-      <span>100% offline. No accounts, no cloud uploads, no tracking.</span>
+      <span class="privacy-text">100% offline. No accounts, no cloud uploads, no tracking. Screenshots and recordings stay on this device.</span>
       <a class="gf-btn gf-btn--secondary" href="help.html">Open Help</a>
     </div>
   </main>

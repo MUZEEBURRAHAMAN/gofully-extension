@@ -182,9 +182,9 @@ test.describe("TS-VID-V13 crash-safe recording", () => {
 });
 
 test.describe("TS-VID-V13 waveform", () => {
-  test("TC-VID-V13-020 a recording with sound shows a waveform on its clip", async ({ vpage, base }) => {
+  test("TC-VID-V13-020 a recording with sound shows a waveform on its own sound lane", async ({ vpage, base }) => {
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 4 }));
-    const wave = vpage.locator("#clipLane .clip .wave");
+    const wave = vpage.locator("#audLane .aud .wave");
     await expect(wave).toHaveCount(1, { timeout: 10000 });
     await expect(wave).toHaveCSS("background-image", /data:image\/png/);
   });
@@ -192,16 +192,16 @@ test.describe("TS-VID-V13 waveform", () => {
   test("TC-VID-V13-021 a recording without sound shows no waveform", async ({ vpage, base }) => {
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 3, audio: false }));
     await vpage.waitForTimeout(1500);
-    await expect(vpage.locator("#clipLane .clip .wave")).toHaveCount(0);
+    await expect(vpage.locator("#audLane .aud .wave")).toHaveCount(0);
   });
 
   test("TC-VID-V13-022 after a split each clip shows its own part of the waveform", async ({ vpage, base }) => {
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 6 }));
-    await expect(vpage.locator("#clipLane .clip .wave")).toHaveCount(1, { timeout: 10000 });
+    await expect(vpage.locator("#audLane .aud .wave")).toHaveCount(1, { timeout: 10000 });
     await vpage.keyboard.press("Home");
     await seekBy(vpage, 3);
     await vpage.keyboard.press("s");
-    const waves = vpage.locator("#clipLane .clip .wave");
+    const waves = vpage.locator("#audLane .aud .wave");
     await expect(waves).toHaveCount(2);
     const pos = await waves.evaluateAll((els) => els.map((e) => (e as HTMLElement).style.backgroundPosition));
     expect(pos[0]).not.toBe(pos[1]);
@@ -209,16 +209,16 @@ test.describe("TS-VID-V13 waveform", () => {
 
   test("TC-VID-V13-023 turning Audio off dims the waveform", async ({ vpage, base }) => {
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 3 }));
-    const wave = vpage.locator("#clipLane .clip .wave");
+    const wave = vpage.locator("#audLane .aud .wave");
     await expect(wave).toHaveCount(1, { timeout: 10000 });
     await vpage.locator("#audioOn").uncheck({ force: true });
-    await expect(vpage.locator("#clipLane .clip .wave")).toHaveClass(/muted/);
+    await expect(vpage.locator("#audLane")).toHaveClass(/off/);
   });
 
   test("TC-VID-V13-024 the waveform has real bars, not a flat line", async ({ vpage, base }) => {
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 3 }));
-    await expect(vpage.locator("#clipLane .clip .wave")).toHaveCount(1, { timeout: 10000 });
-    const tallest = await vpage.locator("#clipLane .clip .wave").evaluate(async (el) => {
+    await expect(vpage.locator("#audLane .aud .wave")).toHaveCount(1, { timeout: 10000 });
+    const tallest = await vpage.locator("#audLane .aud .wave").evaluate(async (el) => {
       const url = getComputedStyle(el).backgroundImage.slice(5, -2);
       const img = new Image();
       img.src = url;
@@ -473,7 +473,7 @@ test.describe("TS-VID-V13 translations", () => {
     await vpage.click("#kindVideo");
     await expect(vpage.locator("#kindVideo")).toContainText("Vidéo");
     await expect(vpage.locator('.rec-btn[data-rec="screen"] .m-name')).toHaveText("Enregistrer l'écran");
-    await expect(vpage.locator("#recLibraryBtn")).toHaveText("Enregistrements");
+    await expect(vpage.locator("#recLibraryBtn")).toHaveText("Mes enregistrements");
   });
 
   test("TC-VID-V13-057 English stays English, and an unsupported language falls back to English", async ({ vpage, base }) => {

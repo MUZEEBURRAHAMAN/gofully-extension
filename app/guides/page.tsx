@@ -8,14 +8,14 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Browser Capture & Screenshot Guides",
+  title: "Screenshot & Screen Recording Guides",
   description:
-    "Master web captures with step-by-step guides on full-page scrolling screenshots in Chrome, on-device OCR text extraction, and privacy redaction.",
+    "Step-by-step guides on full-page screenshots and screen recording in Chrome: product demos with auto zoom, on-device OCR, and privacy redaction.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides" },
   openGraph: {
-    title: "Browser Capture & Screenshot Guides — GoFully",
+    title: "Screenshot & Screen Recording Guides — GoFully",
     description:
-      "Step-by-step tutorials on capturing entire webpages, blurring sensitive information, and extracting text from images locally.",
+      "Step-by-step tutorials on capturing entire webpages, recording your screen, blurring sensitive information, and extracting text from images locally.",
     url: "https://gofully-extension.vercel.app/guides",
     siteName: "GoFully",
   },
@@ -32,6 +32,24 @@ interface GuideItem {
 }
 
 const GUIDES: GuideItem[] = [
+  {
+    slug: "how-to-record-your-screen-in-chrome",
+    title: "How to Record Your Screen in Chrome (With Your Camera and Sound)",
+    subtitle:
+      "Record a tab, a window or your whole screen with your camera and mic, then edit and export an MP4. Free, no watermark.",
+    tag: "Screen Recording",
+    readTime: "5 min read",
+    date: "New in v1.3",
+  },
+  {
+    slug: "how-to-make-a-product-demo-video",
+    title: "How to Make a Product Demo Video with Auto Zoom",
+    subtitle:
+      "Turn a tab recording into a polished demo: zooms on your clicks, ripples, captions, text and blur, exported on your device.",
+    tag: "Screen Recording",
+    readTime: "6 min read",
+    date: "New in v1.3",
+  },
   {
     slug: "how-to-draw-on-a-live-website",
     title: "How to Draw on Any Live Website and Capture It with Your Marks",
@@ -205,8 +223,8 @@ export default function GuidesIndexPage() {
       {/* Hero */}
       <PageHeader
         eyebrow="Documentation & Tutorials"
-        title="Browser Capture & Productivity Guides"
-        lede="Practical, in-depth tutorials on full page web captures, CleanShot-grade visual annotation, client-side OCR text extraction, and privacy best practices."
+        title="Screenshot & Screen Recording Guides"
+        lede="Practical tutorials on full page captures, recording your screen, product demos with auto zoom, visual annotation, on-device OCR and privacy best practices."
       />
 
       <div className="gf-sec-plain">

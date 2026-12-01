@@ -1,8 +1,8 @@
 /** Feature demos: four frames each. The first seven were exported from Figma ("Feature demos · animation storyboards");
- *  Redact page, Measure and Delayed capture are the real extension, shot by scripts/landing-shots/shoot.mjs. */
+ *  Screen recording, Redact page, Measure and Delayed capture are the real extension, shot by scripts/landing-shots/shoot.mjs. */
 export type Demo = {
   id: string;
-  icon: "full-page" | "region" | "element" | "text-ocr" | "shield" | "beautify" | "draw" | "auto-redact" | "ruler" | "timer";
+  icon: "full-page" | "region" | "element" | "text-ocr" | "shield" | "beautify" | "draw" | "auto-redact" | "ruler" | "timer" | "video";
   /** Shown next to the title while the feature is not yet in the Chrome Web Store release. */
   badge?: string;
   title: string;
@@ -12,6 +12,7 @@ export type Demo = {
 };
 
 export const DEMOS: Demo[] = [
+  { id: "record", icon: "video", badge: "New", title: "Screen recording", blurb: "Record, edit and export a video", alt: "Recording a web page and editing it in the GoFully Video Studio", steps: ["Open the Video tab and pick Record screen", "Choose your mic, sound and countdown", "Edit: zooms, text and click ripples", "Name it and export an MP4"] },
   { id: "full-page", icon: "full-page", title: "Full page", blurb: "One tall image of the whole page", alt: "GoFully capturing a full article in Chrome", steps: ["Click the GoFully icon", "Choose Full page", "GoFully scrolls and loads images", "One tall image, ready to use"] },
   { id: "region", icon: "region", title: "Selected area", blurb: "Drag a box, copy it", alt: "Dragging a selection over two photos on a page", steps: ["Pick Selected area or press ⌘⇧A", "Drag over what you need", "The size shows as you drag", "Copied, with Save and Edit one click away"] },
   { id: "element", icon: "element", title: "One element", blurb: "Hover a card, click, done", alt: "Hovering a billing card with a blue outline", steps: ["Pick Element", "Hover: a blue outline shows the size", "Move to any card, table or message", "Click. GoFully crops to its edges"] },

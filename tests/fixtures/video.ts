@@ -91,6 +91,10 @@ export async function resetVideoState(page: Page): Promise<void> {
     localStorage.removeItem("gfStudioFolded");
     localStorage.removeItem("gfMicNs");
     localStorage.removeItem("gfMicEc");
+    // Export tests check the export itself; the naming sheet has its own tests (39, V14-05x).
+    localStorage.setItem("gfExportAskName", "0");
+    // The first-visit tour has its own tests; elsewhere it would cover the Studio.
+    localStorage.setItem("gfStudioTourDone", "1");
     await chrome.storage.local.remove(["gfVideoStyles", "gfVideoDefaultLook", "popupKind", "recMic", "recSys", "recCountdown"]);
   });
 }

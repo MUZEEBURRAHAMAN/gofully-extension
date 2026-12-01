@@ -1,0 +1,26 @@
+// Guide card covers: real screenshots of the extension, shared by the guides index and Related guides.
+
+/** Real product screenshots from the extension, one per guide. */
+export const COVERS: Record<string, string> = {
+  "how-to-draw-on-a-live-website": "draw-1",
+  "how-to-capture-a-single-element": "element-1",
+  "how-to-auto-redact-sensitive-info": "redact-1",
+  "how-to-make-a-step-by-step-guide-from-screenshots": "full-page-4",
+  "screenshot-tool-for-developers-and-qa": "region-1",
+  "best-full-page-screenshot-extensions": "full-page-1",
+  "how-to-take-full-page-screenshot-chrome": "full-page-3",
+  "how-to-blur-sensitive-info-in-screenshots": "redact-2",
+  "how-to-extract-unselectable-text": "text-3",
+  "how-to-save-webpage-as-pdf": "full-page-2",
+  "how-to-beautify-screenshots": "beautify-1",
+  "privacy-first-screenshot-tools": "redact-3",
+  "how-to-extract-text-in-multiple-languages-ocr": "text-2",
+  "custom-keyboard-shortcuts-for-screen-capture": "region-3",
+  "how-to-use-highlighter-tool-in-screenshots": "draw-2",
+  "how-to-record-your-screen-in-chrome": "record-2",
+  "how-to-make-a-product-demo-video": "record-5",
+};
+
+/** The cover for a guide. Every guide gets one; a new guide without an entry falls back to the full-page shot. */
+export const coverFor = (slug: string) => `/landing/${COVERS[slug] ?? "full-page-3"}.webp`;
+

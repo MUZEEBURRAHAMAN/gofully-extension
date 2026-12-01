@@ -11,7 +11,8 @@ export type NavLink = { label: string; href: string };
 
 // Single source of truth for the header nav: every page renders the same set, in the same order.
 const NAV_LINKS: NavLink[] = [
-  { label: "Features", href: "/#features" },
+  { label: "Features", href: "/#record" },
+  { label: "Live demo", href: "/demo" },
   { label: "Use cases", href: "/#use-cases" },
   { label: "Guides", href: "/guides" },
   { label: "Alternatives", href: "/alternatives" },

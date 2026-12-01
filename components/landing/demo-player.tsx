@@ -9,7 +9,7 @@ import s from "./landing.module.css";
 const STEP_MS = 1900;
 const HOLD_MS = 2600; // the finished frame stays a little longer
 
-/** "See every feature in action": plays the real extension, one feature at a time. Figma: Landing v2 › See it in action. */
+/** "Interact with GoFully" (/demo): plays the real extension, one feature at a time. Figma: Landing v2 › See it in action. */
 export function DemoPlayer() {
   const [active, setActive] = useState(0);
   const [step, setStep] = useState(0);
@@ -19,6 +19,13 @@ export function DemoPlayer() {
   const [reduced, setReduced] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const demo = DEMOS[active];
+
+  // A link like /demo?feature=record opens that demo and keeps it looping.
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("feature");
+    const i = want ? DEMOS.findIndex((d) => d.id === want) : -1;
+    if (i >= 0) { setActive(i); setStep(0); setManual(true); }
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");

@@ -7,14 +7,14 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Best Chrome Screenshot Extension Alternatives (2026)",
+  title: "Best Chrome Screenshot & Screen Recorder Alternatives (2026)",
   description:
-    "Compare the top Chrome screenshot extensions: GoFully vs GoFullPage, Awesome Screenshot, FireShot, and Nimbus. 100% free, private on-device OCR, no cloud paywall.",
+    "Compare GoFully with GoFullPage, Awesome Screenshot, FireShot, Nimbus, Loom and Screencastify: screenshots, screen recording and editing, free and on your device.",
   alternates: { canonical: "https://gofully-extension.vercel.app/alternatives" },
   openGraph: {
-    title: "Best Chrome Screenshot Extension Alternatives (2026) — GoFully",
+    title: "Best Chrome Screenshot & Screen Recorder Alternatives (2026) — GoFully",
     description:
-      "A complete feature-by-feature comparison of top screenshot tools: GoFully vs GoFullPage, Awesome Screenshot, FireShot, and Nimbus.",
+      "A feature-by-feature comparison of screenshot and screen recording tools: GoFully vs GoFullPage, Awesome Screenshot, FireShot, Nimbus, Loom and Screencastify.",
     url: "https://gofully-extension.vercel.app/alternatives",
     siteName: "GoFully",
   },
@@ -53,10 +53,30 @@ const ALTERNATIVES = [
     cons: "Bloated all-in-one suite, slow capture engine, forced cloud sync, premium subscriptions for basic features.",
     verdict: "GoFully stays focused on being a razor-sharp, lightweight capture and annotation tool that executes 100% on your machine in milliseconds.",
   },
+  {
+    slug: "loom",
+    name: "Loom",
+    tagline: "Video messaging with share links",
+    pros: "Instant share links, viewer comments and analytics, a team library.",
+    cons: "Account required, videos live in Loom's cloud, the free plan stops at 25 videos of 5 minutes each, paid seats for longer videos.",
+    verdict: "GoFully records and edits on your device with no account, no length limit and no watermark, adds zooms that follow your clicks, and does full screenshots too.",
+  },
+  {
+    slug: "screencastify",
+    name: "Screencastify",
+    tagline: "Screen recorder popular in classrooms",
+    pros: "Google Drive and Classroom integration, assignments and quizzes for teachers.",
+    cons: "Account required, the free plan allows 10 videos with a watermark, unlimited videos need a paid plan.",
+    verdict: "GoFully has no video count, no watermark and no account, edits with zooms, text and blur on your device, and exports MP4 in seconds.",
+  },
 ];
 
 const MATRIX = [
   { feature: "Full page scrolling capture", gofully: "Yes", gofullpage: "Yes", awesome: "Yes", fireshot: "Yes", nimbus: "Yes" },
+  { feature: "Screen recording (tab, window, screen)", gofully: "Free", gofullpage: "No", awesome: "Yes", fireshot: "No", nimbus: "Yes" },
+  { feature: "Video editor: zooms, text and blur", gofully: "Free", gofullpage: "No", awesome: "Basic", fireshot: "No", nimbus: "Basic" },
+  { feature: "Auto zoom that follows your clicks", gofully: "Yes", gofullpage: "No", awesome: "No", fireshot: "No", nimbus: "No" },
+  { feature: "Recordings stay on your device", gofully: "Yes", gofullpage: "n/a", awesome: "Cloud by default", fireshot: "n/a", nimbus: "Cloud by default" },
   { feature: "Visible area capture", gofully: "Yes", gofullpage: "No", awesome: "Yes", fireshot: "Yes", nimbus: "Yes" },
   { feature: "Selected region capture", gofully: "Yes", gofullpage: "No", awesome: "Yes", fireshot: "Yes", nimbus: "Yes" },
   { feature: "Local WebAssembly OCR", gofully: "Yes, 6 langs", gofullpage: "No", awesome: "No (Cloud/Paid)", fireshot: "No", nimbus: "No" },
@@ -73,7 +93,7 @@ const MATRIX = [
 
 function Check({ text, invert = false }: { text: string; invert?: boolean }) {
   const isPositive = text === "Yes" || text === "Free" || text === "100% Free" || text === "Zero (100% Local)" || text === "Yes, on-device" || text === "Yes, 6 langs";
-  const isNegative = text === "No" || text.includes("Paid") || text === "Heavy Cloud" || text === "Cloud Sync";
+  const isNegative = text === "No" || text.includes("Paid") || text.includes("Cloud");
 
   // "Account required: Yes" is a drawback, so that row reads the other way round.
   const good = invert ? text === "No" : isPositive;
@@ -86,10 +106,10 @@ const webPageJsonLd = {
   "@type": "CollectionPage",
   "@id": "https://gofully-extension.vercel.app/alternatives#collection",
   url: "https://gofully-extension.vercel.app/alternatives",
-  name: "Best Chrome Screenshot Extension Alternatives (2026)",
-  description: "Compare GoFully vs GoFullPage, Awesome Screenshot, FireShot, and Nimbus.",
+  name: "Best Chrome Screenshot & Screen Recorder Alternatives (2026)",
+  description: "Compare GoFully vs GoFullPage, Awesome Screenshot, FireShot, Nimbus, Loom and Screencastify.",
   isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
-  dateModified: "2026-09-20",
+  dateModified: "2026-12-01",
   mainEntity: {
     "@type": "ItemList",
     itemListElement: ALTERNATIVES.map((alt, index) => ({
@@ -117,8 +137,8 @@ export default function AlternativesIndexPage() {
       {/* Hero */}
       <PageHeader
         eyebrow="Comparison Guide 2026"
-        title="Best Chrome Screenshot Extension Alternatives"
-        lede="Tired of surprise paywalls, forced account signups, and slow cloud uploads? Compare the top Chrome screenshot extensions and see why professionals choose GoFully for private, on-device capture and OCR."
+        title="Best Chrome Screenshot & Screen Recorder Alternatives"
+        lede="Tired of surprise paywalls, forced sign-ups, video limits and slow cloud uploads? Compare the top screenshot and screen recording extensions, and see what GoFully does on your device for free."
       />
 
       <div className="gf-sec-plain">
@@ -155,7 +175,7 @@ export default function AlternativesIndexPage() {
             Full Competitor Comparison Matrix
           </h2>
           <p className="gf-lede">
-            Side-by-side feature and pricing breakdown of the top 5 Chrome screenshot tools.
+            Side-by-side feature and pricing breakdown of the top screenshot tools. Loom and Screencastify, which only record, have their own pages.
           </p>
         </div>
 
@@ -189,8 +209,8 @@ export default function AlternativesIndexPage() {
 
       {/* CTA */}
       <CtaBand from="alternatives"
-        title="Ready for a faster, private screenshot extension?"
-        sub="No accounts, no paywalled annotation tools, and 100% on-device processing."
+        title="Ready for a faster, private screenshot and screen recorder?"
+        sub="No accounts, no watermarks, no paywalled tools, and 100% on-device processing."
       />
 
       <SiteFooterIndustry activeHref="/alternatives" />
