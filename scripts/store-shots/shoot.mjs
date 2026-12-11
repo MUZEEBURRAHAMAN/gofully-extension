@@ -414,6 +414,8 @@ if (process.env.GF_ONLY === "promo") {
   await tabMessage("INIT_INTERACTIVE_MODE", { mode: "measure-page" });
   await page.bringToFront();
   await page.waitForSelector("#gofully-measure");
+  // Grid check off: its "off grid" warnings read as errors in a store image.
+  await page.keyboard.press("g"); await page.keyboard.press("g");
   const contact = await page.locator("#contact").boundingBox();
   await page.mouse.move(contact.x + contact.width - 40, contact.y + 40);
   await page.mouse.down(); await page.mouse.up();

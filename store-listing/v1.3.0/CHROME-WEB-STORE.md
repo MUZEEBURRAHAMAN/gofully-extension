@@ -25,12 +25,12 @@ Paste the whole of **`store-listing/v1.3.0/description.txt`** (15,953 of 16,000 
 
 ### Graphic assets
 - Store icon: unchanged (128 × 128 from the package)
-- Screenshots (1280 × 800; the store shows at most 5), in this order:
-  1. `store-listing/screenshots/07-studio.png` (Video Studio)
-  2. `store-listing/screenshots/06-record.png` (recorder)
-  3. `store-listing/screenshots/01-all-modes.png`
-  4. `store-listing/screenshots/02-redact.png`
-  5. `store-listing/screenshots/05-edit.png`
+- Screenshots (1280 × 800; the store shows at most 5): upload the five in `store-listing/v1.3.0/screenshots/`, in their numbered order:
+  1. `1-00-gofully.png`: GoFully, screenshots and screen recording side by side
+  2. `2-01-all-modes.png`: screenshots, every way to capture
+  3. `3-05-edit.png`: screenshots, mark up, blur, OCR and Beautify
+  4. `4-06-record.png`: video, start a recording
+  5. `5-07-studio.png`: video, the Video Studio
 - Small promo tile (440 × 280): `store-listing/screenshots/promo-small.png`
 - Marquee promo tile (1400 × 560): `store-listing/screenshots/promo-marquee.png`
 - Promo video (optional): upload `store-listing/video/gofully-launch-v2.mp4` to YouTube and paste its link.

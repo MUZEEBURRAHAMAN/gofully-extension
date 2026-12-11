@@ -90,7 +90,12 @@ const id = await studio.evaluate(async (src) => {
   };
   paint();
   const timer = setInterval(paint, 33);
-  const mr = new MediaRecorder(c.captureStream(30), { mimeType: "video/webm;codecs=vp9" });
+  // A soft pulsing tone, so the Studio shows the sound lane with a real waveform.
+  const ac = new AudioContext(); const osc = ac.createOscillator(); const lfo = ac.createOscillator(); const gain = ac.createGain();
+  osc.frequency.value = 220; lfo.frequency.value = 1.6; lfo.connect(gain.gain); osc.connect(gain);
+  const dst = ac.createMediaStreamDestination(); gain.connect(dst); osc.start(); lfo.start();
+  const stream = c.captureStream(30); stream.addTrack(dst.stream.getAudioTracks()[0]);
+  const mr = new MediaRecorder(stream, { mimeType: "video/webm;codecs=vp9,opus" });
   const parts = [];
   mr.ondataavailable = (e) => e.data.size && parts.push(e.data);
   const done = new Promise((r) => { mr.onstop = r; });
@@ -103,7 +108,7 @@ const id = await studio.evaluate(async (src) => {
   for (let t = 0; t <= seconds; t += 0.05) { const p = path(t); moves.push([+t.toFixed(2), +p.x.toFixed(4), +p.y.toFixed(4)]); }
   const rec = {
     id: `rec-${Date.now()}`, createdAt: Date.now(), duration: seconds, width: W, height: H, mode: "screen",
-    title: "Recording · Sending an invoice", screen: new Blob(parts, { type: "video/webm" }), camera: null, hasAudio: false,
+    title: "Sending an invoice", screen: new Blob(parts, { type: "video/webm" }), camera: null, hasAudio: true,
     events: { clicks: [{ t: 3.0, x: 0.83, y: 0.16 }], moves, keys: [{ t: 4.2, label: "⌘K" }] },
   };
   await new Promise((resolve, reject) => {
@@ -116,6 +121,7 @@ const id = await studio.evaluate(async (src) => {
       tx.onerror = () => reject(tx.error);
     };
   });
+  localStorage.setItem("gfStudioTourDone", "1"); // the first-visit tour would cover the Studio
   return rec.id;
 }, dataUrl(pageImg));
 
@@ -139,6 +145,8 @@ await studio.locator("#preview").hover();
 for (let i = 0; i < 8; i++) await studio.keyboard.press("ArrowRight"); // 3.2 s: ripple, zoom and text together
 await studio.keyboard.press("Escape"); // deselect, so the text has no editing outline
 await sleep(800);
+await studio.click("#inspBtn"); // hide the inspector so the whole Studio fits the frame
+await sleep(500);
 const studioShot = await studio.screenshot({ type: "png" });
 
 // ── The recorder ─────────────────────────────────────────────────────────────
@@ -154,11 +162,38 @@ await recorder.evaluate(() => {
 const box = await recorder.locator(".panel").boundingBox();
 const recorderShot = await recorder.screenshot({ type: "png", clip: { x: box.x - 24, y: box.y - 24, width: box.width + 48, height: box.height + 48 } });
 
+// ── The popup, on its Image tab and its Video tab ────────────────────────────
+async function popupShot(kind) {
+  const pop = await ctx.newPage();
+  await pop.setViewportSize({ width: 380, height: 900 });
+  await pop.goto(`${base}/popup.html`);
+  await sleep(500);
+  await pop.evaluate(() => {
+    document.getElementById("unsupportedPanel")?.classList.remove("active");
+    document.querySelectorAll(".mode-btn").forEach((b) => { b.disabled = false; b.removeAttribute("title"); });
+    document.querySelectorAll(".history, #historySection, .hist").forEach((el) => { el.style.display = "none"; });
+    // Show the whole popup instead of scrolling inside its height cap.
+    document.body.style.maxHeight = "none";
+    const main = document.querySelector("main"); if (main) main.style.overflow = "visible";
+  });
+  await pop.click(kind === "video" ? "#kindVideo" : "#kindImage");
+  await sleep(350);
+  const h = await pop.evaluate(() => Math.ceil(document.body.scrollHeight));
+  await pop.setViewportSize({ width: 380, height: Math.min(900, h) });
+  await pop.mouse.move(5, 5);
+  const buf = await pop.screenshot({ type: "png" });
+  if (kind === "video") await pop.click("#kindImage"); // leave the popup on its usual tab
+  await pop.close();
+  return buf;
+}
+const popImage = await popupShot("image");
+const popVideo = await popupShot("video");
+
 // ── Frame ────────────────────────────────────────────────────────────────────
 const composer = await chromium.launch();
 const canvas = await composer.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
 
-async function frame(name, { h1, sub, chips, shot, width = 1040 }) {
+async function frame(name, { h1, sub, chips, shot, width = 1040, pair }) {
   await canvas.setContent(`<!doctype html><html><head><style>
     @font-face { font-family: "GoFully Inter"; font-weight: 100 900; src: url(${font("inter-latin-wght-normal.woff2")}) format("woff2"); }
     @font-face { font-family: "GoFully Instrument Serif"; font-weight: 400; src: url(${font("instrument-serif-latin-400-normal.woff2")}) format("woff2"); }
@@ -176,6 +211,9 @@ async function frame(name, { h1, sub, chips, shot, width = 1040 }) {
     .right { position: absolute; left: 420px; top: 8px; right: 8px; bottom: 8px; border-radius: 18px; background: var(--gf-bg-canvas); overflow: hidden; }
     .shot { position: absolute; width: ${width}px; ${width < 1040 ? `left: calc(50% - ${width / 2}px); top: 50%; transform: translateY(-50%);` : "left: 24px; top: 40px;"} border-radius: 12px; overflow: hidden; border: 1px solid var(--gf-border); box-shadow: 0 28px 56px -18px rgba(26,26,25,.3); }
     .shot img { width: 100%; display: block; }
+    .pair { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 28px; }
+    .shot2 { border-radius: 12px; overflow: hidden; border: 1px solid var(--gf-border); box-shadow: 0 28px 56px -18px rgba(26,26,25,.3); background: #fff; }
+    .shot2 img { width: 100%; display: block; }
   </style></head><body>
     <div class="left">
       <span class="grid" style="left:-40px;top:420px;width:240px;height:180px"></span>
@@ -183,7 +221,9 @@ async function frame(name, { h1, sub, chips, shot, width = 1040 }) {
       <h1>${h1}</h1><p class="sub">${sub}</p>
     </div>
     <div class="chips">${chips.map((c) => `<span>${c}</span>`).join("")}</div>
-    <div class="right"><div class="shot"><img src="${dataUrl(shot)}"></div></div>
+    <div class="right">${pair
+      ? `<div class="pair">${pair.map(([buf, w]) => `<div class="shot2" style="width:${w}px"><img src="${dataUrl(buf)}"></div>`).join("")}</div>`
+      : `<div class="shot"><img src="${dataUrl(shot)}"></div>`}</div>
   </body></html>`);
   await canvas.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); });
   const png = await canvas.screenshot({ type: "png" });
@@ -192,18 +232,58 @@ async function frame(name, { h1, sub, chips, shot, width = 1040 }) {
   console.log("wrote", path.relative(ROOT, path.join(OUT, `${name}.png`)));
 }
 
+// 00 · GoFully: both halves of the extension, the popup's two tabs side by side.
+{
+  await canvas.setContent(`<!doctype html><html><head><style>
+    @font-face { font-family: "GoFully Inter"; font-weight: 100 900; src: url(${font("inter-latin-wght-normal.woff2")}) format("woff2"); }
+    @font-face { font-family: "GoFully Instrument Serif"; font-weight: 400; src: url(${font("instrument-serif-latin-400-normal.woff2")}) format("woff2"); }
+    ${TOKENS}
+    *, *::before, *::after { box-sizing: border-box; corner-shape: squircle; }
+    html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; background: var(--gf-brand); font-family: var(--gf-font-sans); -webkit-font-smoothing: antialiased; color: #fff; }
+    .glow { position: absolute; left: -140px; top: -200px; width: 700px; height: 600px; background: radial-gradient(closest-side, rgba(106,176,255,.26), transparent); }
+    .logo { position: absolute; left: 48px; top: 56px; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600; }
+    .logo span { width: 46px; height: 46px; border-radius: 13px; background: #fff; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+    .logo img { width: 32px; height: 32px; }
+    h1 { position: absolute; left: 48px; top: 140px; width: 400px; margin: 0; font: 400 58px/62px var(--gf-font-serif); letter-spacing: -.5px; }
+    h1 em { color: var(--gf-sky); }
+    .sub { position: absolute; left: 50px; top: 410px; width: 360px; margin: 0; font-size: 18px; line-height: 28px; color: rgba(255,255,255,.8); }
+    .pills { position: absolute; left: 48px; bottom: 60px; width: 380px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .pills span { height: 32px; padding: 0 12px; border-radius: 9px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); display: flex; align-items: center; font-size: 13px; font-weight: 600; }
+    .right { position: absolute; left: 470px; top: 8px; right: 8px; bottom: 8px; border-radius: 18px; background: var(--gf-bg-canvas); overflow: hidden; }
+    .col { position: absolute; top: 44px; width: 330px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .col b { height: 30px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; background: var(--gf-accent-tint); color: var(--gf-brand); font-size: 14px; }
+    .pop { width: 330px; border-radius: 14px; overflow: hidden; border: 1px solid var(--gf-border); box-shadow: 0 26px 52px -16px rgba(26,26,25,.32); background: #fff; }
+    .pop img { width: 100%; display: block; }
+  </style></head><body>
+    <div class="glow"></div>
+    <div class="logo"><span><img src="${LOGO}"></span>GoFully</div>
+    <h1>Screenshots and screen recordings <em>that stay on your device.</em></h1>
+    <p class="sub">Capture a whole page or record a walkthrough, then edit, redact and share. Free, no account, no watermark.</p>
+    <div class="pills"><span>Full page</span><span>Redact</span><span>Measure</span><span>OCR</span><span>Record</span><span>Video Studio</span><span>MP4 export</span></div>
+    <div class="right">
+      <div class="col" style="left:48px"><b>Screenshots</b><div class="pop"><img src="${dataUrl(popImage)}"></div></div>
+      <div class="col" style="left:410px"><b>Screen recording</b><div class="pop"><img src="${dataUrl(popVideo)}"></div></div>
+    </div>
+  </body></html>`);
+  await canvas.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); });
+  const png = await canvas.screenshot({ type: "png" });
+  fs.writeFileSync(path.join(OUT, "00-gofully@2x.png"), png);
+  await sharp(png).resize(1280, 800).flatten({ background: "#014073" }).png().toFile(path.join(OUT, "00-gofully.png"));
+  console.log("wrote", path.relative(ROOT, path.join(OUT, "00-gofully.png")));
+}
+
 await frame("06-record", {
   h1: "Record your screen, <em>your camera, or both.</em>",
   sub: "Tab, window or whole screen, with your mic cleaned up. Every recording is saved on your device as it goes, so a crash doesn't lose it.",
   chips: ["Screen", "Screen + camera", "Camera", "Noise suppression", "Crash-safe"],
-  shot: recorderShot,
-  width: 560,
+  pair: [[popVideo, 300], [recorderShot, 440]],
 });
 await frame("07-studio", {
   h1: "Edit it into a <em>demo worth sharing.</em>",
   sub: "Zooms that follow your clicks, text and blur, camera layouts, cuts and speed. Export MP4 several times faster than real time.",
   chips: ["Auto zoom", "Click ripples", "Text and blur", "Backgrounds", "MP4 and WebM"],
   shot: studioShot,
+  width: 800,
 });
 
 await composer.close();

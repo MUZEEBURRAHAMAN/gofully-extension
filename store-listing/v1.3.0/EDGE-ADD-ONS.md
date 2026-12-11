@@ -24,7 +24,7 @@ Upload `gofully-v1.3.0.zip`.
 - **Extension Store logo (300 × 300):** `store-listing/edge/store-logo-300.png`
 - **Small promotional tile (440 × 280):** `store-listing/screenshots/promo-small.png`
 - **Large promotional tile (1400 × 560):** `store-listing/screenshots/promo-marquee.png`
-- **Screenshots (1280 × 800, up to 10):** in this order: `07-studio.png`, `06-record.png`, `01-all-modes.png`, `02-redact.png`, `03-measure.png`, `04-menus.png`, `05-edit.png` (all in `store-listing/screenshots/`).
+- **Screenshots (1280 × 800, up to 10):** the five numbered ones in `store-listing/v1.3.0/screenshots/` first, then `02-redact.png`, `03-measure.png` and `04-menus.png` from `store-listing/screenshots/`.
 - **YouTube video:** optional, same as Chrome.
 - **Search terms** (max 7, 30 characters each, 21 words in all):
   1. full page screenshot
