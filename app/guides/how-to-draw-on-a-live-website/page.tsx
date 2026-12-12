@@ -8,10 +8,10 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "How to Draw on Any Live Website and Capture It with Your Marks",
+  title: "Draw on a Live Website and Capture It",
   description: "Use GoFully's Draw on Page to sketch arrows, highlight text and add sticky notes right on a live website, then capture the visible area or the full page with your marks in place.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-draw-on-a-live-website" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "How to Draw on Any Live Website and Capture It with Your Marks \u2014 GoFully",
     description: "Use GoFully's Draw on Page to sketch arrows, highlight text and add sticky notes right on a live website, then capture the visible area or the full page with your marks in place.",
     url: "https://gofully-extension.vercel.app/guides/how-to-draw-on-a-live-website",
@@ -46,6 +46,8 @@ export default function DrawOnALiveWebsiteGuidePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <SiteNav />
+
+      <main id="main">
 
       <div className="gf-crumbs">
         <div>
@@ -179,6 +181,8 @@ export default function DrawOnALiveWebsiteGuidePage() {
       </div>
 
       <RelatedGuides currentSlug="how-to-draw-on-a-live-website" />
+
+      </main>
 
       <CtaBand from="guides-how-to-draw-on-a-live-website"
         title="Capture, mark up and share. Free and on your device."

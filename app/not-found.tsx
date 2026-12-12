@@ -9,30 +9,30 @@ import { SiteFooterIndustry } from "@/components/site-footer-industry";
 
 const SUGGESTED_LINKS = [
   {
-    title: "How It Works",
-    desc: "From webpage capture to shareable mockup in three simple steps.",
-    href: "/#how-it-works",
-    tag: "Workflow",
-    icon: "step" as IconName,
-  },
-  {
-    title: "Core Features",
-    desc: "Explore scrolling capture, local OCR, markup editor, and beautifier.",
-    href: "/demo",
+    title: "Features",
+    desc: "Screenshots, screen recording, editing, redaction and more.",
+    href: "/features",
     tag: "Tools",
     icon: "sparkles" as IconName,
   },
   {
-    title: "Security & Privacy",
-    desc: "Learn why GoFully never sends pixels or OCR text to remote servers.",
-    href: "/security",
-    tag: "Offline",
+    title: "Use cases",
+    desc: "How developers, designers, support and product teams use GoFully.",
+    href: "/use-cases",
+    tag: "Teams",
+    icon: "step" as IconName,
+  },
+  {
+    title: "Live demo",
+    desc: "See the real extension at work before you install it.",
+    href: "/demo",
+    tag: "Demo",
     icon: "shield" as IconName,
   },
   {
-    title: "FAQ & Support",
-    desc: "Answers to common questions and quick help from our team.",
-    href: "/faq",
+    title: "Support",
+    desc: "Questions, bug reports and feature requests.",
+    href: "/support",
     tag: "Help",
     icon: "help" as IconName,
   },
@@ -43,7 +43,7 @@ export default function NotFoundPage() {
     <div className="gf-industry min-h-screen flex flex-col">
       <SiteNav />
 
-      <main className="gf-404">
+      <main id="main" className="gf-404">
         <div className="gf-404-art" aria-hidden="true">
           <span>4</span>
           <span className="gf-404-frame"><span>0</span></span>
@@ -53,7 +53,7 @@ export default function NotFoundPage() {
           <span className="gf-badge gf-badge--neutral">Page not found</span>
           <h1>This page couldn&apos;t be captured.</h1>
           <p className="gf-lede">
-            Even 40 scroll passes won&apos;t find it. The page you&apos;re looking for doesn&apos;t exist, was moved, or the link may be broken.
+            The page you&apos;re looking for doesn&apos;t exist, was moved, or the link may be broken.
           </p>
           <div className="gf-btn-row gf-btn-row--center">
             <Link href="/" className="gf-btn-p">

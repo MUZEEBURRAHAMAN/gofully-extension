@@ -3,15 +3,23 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { FooterMark } from "@/components/site/footer-mark";
+
+// Same on every page. Layout: "Ask AI about GoFully",
+// the link columns, the directory badges (they are backlinks: keep them), the legal line,
+// and the wordmark at the foot of the page.
 
 const DMCA_ID = "77c114b5-c41b-44ac-9991-85a94ab2a971";
+const REPO_URL = "https://github.com/MUZEEBURRAHAMAN/gofully-extension";
+const SITE = "https://gofully-extension.vercel.app";
 
-const COLUMNS: Array<{ title: string; links: Array<{ label: string; href: string }> }> = [
+const COLUMNS: Array<{ title: string; links: Array<{ label: string; href: string; external?: boolean }> }> = [
   { title: "Product", links: [
-    { label: "Features", href: "/#record" },
+    { label: "All features", href: "/features" },
+    { label: "Full page screenshot", href: "/features/full-page-screenshot" },
+    { label: "Screen recorder", href: "/features/screen-recorder" },
+    { label: "Video Studio", href: "/features/video-editor" },
+    { label: "Use cases", href: "/use-cases" },
     { label: "Live demo", href: "/demo" },
-    { label: "Use cases", href: "/#use-cases" },
     { label: "Security", href: "/security" },
     { label: "Roadmap", href: "/roadmap" },
   ] },
@@ -32,11 +40,26 @@ const COLUMNS: Array<{ title: string; links: Array<{ label: string; href: string
     { label: "vs Screencastify", href: "/alternatives/screencastify" },
     { label: "All alternatives", href: "/alternatives" },
   ] },
-  { title: "Help", links: [{ label: "FAQ", href: "/faq" }, { label: "Support", href: "/support" }] },
-  { title: "Legal", links: [{ label: "Privacy Policy", href: "/privacy" }, { label: "Terms of Service", href: "/terms" }] },
+  { title: "Company", links: [
+    { label: "About", href: "/about" },
+    { label: "Support", href: "/support" },
+    { label: "FAQ", href: "/faq" },
+    { label: "GitHub", href: REPO_URL, external: true },
+  ] },
+  { title: "Legal", links: [
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
+  ] },
 ];
 
-const REPO_URL = "https://github.com/MUZEEBURRAHAMAN/gofully-extension";
+// "Ask about GoFully on": opens each assistant with the question already typed. No personal data in the URL.
+const ASK = "What is GoFully (gofully-extension.vercel.app), the free Chrome extension for full-page screenshots and screen recording? What can it do and how does it compare with other tools?";
+const ASSISTANTS = [
+  { label: "ChatGPT", href: `https://chatgpt.com/?q=${encodeURIComponent(ASK)}` },
+  { label: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(ASK)}` },
+  { label: "Perplexity", href: `https://www.perplexity.ai/search?q=${encodeURIComponent(ASK)}` },
+  { label: "Grok", href: `https://grok.com/?q=${encodeURIComponent(ASK)}` },
+];
 
 const BADGES = [
   { href: "https://www.producthunt.com/products/gofully?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-gofully", src: "/badges/producthunt.svg", alt: "GoFully - The screenshot studio that stays on your device | Product Hunt", w: 250, h: 54 },
@@ -44,54 +67,55 @@ const BADGES = [
   { href: "https://alternativeto.net/software/gofully/about/?utm_source=badge&utm_medium=referral", src: "/badges/alternativeto.svg", alt: "GoFully on AlternativeTo", w: 166, h: 54 },
   { href: "https://ufind.best/products/gofully", src: "/badges/ufind-best.svg", alt: "Featured on ufind.best", w: 150, h: 48 },
   { href: "https://saasfame.com/item/gofully-gofully-extensionvercelapp", src: "/badges/saasfame.svg", alt: "Featured on SaaSFame", w: 170, h: 54 },
-  { href: "https://productfame.com/", src: "https://productfame.com/badges/featured-light.svg", alt: "Featured on ProductFame", w: 245, h: 54 },
+  { href: "https://productfame.com/", src: "", alt: "Featured on ProductFame", w: 245, h: 54 },
   { href: "https://www.tinyshelf.co/?ref=gofully-extension.vercel.app", src: "/badges/tinyshelf.svg", alt: "Featured on TinyShelf", w: 216, h: 64 },
 ];
 
-/** Figma: Landing v2 › Footer. Same on every page. */
 export function SiteFooterIndustry({ activeHref }: { activeHref?: string; showRoadmap?: boolean }) {
-  const [currentUrl, setCurrentUrl] = useState("https://gofully-extension.vercel.app/");
+  const [currentUrl, setCurrentUrl] = useState(`${SITE}/`);
   useEffect(() => { setCurrentUrl(window.location.href); }, []);
 
   return (
     <footer className="gf-foot">
       <div className="gf-foot-in">
-        <div className="gf-foot-top">
-          <div className="gf-foot-brand">
-            <Link href="/" className="gf-nav-brand" aria-label="GoFully home">
-              <Image src="/brand/gofully-symbol.png" alt="" width={28} height={28} />
-              <span>GoFully</span>
-            </Link>
-            <p>Full-page screenshots, screen recording, editing and OCR that stay on your device. Free, with no account.</p>
-          </div>
-          <div className="gf-foot-cols">
-            {COLUMNS.map((c) => (
-              <nav key={c.title} aria-label={c.title}>
-                <h2>{c.title}</h2>
-                {c.links.map((l) => (
-                  <Link key={l.href + l.label} href={l.href} className={l.href === activeHref ? "is-active" : ""}>{l.label}</Link>
-                ))}
-              </nav>
+        <div className="gf-foot-ask">
+          <span>Ask AI about GoFully</span>
+          <div>
+            {ASSISTANTS.map((a) => (
+              <a key={a.label} href={a.href} target="_blank" rel="noopener noreferrer">{a.label}</a>
             ))}
           </div>
         </div>
+
+        <div className="gf-foot-cols">
+          {COLUMNS.map((c) => (
+            <nav key={c.title} aria-label={c.title}>
+              <h2>{c.title}</h2>
+              {c.links.map((l) => l.external ? (
+                <a key={l.href} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
+              ) : (
+                <Link key={l.href + l.label} href={l.href} className={l.href === activeHref ? "is-active" : ""}>{l.label}</Link>
+              ))}
+            </nav>
+          ))}
+          <Image src="/brand/gofully-symbol.png" alt="" width={22} height={22} className="gf-foot-glyph" />
+        </div>
+
         <div className="gf-foot-badges">
           <span>Featured on</span>
           {BADGES.map((b) => (
-            <a key={b.src} href={b.href} target="_blank" rel="noopener noreferrer">
-              <Image
-                src={b.src}
-                alt={b.alt}
-                width={b.w}
-                height={b.h}
-                unoptimized={b.src.startsWith("http")}
-                style={{ height: 30, width: "auto" }}
-              />
+            <a key={b.href} href={b.href} target="_blank" rel="noopener noreferrer">
+              {/* No image means a text link: nothing is loaded from the other site. */}
+              {b.src ? <Image src={b.src} alt={b.alt} width={b.w} height={b.h} style={{ height: 28, width: "auto" }} /> : <span className="gf-foot-textbadge">{b.alt}</span>}
             </a>
           ))}
         </div>
+
         <div className="gf-foot-bottom">
-          <span>© {new Date().getFullYear()} GoFully. All rights reserved.</span>
+          <div className="gf-foot-legal">
+            <span>© {new Date().getFullYear()} GoFully. All rights reserved.</span>
+            <span>Chrome is a trademark of Google LLC. GoFully is an independent extension and is not made or endorsed by Google.</span>
+          </div>
           <div className="gf-foot-end">
             <a
               href={`https://www.dmca.com/Protection/Status.aspx?ID=${DMCA_ID}&refurl=${encodeURIComponent(currentUrl)}`}
@@ -108,7 +132,9 @@ export function SiteFooterIndustry({ activeHref }: { activeHref?: string; showRo
           </div>
         </div>
       </div>
-      <FooterMark />
+
+      {/* The name, set huge and faint, cut off by the bottom of the page */}
+      <div className="gf-foot-word" aria-hidden="true"><span>GoFully</span></div>
     </footer>
   );
 }

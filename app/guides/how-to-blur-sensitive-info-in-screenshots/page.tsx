@@ -8,11 +8,11 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "How to Blur Text & Redact Sensitive Info in Screenshots (2026)",
+  title: "Blur or Redact Info in Screenshots",
   description:
     "Learn how to properly blur, pixelate, or redact passwords, API keys, and customer data in screenshots before sharing. Avoid reversible highlighter mistakes.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-blur-sensitive-info-in-screenshots" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "How to Blur Text & Redact Sensitive Info in Screenshots (2026)",
     description:
       "A complete guide to masking confidential data in screenshots using blur, mosaic pixelation, and solid blackouts on Mac, Windows, and Chrome.",
@@ -56,6 +56,8 @@ export default function RedactScreenshotGuidePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <SiteNav />
+
+      <main id="main">
 
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
@@ -229,6 +231,8 @@ export default function RedactScreenshotGuidePage() {
       <RelatedGuides currentSlug="how-to-blur-sensitive-info-in-screenshots" />
 
       {/* CTA */}
+      </main>
+
       <CtaBand from="guides-how-to-blur-sensitive-info-in-screenshots"
         title="Protect your team’s data with GoFully"
         sub="100% on-device capture, instant blur redaction, and local OCR. Never leak confidential details again."

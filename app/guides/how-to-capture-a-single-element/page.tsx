@@ -8,10 +8,10 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "How to Capture a Single Element on a Webpage (Card, Table or Chat Message)",
+  title: "Capture a Single Element on a Webpage",
   description: "Capture just one card, table, chart or chat message in Chrome. GoFully's Capture Element outlines whatever is under your pointer and crops to it exactly.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-capture-a-single-element" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "How to Capture a Single Element on a Webpage (Card, Table or Chat Message) \u2014 GoFully",
     description: "Capture just one card, table, chart or chat message in Chrome. GoFully's Capture Element outlines whatever is under your pointer and crops to it exactly.",
     url: "https://gofully-extension.vercel.app/guides/how-to-capture-a-single-element",
@@ -46,6 +46,8 @@ export default function CaptureASingleElementGuidePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <SiteNav />
+
+      <main id="main">
 
       <div className="gf-crumbs">
         <div>
@@ -157,6 +159,8 @@ export default function CaptureASingleElementGuidePage() {
       </div>
 
       <RelatedGuides currentSlug="how-to-capture-a-single-element" />
+
+      </main>
 
       <CtaBand from="guides-how-to-capture-a-single-element"
         title="Capture, mark up and share. Free and on your device."

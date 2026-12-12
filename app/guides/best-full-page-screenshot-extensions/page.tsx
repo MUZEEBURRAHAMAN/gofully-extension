@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     "A fact-checked comparison of the best full page screenshot extensions for Chrome — GoFully, GoFullPage, Awesome Screenshot, FireShot, and Nimbus — by capture modes, OCR, pricing, and privacy.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/best-full-page-screenshot-extensions" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "Best Full Page Screenshot Chrome Extensions (2026)",
     description:
       "Five full page screenshot extensions compared feature-by-feature: capture modes, OCR, pricing, and privacy.",
@@ -126,6 +126,8 @@ export default function BestFullPageScreenshotExtensionsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemListJsonLd) }} />
       <SiteNav />
 
+      <main id="main">
+
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
         <div>
@@ -232,6 +234,8 @@ export default function BestFullPageScreenshotExtensionsPage() {
       <RelatedGuides currentSlug="best-full-page-screenshot-extensions" />
 
       {/* CTA */}
+      </main>
+
       <CtaBand from="guides-best-full-page-screenshot-extensions"
         title="Try the free option first"
         sub="No account, no premium tier — every feature above is included from install."

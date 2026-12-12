@@ -8,11 +8,11 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "How to Extract & Copy Unselectable Text from Any Webpage (2026)",
+  title: "Copy Unselectable Text From Any Webpage",
   description:
     "Extract unselectable text from images, video frames, charts, or copy-protected websites in Chrome using 100% on-device WebAssembly OCR. Zero cloud uploads.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-extract-unselectable-text" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "How to Extract & Copy Unselectable Text from Any Webpage (2026)",
     description:
       "A complete guide to extracting text from images, videos, canvas charts, and copy-protected web pages using local in-browser OCR.",
@@ -56,6 +56,8 @@ export default function ExtractUnselectableTextGuidePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <SiteNav />
+
+      <main id="main">
 
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
@@ -178,6 +180,8 @@ export default function ExtractUnselectableTextGuidePage() {
       <RelatedGuides currentSlug="how-to-extract-unselectable-text" />
 
       {/* CTA */}
+      </main>
+
       <CtaBand from="guides-how-to-extract-unselectable-text"
         title="Copy unselectable text effortlessly"
         sub="No accounts, no cloud uploads, and 100% on-device OCR. Extract text from any webpage or image."

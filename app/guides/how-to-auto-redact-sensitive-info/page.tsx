@@ -8,10 +8,10 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "How to Auto-Redact Emails, Card Numbers and API Keys in Screenshots",
+  title: "Auto-Redact Emails, Cards and API Keys",
   description: "GoFully's Auto-redact reads your screenshot on your device and covers emails, card numbers, phone numbers, ID numbers, IP addresses and API keys with black boxes you review before export.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-auto-redact-sensitive-info" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "How to Auto-Redact Emails, Card Numbers and API Keys in Screenshots \u2014 GoFully",
     description: "GoFully's Auto-redact reads your screenshot on your device and covers emails, card numbers, phone numbers, ID numbers, IP addresses and API keys with black boxes you review before export.",
     url: "https://gofully-extension.vercel.app/guides/how-to-auto-redact-sensitive-info",
@@ -46,6 +46,8 @@ export default function AutoRedactSensitiveInfoGuidePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <SiteNav />
+
+      <main id="main">
 
       <div className="gf-crumbs">
         <div>
@@ -160,6 +162,8 @@ export default function AutoRedactSensitiveInfoGuidePage() {
       </div>
 
       <RelatedGuides currentSlug="how-to-auto-redact-sensitive-info" />
+
+      </main>
 
       <CtaBand from="guides-how-to-auto-redact-sensitive-info"
         title="Capture, mark up and share. Free and on your device."

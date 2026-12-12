@@ -7,11 +7,11 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "GoFully vs FireShot — Best Free FireShot Pro Alternative (2026)",
+  title: "GoFully vs FireShot: Free Alternative (2026)",
   description:
     "Looking for a free FireShot Pro alternative? Compare GoFully vs FireShot: paginated PDF exports, local OCR, and CleanShot-grade annotations without paying $39.95.",
   alternates: { canonical: "https://gofully-extension.vercel.app/alternatives/fireshot" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "GoFully vs FireShot — Best Free FireShot Pro Alternative (2026)",
     description:
       "Compare GoFully and FireShot: full page capture, PDF export, and local OCR without a paid license.",
@@ -75,12 +75,14 @@ export default function FireShotAlternativePage() {
       />
       <SiteNav />
 
+      <main id="main">
+
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
         <div>
           <Breadcrumbs
             items={[
-              { label: "Alternatives", href: "/alternatives" },
+              { label: "Compare", href: "/alternatives" },
               { label: "GoFully vs FireShot" },
             ]}
           />
@@ -127,7 +129,7 @@ export default function FireShotAlternativePage() {
           </h2>
         </div>
         <div className="gf-table-wrap">
-          <table className="gf-compare">
+          <table className="gf-compare" tabIndex={0} aria-label="Feature comparison">
             <thead>
               <tr>
                 <th>Feature</th>
@@ -156,6 +158,8 @@ export default function FireShotAlternativePage() {
       </div>
 
       {/* CTA */}
+      </main>
+
       <CtaBand from="alternatives-fireshot"
         title="Upgrade your screenshot workflow with GoFully"
         sub="No license keys, no $39.95 upgrades. Full page scrolling, OCR, and annotation free."

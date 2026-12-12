@@ -8,10 +8,10 @@ import { serializeJsonLd } from "@/components/json-ld";
 const URL = "https://gofully-extension.vercel.app/alternatives/loom";
 
 export const metadata: Metadata = {
-  title: "GoFully vs Loom — Free Screen Recorder Alternative (2026)",
+  title: "GoFully vs Loom: Free Recorder (2026)",
   description: "Looking for a Loom alternative? GoFully records your screen and camera, edits with auto zoom, text and blur, and exports MP4 on your device. No account, no 5-minute limit, no upload.",
   alternates: { canonical: URL },
-  openGraph: { title: "GoFully vs Loom — Free Screen Recorder Alternative (2026) — GoFully", description: "Looking for a Loom alternative? GoFully records your screen and camera, edits with auto zoom, text and blur, and exports MP4 on your device. No account, no 5-minute limit, no upload.", url: URL, siteName: "GoFully" },
+  openGraph: { images: ["/og-image.png"], title: "GoFully vs Loom — Free Screen Recorder Alternative (2026) — GoFully", description: "Looking for a Loom alternative? GoFully records your screen and camera, edits with auto zoom, text and blur, and exports MP4 on your device. No account, no 5-minute limit, no upload.", url: URL, siteName: "GoFully" },
 };
 
 const articleJsonLd = {
@@ -150,9 +150,11 @@ export default function LoomAlternativePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }} />
       <SiteNav />
 
+      <main id="main">
+
       <div className="gf-crumbs">
         <div>
-          <Breadcrumbs items={[{ label: "Alternatives", href: "/alternatives" }, { label: "GoFully vs Loom" }]} />
+          <Breadcrumbs items={[{ label: "Compare", href: "/alternatives" }, { label: "GoFully vs Loom" }]} />
         </div>
       </div>
 
@@ -172,7 +174,7 @@ export default function LoomAlternativePage() {
       <div className="gf-sec gf-sec--sunken">
         <div className="gf-sec-head"><h2>Feature by feature comparison</h2></div>
         <div className="gf-table-wrap">
-          <table className="gf-compare">
+          <table className="gf-compare" tabIndex={0} aria-label="Feature comparison">
             <thead>
               <tr>
                 <th>Feature</th>
@@ -202,6 +204,8 @@ export default function LoomAlternativePage() {
           {BETTER_FIT.map((b) => (<li key={b} className="gf-p">{b}</li>))}
         </ul>
       </div>
+
+      </main>
 
       <CtaBand from="alternatives-loom" title={"Record and edit on your device. Try GoFully free."} sub="No account, no watermark, no uploads. Record, edit and export on your device." />
 

@@ -7,11 +7,11 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Best Chrome Screenshot & Screen Recorder Alternatives (2026)",
+  title: "Chrome Screenshot & Recorder Alternatives (2026)",
   description:
     "Compare GoFully with GoFullPage, Awesome Screenshot, FireShot, Nimbus, Loom and Screencastify: screenshots, screen recording and editing, free and on your device.",
   alternates: { canonical: "https://gofully-extension.vercel.app/alternatives" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "Best Chrome Screenshot & Screen Recorder Alternatives (2026) — GoFully",
     description:
       "A feature-by-feature comparison of screenshot and screen recording tools: GoFully vs GoFullPage, Awesome Screenshot, FireShot, Nimbus, Loom and Screencastify.",
@@ -130,8 +130,10 @@ export default function AlternativesIndexPage() {
       />
       <SiteNav />
 
+      <main id="main">
+
       <div className="gf-crumbs">
-        <Breadcrumbs items={[{ label: "Alternatives" }]} />
+        <Breadcrumbs items={[{ label: "Compare" }]} />
       </div>
 
       {/* Hero */}
@@ -180,7 +182,7 @@ export default function AlternativesIndexPage() {
         </div>
 
         <div className="gf-table-wrap">
-          <table className="gf-compare">
+          <table className="gf-compare" tabIndex={0} aria-label="Feature comparison">
             <thead>
               <tr>
                 <th>Feature</th>
@@ -208,6 +210,8 @@ export default function AlternativesIndexPage() {
       </div>
 
       {/* CTA */}
+      </main>
+
       <CtaBand from="alternatives"
         title="Ready for a faster, private screenshot and screen recorder?"
         sub="No accounts, no watermarks, no paywalled tools, and 100% on-device processing."

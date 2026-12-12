@@ -8,11 +8,11 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "How to Beautify Screenshots for Social Media & Presentations (Free)",
+  title: "How to Beautify Screenshots (Free)",
   description:
     "Turn raw browser screenshots into polished, presentation-ready images with custom backgrounds, browser frames, padding, and shadows — no Photoshop or paid tools needed.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-beautify-screenshots" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "How to Beautify Screenshots for Social Media & Presentations",
     description:
       "Add gradient backgrounds, browser window frames, rounded corners, and drop shadows to any screenshot — free, in your browser.",
@@ -56,6 +56,8 @@ export default function BeautifyScreenshotsGuide() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <SiteNav />
+
+      <main id="main">
 
       <div className="gf-crumbs">
         <div>
@@ -238,6 +240,8 @@ export default function BeautifyScreenshotsGuide() {
       </div>
 
       <RelatedGuides currentSlug="how-to-beautify-screenshots" />
+
+      </main>
 
       <CtaBand from="guides-how-to-beautify-screenshots"
         title="Make every screenshot share-ready"

@@ -11,11 +11,11 @@ import { serializeJsonLd } from "@/components/json-ld";
 const CWS_URL = cwsLink("guide-how-to-save-webpage-as-pdf");
 
 export const metadata: Metadata = {
-  title: "How to Save a Full Webpage as PDF in Chrome (Without Cutting Off Content)",
+  title: "Save a Full Webpage as PDF in Chrome",
   description:
     "Learn 3 ways to save an entire scrolling webpage as a clean, paginated PDF in Chrome — print dialog, DevTools, and one-click extension methods compared.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-save-webpage-as-pdf" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "How to Save a Full Webpage as PDF in Chrome (2026)",
     description:
       "Stop getting cut-off PDFs. Capture the entire page — including lazy-loaded content — and export a properly paginated PDF.",
@@ -60,6 +60,8 @@ export default function SaveWebpageAsPdfGuide() {
       />
       <SiteNav />
 
+      <main id="main">
+
       <div className="gf-crumbs">
         <div>
           <Breadcrumbs
@@ -102,7 +104,7 @@ export default function SaveWebpageAsPdfGuide() {
               </h2>
 
               <div className="overflow-x-auto">
-                <table className="gf-compare">
+                <table className="gf-compare" tabIndex={0} aria-label="Feature comparison">
                   <thead>
                     <tr>
                       <th>Method</th>
@@ -236,6 +238,8 @@ export default function SaveWebpageAsPdfGuide() {
       </div>
 
       <RelatedGuides currentSlug="how-to-save-webpage-as-pdf" />
+
+      </main>
 
       <CtaBand from="guides-how-to-save-webpage-as-pdf"
         title="Ready to save full pages as clean PDFs?"

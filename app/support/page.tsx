@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   description:
     "Contact GoFully support for questions, bug reports, feature suggestions, or security disclosures. We're here to help.",
   alternates: { canonical: "https://gofully-extension.vercel.app/support" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "Support & Help Desk",
     description: "Questions, feedback, or a bug to report? Contact the GoFully team.",
     url: "https://gofully-extension.vercel.app/support",
     siteName: "GoFully",
   },
-  twitter: {
+  twitter: { images: ["/og-image.png"],
     card: "summary_large_image",
     title: "Support & Help Desk",
     description: "Get support for the GoFully Chrome extension.",
@@ -49,6 +49,8 @@ export default function SupportPage() {
   return (
     <div className="gf-industry min-h-screen">
       <SiteNav />
+
+      <main id="main">
 
       <div className="gf-crumbs">
         <Breadcrumbs items={[{ label: "Support" }]} />
@@ -94,6 +96,8 @@ export default function SupportPage() {
           </Link>
         </section>
       </div>
+
+      </main>
 
       <SiteFooterIndustry activeHref="/support" />
     </div>

@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   description:
     "Explore the development roadmap and release history of GoFully: upcoming features, full-page scrolling engine enhancements, on-device OCR, and export additions.",
   alternates: { canonical: "https://gofully-extension.vercel.app/roadmap" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "Product Roadmap & Changelog",
     description: "Follow what's shipping next and the full development journey of GoFully.",
     url: "https://gofully-extension.vercel.app/roadmap",
     siteName: "GoFully",
   },
-  twitter: {
+  twitter: { images: ["/og-image.png"],
     card: "summary_large_image",
     title: "Product Roadmap & Changelog",
     description: "What's shipping next and recent releases for the GoFully extension.",
@@ -353,7 +353,7 @@ function ReleaseEntry({ r }: { r: Release }) {
   const hasHighlights = !!r.highlights?.length;
   return (
     <li className={`gf-cl-item gf-cl-item--${r.status}`} id={r.id}>
-      <aside className="gf-cl-meta">
+      <aside className="gf-cl-meta" aria-label={`${r.tag} details`}>
         <span className="gf-cl-tag">{r.tag}</span>
         {r.date && <span className="gf-cl-date">{r.date}</span>}
         <span className={`gf-badge gf-badge--sm gf-badge--${s.tone}`}>{s.label}</span>
@@ -369,7 +369,7 @@ function ReleaseEntry({ r }: { r: Release }) {
             <p>{h.body}</p>
             {h.shot && (
               <figure className="gf-cl-shot">
-                <Image src={h.shot.src} alt={h.shot.alt} width={h.shot.w} height={h.shot.h} sizes="(max-width: 900px) 100vw, 760px" loading="lazy" />
+                <Image src={h.shot.src} alt={h.shot.alt} width={h.shot.w} height={h.shot.h} sizes="(max-width: 900px) 100vw, 760px" loading={h.shot.src.includes("record-2") ? "eager" : "lazy"} />
               </figure>
             )}
           </section>
@@ -379,7 +379,7 @@ function ReleaseEntry({ r }: { r: Release }) {
             {hasHighlights && <h3>Everything else in {r.tag}</h3>}
             {r.groups.map((g, i) => (
               <section key={i} className="gf-cl-group">
-                {g.title && <h4>{g.title}</h4>}
+                {g.title && (hasHighlights ? <h4>{g.title}</h4> : <h3>{g.title}</h3>)}
                 <ul className="gf-list">
                   {g.items.map((it, j) => (
                     <li key={j}>{it}</li>
@@ -409,6 +409,8 @@ export default function RoadmapPage() {
     <div className="gf-industry min-h-screen">
       <SiteNav />
 
+      <main id="main">
+
       <div className="gf-crumbs">
         <Breadcrumbs items={[{ label: "Roadmap" }]} />
       </div>
@@ -434,6 +436,8 @@ export default function RoadmapPage() {
           ))}
         </ol>
       </div>
+
+      </main>
 
       <CtaBand from="roadmap" title="Try it on your next screenshot" sub="Free, offline, and ready in one click — no account, no setup." />
 

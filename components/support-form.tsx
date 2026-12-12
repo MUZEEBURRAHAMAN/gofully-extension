@@ -4,6 +4,16 @@ import { useState } from "react";
 
 const SUPPORT_EMAIL = "rahamanmuzeeb1108@gmail.com";
 
+/** For webmail users, whose "write the email" button may open nothing. */
+function CopyAddress() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button type="button" className="gf-copy" onClick={() => navigator.clipboard.writeText(SUPPORT_EMAIL).then(() => setCopied(true))}>
+      <span aria-live="polite">{copied ? "Address copied" : "Copy our address"}</span>
+    </button>
+  );
+}
+
 /** The site has no backend, so the form drafts an email in the visitor's mail app. */
 export function SupportForm() {
   const [opened, setOpened] = useState(false);
@@ -60,6 +70,7 @@ export function SupportForm() {
             <button type="submit" className="gf-btn-p">
               Write the email <span className="gf-arrow" aria-hidden="true">→</span>
             </button>
+            <CopyAddress />
             <span className="gf-small">Opens your email app with this message filled in.</span>
           </div>
         </form>

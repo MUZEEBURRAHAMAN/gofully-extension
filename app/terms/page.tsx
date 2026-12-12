@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description: "Terms of service and usage conditions for the GoFully Chrome Extension.",
   alternates: { canonical: "https://gofully-extension.vercel.app/terms" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "Terms of Service — GoFully",
     description: "Terms of service and usage conditions for GoFully.",
     url: "https://gofully-extension.vercel.app/terms",
@@ -50,6 +50,8 @@ export default function TermsPage() {
   return (
     <div className="gf-industry min-h-screen">
       <SiteNav />
+
+      <main id="main">
 
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
@@ -226,6 +228,8 @@ export default function TermsPage() {
           </div>
         </article>
       </div>
+
+      </main>
 
       <SiteFooterIndustry activeHref="/terms" />
     </div>

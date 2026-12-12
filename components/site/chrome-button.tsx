@@ -1,4 +1,5 @@
 import { Icon } from "./icon";
+import { PhoneInstall } from "./phone-install";
 
 export const CWS_URL =
   "https://chromewebstore.google.com/detail/gofully-full-page-screens/akfbmhmdlbmljklgajkgoekobofhhofc";
@@ -24,14 +25,17 @@ export function AddToChrome({
   from?: string;
 }) {
   return (
+    <>
+    <PhoneInstall url={cwsLink(`${from}-phone`)} size={size} />
     <a
       href={cwsLink(from)}
       target="_blank"
       rel="noreferrer"
-      className={`gf-cta gf-cta--${size} gf-cta--${tone} ${className}`}
+      className={`gf-cta gf-cta--${size} gf-cta--${tone} gf-cta-desktop ${className}`}
     >
       <span className="gf-cta-badge"><Icon name="chrome" size={size === "lg" ? 20 : 16} /></span>
       <span>{label}</span>
     </a>
+    </>
   );
 }

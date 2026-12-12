@@ -11,10 +11,10 @@ import { serializeJsonLd } from "@/components/json-ld";
 const URL = "https://gofully-extension.vercel.app/guides/how-to-record-your-screen-in-chrome";
 
 export const metadata: Metadata = {
-  title: "How to Record Your Screen in Chrome (With Your Camera and Sound)",
+  title: "How to Record Your Screen in Chrome",
   description: "Record a tab, a window or your whole screen in Chrome with GoFully, add your camera and microphone, then edit and export an MP4. Free, no watermark, no account, nothing uploaded.",
   alternates: { canonical: URL },
-  openGraph: { title: "How to Record Your Screen in Chrome (With Your Camera and Sound) — GoFully", description: "Record a tab, a window or your whole screen in Chrome with GoFully, add your camera and microphone, then edit and export an MP4. Free, no watermark, no account, nothing uploaded.", url: URL, siteName: "GoFully" },
+  openGraph: { images: ["/og-image.png"], title: "How to Record Your Screen in Chrome (With Your Camera and Sound) — GoFully", description: "Record a tab, a window or your whole screen in Chrome with GoFully, add your camera and microphone, then edit and export an MP4. Free, no watermark, no account, nothing uploaded.", url: URL, siteName: "GoFully" },
 };
 
 const articleJsonLd = {
@@ -36,6 +36,8 @@ export default function RecordYourScreenGuidePage() {
     <div className="gf-industry min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }} />
       <SiteNav />
+
+      <main id="main">
 
       <div className="gf-crumbs">
         <div>
@@ -153,6 +155,8 @@ export default function RecordYourScreenGuidePage() {
       </div>
 
       <RelatedGuides currentSlug="how-to-record-your-screen-in-chrome" />
+
+      </main>
 
       <CtaBand from="guides-how-to-record-your-screen-in-chrome" title="Record, edit and export. Free and on your device." sub="No account, no watermark, no uploads." />
 

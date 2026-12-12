@@ -11,11 +11,11 @@ import { serializeJsonLd } from "@/components/json-ld";
 const CWS_URL = cwsLink("guide-how-to-take-full-page-screenshot-chrome");
 
 export const metadata: Metadata = {
-  title: "How to Take a Full Page Screenshot in Chrome Without Cutting Off (2026)",
+  title: "How to Take a Full Page Screenshot in Chrome",
   description:
     "Learn how to capture an entire scrolling webpage in Chrome without missing content or broken sticky headers. Compare Chrome DevTools vs the free 1-click GoFully extension.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-take-full-page-screenshot-chrome" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "How to Take a Full Page Screenshot in Chrome Without Cutting Off (2026)",
     description:
       "Step-by-step tutorial on taking full page scrolling screenshots in Google Chrome. Handles sticky headers, lazy-loaded images, and PDF exports.",
@@ -59,6 +59,8 @@ export default function FullPageScreenshotGuidePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <SiteNav />
+
+      <main id="main">
 
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
@@ -196,6 +198,8 @@ export default function FullPageScreenshotGuidePage() {
       <RelatedGuides currentSlug="how-to-take-full-page-screenshot-chrome" />
 
       {/* CTA */}
+      </main>
+
       <CtaBand from="guides-how-to-take-full-page-screenshot-chrome"
         title="Capture entire scrolling webpages in 1 click"
         sub="GoFully handles sticky elements, lazy-loaded images, on-device OCR, and multi-page PDF export — completely free."

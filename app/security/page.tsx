@@ -8,18 +8,18 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageHeader, CtaBand } from "@/components/site/content";
 
 export const metadata: Metadata = {
-  title: "Security & Permissions Architecture — 100% On-Device",
+  title: "Security and Permissions",
   description:
     "Learn how GoFully protects your privacy: 100% on-device WebAssembly OCR, zero cloud uploads, minimal Chrome permissions, and no user tracking.",
   alternates: { canonical: "https://gofully-extension.vercel.app/security" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "Security & Permissions Architecture — GoFully",
     description:
       "GoFully runs 100% on-device. Zero telemetry, no cloud uploads, and transparent browser permissions.",
     url: "https://gofully-extension.vercel.app/security",
     siteName: "GoFully",
   },
-  twitter: {
+  twitter: { images: ["/og-image.png"],
     card: "summary_large_image",
     title: "Security & Permissions Architecture — GoFully",
     description:
@@ -100,6 +100,8 @@ export default function SecurityPage() {
     <div className="gf-industry min-h-screen">
       <SiteNav />
 
+      <main id="main">
+
       <div className="gf-crumbs">
         <Breadcrumbs items={[{ label: "Security & Privacy" }]} />
       </div>
@@ -172,9 +174,12 @@ export default function SecurityPage() {
         </div>
       </section>
 
+      </main>
+
       <CtaBand from="security"
         title="Found a security vulnerability?"
         sub="Report it directly to our maintainers through the Support page."
+        secondary={null}
         action={{ href: "/support", label: "Report it on the Support page" }}
       />
 

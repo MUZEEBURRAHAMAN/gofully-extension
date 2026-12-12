@@ -7,18 +7,18 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions — Screenshots, Screen Recording & OCR",
+  title: "Screenshot and Screen Recording FAQ",
   description:
     "Answers about GoFully: full page screenshots, screen recording and the Video Studio, on-device OCR, redaction, browser permissions, and export formats.",
   alternates: { canonical: "https://gofully-extension.vercel.app/faq" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "Frequently Asked Questions — GoFully",
     description:
       "Answers to common questions about GoFully full page screenshots, screen recording, local OCR, and privacy.",
     url: "https://gofully-extension.vercel.app/faq",
     siteName: "GoFully",
   },
-  twitter: {
+  twitter: { images: ["/og-image.png"],
     card: "summary_large_image",
     title: "Frequently Asked Questions — GoFully",
     description:
@@ -254,6 +254,8 @@ export default function FAQPage() {
       />
       <SiteNav />
 
+      <main id="main">
+
       <div className="gf-crumbs">
         <Breadcrumbs items={[{ label: "FAQ" }]} />
       </div>
@@ -291,9 +293,12 @@ export default function FAQPage() {
         </div>
       </div>
 
+      </main>
+
       <CtaBand from="faq"
         title="Still stuck?"
         sub="Email us or open an issue on GitHub. Both are on the Support page."
+        secondary={null}
         action={{ href: "/support", label: "Contact support" }}
       />
 

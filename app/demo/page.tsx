@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: "Interact with GoFully — Live Demo",
   description: DESC,
   alternates: { canonical: URL },
-  openGraph: { title: "Interact with GoFully — Live Demo", description: DESC, url: URL, siteName: "GoFully" },
+  openGraph: { images: ["/og-image.png"], title: "Interact with GoFully — Live Demo", description: DESC, url: URL, siteName: "GoFully" },
 };
 
 const jsonLd = {
@@ -35,6 +35,8 @@ export default function DemoPage() {
     <div className="gf-industry min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <SiteNav />
+
+      <main id="main">
 
       <div className="gf-crumbs">
         <div>
@@ -57,7 +59,9 @@ export default function DemoPage() {
         </div>
       </section>
 
-      <CtaBand from="demo" title="Seen enough? Try it on your own pages." sub="Free, no account, no watermark. Everything stays on your device." />
+      </main>
+
+      <CtaBand from="demo" secondary={{ href: "/features", label: "See all features" }} title="Seen enough? Try it on your own pages." sub="Free, no account, no watermark. Everything stays on your device." />
 
       <SiteFooterIndustry activeHref="/demo" />
     </div>

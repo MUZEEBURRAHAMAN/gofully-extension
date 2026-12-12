@@ -41,7 +41,7 @@ export function UninstallFeedback({ art }: { art: ReactNode }) {
     <div className="gf-industry min-h-screen flex flex-col">
       <SiteNav />
 
-      <main className="gf-bye">
+      <main id="main" className="gf-bye">
         {sent ? (
           <div className="gf-form-card gf-bye-card gf-bye-done" role="status">
             <div className="gf-bye-art">{art}</div>

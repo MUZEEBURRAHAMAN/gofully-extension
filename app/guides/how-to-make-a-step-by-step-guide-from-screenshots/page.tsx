@@ -8,10 +8,10 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "How to Build a Step-by-Step Guide from Screenshots (PDF or Markdown)",
+  title: "Step-by-Step Guides From Screenshots",
   description: "Turn several GoFully captures into one how-to document. Add captions, reorder steps and export a PDF or a Markdown ZIP, all on your device.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-make-a-step-by-step-guide-from-screenshots" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "How to Build a Step-by-Step Guide from Screenshots (PDF or Markdown) \u2014 GoFully",
     description: "Turn several GoFully captures into one how-to document. Add captions, reorder steps and export a PDF or a Markdown ZIP, all on your device.",
     url: "https://gofully-extension.vercel.app/guides/how-to-make-a-step-by-step-guide-from-screenshots",
@@ -46,6 +46,8 @@ export default function MakeAStepByStepGuideFromScreenshotsGuidePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <SiteNav />
+
+      <main id="main">
 
       <div className="gf-crumbs">
         <div>
@@ -153,6 +155,8 @@ export default function MakeAStepByStepGuideFromScreenshotsGuidePage() {
       </div>
 
       <RelatedGuides currentSlug="how-to-make-a-step-by-step-guide-from-screenshots" />
+
+      </main>
 
       <CtaBand from="guides-how-to-make-a-step-by-step-guide-from-screenshots"
         title="Capture, mark up and share. Free and on your device."

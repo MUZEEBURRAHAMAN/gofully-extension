@@ -7,11 +7,11 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "GoFully vs Awesome Screenshot — Best Free Alternative (2026)",
+  title: "GoFully vs Awesome Screenshot (2026)",
   description:
     "Looking for an Awesome Screenshot alternative? GoFully offers 100% free full-page captures, on-device OCR, redaction, and PDF exports without account registration or cloud paywalls.",
   alternates: { canonical: "https://gofully-extension.vercel.app/alternatives/awesome-screenshot" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "GoFully vs Awesome Screenshot — Best Free Alternative (2026)",
     description:
       "A feature-by-feature look at GoFully vs Awesome Screenshot. Free on-device OCR, zero cloud lock-in.",
@@ -78,12 +78,14 @@ export default function AwesomeScreenshotAlternativePage() {
       />
       <SiteNav />
 
+      <main id="main">
+
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
         <div>
           <Breadcrumbs
             items={[
-              { label: "Alternatives", href: "/alternatives" },
+              { label: "Compare", href: "/alternatives" },
               { label: "GoFully vs Awesome Screenshot" },
             ]}
           />
@@ -130,7 +132,7 @@ export default function AwesomeScreenshotAlternativePage() {
           </h2>
         </div>
         <div className="gf-table-wrap">
-          <table className="gf-compare">
+          <table className="gf-compare" tabIndex={0} aria-label="Feature comparison">
             <thead>
               <tr>
                 <th>Feature</th>
@@ -159,6 +161,8 @@ export default function AwesomeScreenshotAlternativePage() {
       </div>
 
       {/* CTA */}
+      </main>
+
       <CtaBand from="alternatives-awesome-screenshot"
         title="Ditch the cloud subscriptions. Try GoFully free."
         sub="Zero accounts, zero cloud servers, zero watermarks. Capture, redact, annotate, and export instantly."

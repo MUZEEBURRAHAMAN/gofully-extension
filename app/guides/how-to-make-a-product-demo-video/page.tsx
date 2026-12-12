@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "How to Make a Product Demo Video with Auto Zoom",
   description: "Turn a tab recording into a polished product demo with GoFully: Auto zoom on your clicks, click ripples, shortcut captions, text, blur and your camera, exported as an MP4 on your device.",
   alternates: { canonical: URL },
-  openGraph: { title: "How to Make a Product Demo Video with Auto Zoom — GoFully", description: "Turn a tab recording into a polished product demo with GoFully: Auto zoom on your clicks, click ripples, shortcut captions, text, blur and your camera, exported as an MP4 on your device.", url: URL, siteName: "GoFully" },
+  openGraph: { images: ["/og-image.png"], title: "How to Make a Product Demo Video with Auto Zoom — GoFully", description: "Turn a tab recording into a polished product demo with GoFully: Auto zoom on your clicks, click ripples, shortcut captions, text, blur and your camera, exported as an MP4 on your device.", url: URL, siteName: "GoFully" },
 };
 
 const articleJsonLd = {
@@ -36,6 +36,8 @@ export default function ProductDemoVideoGuidePage() {
     <div className="gf-industry min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }} />
       <SiteNav />
+
+      <main id="main">
 
       <div className="gf-crumbs">
         <div>
@@ -153,6 +155,8 @@ export default function ProductDemoVideoGuidePage() {
       </div>
 
       <RelatedGuides currentSlug="how-to-make-a-product-demo-video" />
+
+      </main>
 
       <CtaBand from="guides-how-to-make-a-product-demo-video" title="Record, edit and export. Free and on your device." sub="No account, no watermark, no uploads." />
 

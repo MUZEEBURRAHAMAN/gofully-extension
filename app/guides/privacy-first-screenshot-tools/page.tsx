@@ -11,11 +11,11 @@ import { serializeJsonLd } from "@/components/json-ld";
 const CWS_URL = cwsLink("guide-privacy-first-screenshot-tools");
 
 export const metadata: Metadata = {
-  title: "Privacy-First Screenshot Tools: Why Offline Capture Matters in 2026",
+  title: "Privacy-First Screenshot Tools (2026)",
   description:
     "Most screenshot extensions upload your images to external servers. Learn why offline-first tools protect your data — and which Chrome extensions actually keep everything local.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/privacy-first-screenshot-tools" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "Privacy-First Screenshot Tools: Why Offline Capture Matters",
     description:
       "Your screenshots contain passwords, API keys, internal dashboards, and customer data. Here's why the tool you use to capture them matters.",
@@ -44,6 +44,8 @@ export default function PrivacyFirstScreenshotToolsGuide() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <SiteNav />
+
+      <main id="main">
 
       <div className="gf-crumbs">
         <div>
@@ -141,7 +143,7 @@ export default function PrivacyFirstScreenshotToolsGuide() {
                 How Popular Extensions Handle Your Data
               </h2>
               <div className="overflow-x-auto">
-                <table className="gf-compare">
+                <table className="gf-compare" tabIndex={0} aria-label="Feature comparison">
                   <thead>
                     <tr>
                       <th>Extension</th>
@@ -238,6 +240,8 @@ export default function PrivacyFirstScreenshotToolsGuide() {
       </div>
 
       <RelatedGuides currentSlug="privacy-first-screenshot-tools" />
+
+      </main>
 
       <CtaBand from="guides-privacy-first-screenshot-tools"
         title="Your screenshots should stay yours"

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AddToChrome } from "./chrome-button";
-import { Atmos } from "./atmos";
 
 /** Content-page kit. Styles live in app/site.css (gf-head, gf-band, gf-badge…). */
 
@@ -57,6 +56,7 @@ export function CtaBand({
   sub,
   label,
   action,
+  secondary = { href: "/demo", label: "Try the live demo" },
   from = "page-cta",
 }: {
   title: React.ReactNode;
@@ -64,22 +64,29 @@ export function CtaBand({
   label?: string;
   /** Replaces the install button, e.g. a link to Support. */
   action?: { href: string; label: string };
+  /** The quieter button beside it. Pass null for none. */
+  secondary?: { href: string; label: string } | null;
   /** Which page the install button sits on, for install attribution. */
   from?: string;
 }) {
+  // The last section before the footer: a soft glow, one big line, a quiet button and the main one.
   return (
-    <section className="gf-band-wrap">
-      <Atmos />
+    <section className="gf-band-wrap" aria-labelledby="closing-title">
       <div className="gf-band">
-        <h2>{title}</h2>
+        <h2 id="closing-title">{title}</h2>
         {sub && <p>{sub}</p>}
-        {action ? (
-          <Link href={action.href} className="gf-cta gf-cta--lg gf-cta--light gf-cta--plain">
-            {action.label} <span className="gf-arrow" aria-hidden="true">→</span>
-          </Link>
-        ) : (
-          <AddToChrome size="lg" tone="light" label={label} from={from} />
-        )}
+        <div className="gf-band-actions">
+          {secondary && (
+            <Link href={secondary.href} className="gf-band-ghost">{secondary.label}</Link>
+          )}
+          {action ? (
+            <Link href={action.href} className="gf-cta gf-cta--lg gf-cta--dark gf-cta--plain">
+              {action.label} <span className="gf-arrow" aria-hidden="true">→</span>
+            </Link>
+          ) : (
+            <AddToChrome size="lg" label={label} from={from} />
+          )}
+        </div>
       </div>
     </section>
   );

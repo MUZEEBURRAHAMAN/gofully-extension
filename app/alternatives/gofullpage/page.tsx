@@ -7,11 +7,11 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "GoFully vs GoFullPage — Free Full Page Screenshot Comparison (2026)",
+  title: "GoFully vs GoFullPage (2026)",
   description:
     "Looking for a GoFullPage alternative? Compare GoFully vs GoFullPage: capture modes, local OCR, annotation, redaction, and export formats — all free, no account, no premium paywall.",
   alternates: { canonical: "https://gofully-extension.vercel.app/alternatives/gofullpage" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "GoFully vs GoFullPage — Free Full Page Screenshot Comparison",
     description:
       "A feature-by-feature look at GoFully and GoFullPage for full page screenshots, OCR, annotation, and export.",
@@ -78,12 +78,14 @@ export default function GoFullPageAlternativePage() {
       />
       <SiteNav />
 
+      <main id="main">
+
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
         <div>
           <Breadcrumbs
             items={[
-              { label: "Alternatives", href: "/alternatives" },
+              { label: "Compare", href: "/alternatives" },
               { label: "GoFully vs GoFullPage" },
             ]}
           />
@@ -121,7 +123,7 @@ export default function GoFullPageAlternativePage() {
           </h2>
         </div>
         <div className="gf-table-wrap">
-          <table className="gf-compare">
+          <table className="gf-compare" tabIndex={0} aria-label="Feature comparison">
             <thead>
               <tr>
                 <th>Feature</th>
@@ -150,6 +152,8 @@ export default function GoFullPageAlternativePage() {
       </div>
 
       {/* CTA */}
+      </main>
+
       <CtaBand from="alternatives-gofullpage"
         title="Try GoFully free"
         sub="No account, no premium tier, no catch. Every capture mode, OCR, annotation, and export format is included."

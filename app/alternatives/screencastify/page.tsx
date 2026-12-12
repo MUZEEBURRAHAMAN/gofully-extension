@@ -8,10 +8,10 @@ import { serializeJsonLd } from "@/components/json-ld";
 const URL = "https://gofully-extension.vercel.app/alternatives/screencastify";
 
 export const metadata: Metadata = {
-  title: "GoFully vs Screencastify — Free Screen Recorder Alternative (2026)",
+  title: "GoFully vs Screencastify (2026)",
   description: "Looking for a Screencastify alternative? GoFully records your screen and camera with no watermark and no video limit, edits with zooms, text and blur, and exports MP4 on your device.",
   alternates: { canonical: URL },
-  openGraph: { title: "GoFully vs Screencastify — Free Screen Recorder Alternative (2026) — GoFully", description: "Looking for a Screencastify alternative? GoFully records your screen and camera with no watermark and no video limit, edits with zooms, text and blur, and exports MP4 on your device.", url: URL, siteName: "GoFully" },
+  openGraph: { images: ["/og-image.png"], title: "GoFully vs Screencastify — Free Screen Recorder Alternative (2026) — GoFully", description: "Looking for a Screencastify alternative? GoFully records your screen and camera with no watermark and no video limit, edits with zooms, text and blur, and exports MP4 on your device.", url: URL, siteName: "GoFully" },
 };
 
 const articleJsonLd = {
@@ -135,9 +135,11 @@ export default function ScreencastifyAlternativePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }} />
       <SiteNav />
 
+      <main id="main">
+
       <div className="gf-crumbs">
         <div>
-          <Breadcrumbs items={[{ label: "Alternatives", href: "/alternatives" }, { label: "GoFully vs Screencastify" }]} />
+          <Breadcrumbs items={[{ label: "Compare", href: "/alternatives" }, { label: "GoFully vs Screencastify" }]} />
         </div>
       </div>
 
@@ -157,7 +159,7 @@ export default function ScreencastifyAlternativePage() {
       <div className="gf-sec gf-sec--sunken">
         <div className="gf-sec-head"><h2>Feature by feature comparison</h2></div>
         <div className="gf-table-wrap">
-          <table className="gf-compare">
+          <table className="gf-compare" tabIndex={0} aria-label="Feature comparison">
             <thead>
               <tr>
                 <th>Feature</th>
@@ -187,6 +189,8 @@ export default function ScreencastifyAlternativePage() {
           {BETTER_FIT.map((b) => (<li key={b} className="gf-p">{b}</li>))}
         </ul>
       </div>
+
+      </main>
 
       <CtaBand from="alternatives-screencastify" title={"No watermark, no video limit. Try GoFully free."} sub="No account, no watermark, no uploads. Record, edit and export on your device." />
 

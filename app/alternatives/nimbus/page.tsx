@@ -7,11 +7,11 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "GoFully vs Nimbus Capture — Fast, Lightweight Alternative (2026)",
+  title: "GoFully vs Nimbus Capture (2026)",
   description:
     "Looking for a fast, lightweight alternative to Nimbus Capture? Compare GoFully vs Nimbus: zero workspace bloat, on-device OCR, and free PDF exports with no subscriptions.",
   alternates: { canonical: "https://gofully-extension.vercel.app/alternatives/nimbus" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "GoFully vs Nimbus Capture — Fast, Lightweight Alternative (2026)",
     description:
       "Compare GoFully and Nimbus Capture: lightweight performance, on-device OCR, and free annotation without cloud lock-in.",
@@ -77,12 +77,14 @@ export default function NimbusAlternativePage() {
       />
       <SiteNav />
 
+      <main id="main">
+
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
         <div>
           <Breadcrumbs
             items={[
-              { label: "Alternatives", href: "/alternatives" },
+              { label: "Compare", href: "/alternatives" },
               { label: "GoFully vs Nimbus Capture" },
             ]}
           />
@@ -129,7 +131,7 @@ export default function NimbusAlternativePage() {
           </h2>
         </div>
         <div className="gf-table-wrap">
-          <table className="gf-compare">
+          <table className="gf-compare" tabIndex={0} aria-label="Feature comparison">
             <thead>
               <tr>
                 <th>Feature</th>
@@ -158,6 +160,8 @@ export default function NimbusAlternativePage() {
       </div>
 
       {/* CTA */}
+      </main>
+
       <CtaBand from="alternatives-nimbus"
         title="Experience fast, clean screen capture"
         sub="100% free, 100% on-device, and built for speed."

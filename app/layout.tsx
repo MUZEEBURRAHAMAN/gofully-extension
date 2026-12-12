@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
 import "@fontsource-variable/inter";
-import "@fontsource/instrument-serif";
+import "@fontsource-variable/geist";
 import "./globals.css";
 import { serializeJsonLd } from "@/components/json-ld";
 

@@ -8,11 +8,11 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "How to Use the Highlighter Tool in Screenshots Without Obscuring Text",
+  title: "Use the Highlighter Tool in Screenshots",
   description:
     "Learn how GoFully's smart highlighter tool with semi-transparent blending and straight-line snapping lets you emphasize key UI elements cleanly without obscuring text.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-use-highlighter-tool-in-screenshots" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "How to Use the Highlighter Tool in Screenshots Without Obscuring Text — GoFully",
     description:
       "A technical walkthrough of GoFully v1.1.2 highlighter tool. CleanShot-grade text emphasis with multiply-blend canvas rendering.",
@@ -56,6 +56,8 @@ export default function HighlighterToolGuidePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <SiteNav />
+
+      <main id="main">
 
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
@@ -209,6 +211,8 @@ export default function HighlighterToolGuidePage() {
       <RelatedGuides currentSlug="how-to-use-highlighter-tool-in-screenshots" />
 
       {/* Global CTA */}
+      </main>
+
       <CtaBand from="guides-how-to-use-highlighter-tool-in-screenshots"
         title="Clean, professional annotations on any webpage"
         sub="100% free, on-device, and private. Capture, crop, annotate, and export without watermarks."

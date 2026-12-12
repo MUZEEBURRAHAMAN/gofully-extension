@@ -50,6 +50,26 @@ Status: v1.3.0 (December 2026) adds screen recording and the Video Studio.
 - Capture stack: quick captures stay in the corner of the page with their own Copy, Save, Edit and Pin buttons, and can be dragged into other apps. Settings chooses what happens after a capture.
 - QR codes and barcodes: read on the device from any capture and listed on its card, and in the editor with Find codes. Only http and https links get an Open button.
 
+## Feature pages
+
+- [All features](https://gofully-extension.vercel.app/features)
+- [Full page screenshot](https://gofully-extension.vercel.app/features/full-page-screenshot): the whole page as one image; sticky headers shown once; PNG, JPG, WebP or PDF
+- [Screen recorder](https://gofully-extension.vercel.app/features/screen-recorder): tab, window or screen with camera and mic; crash-safe; no watermark or time limit
+- [Video editor](https://gofully-extension.vercel.app/features/video-editor): Video Studio with auto zoom on clicks, text, blur, camera layouts; MP4 or WebM export
+- [Redact and blur](https://gofully-extension.vercel.app/features/redact): hide emails, card, phone and ID numbers and API keys on the live page
+- [Annotate](https://gofully-extension.vercel.app/features/annotate): draw on any website; editor, beautify, step-by-step guides
+- [Measure](https://gofully-extension.vercel.app/features/measure): sizes, padding, gaps and colors in CSS pixels; 4 or 8 px grid check
+- [Text from images](https://gofully-extension.vercel.app/features/text-from-images): offline OCR in English, Spanish, French, German, Portuguese and Simplified Chinese
+
+## Use cases
+
+- [All use cases](https://gofully-extension.vercel.app/use-cases)
+- [Developers and QA](https://gofully-extension.vercel.app/use-cases/developers-and-qa): bug reports with recorded steps, element captures and markup
+- [Designers](https://gofully-extension.vercel.app/use-cases/designers): measure spacing and colors on the live build, 4 or 8 px grid check
+- [Support teams](https://gofully-extension.vercel.app/use-cases/support): redact customer details, how-to videos, step-by-step guides
+- [Product and marketing](https://gofully-extension.vercel.app/use-cases/product-and-marketing): product demos with auto zoom, camera and backgrounds, MP4 export
+- [Teachers and students](https://gofully-extension.vercel.app/use-cases/teachers-and-students): lesson recordings, offline OCR, whole pages saved as PDF
+
 ## Comparison & Alternatives
 
 - [GoFully Alternatives Hub](https://gofully-extension.vercel.app/alternatives): Feature-by-feature comparison against GoFullPage, Awesome Screenshot, FireShot, Nimbus, Loom and Screencastify.

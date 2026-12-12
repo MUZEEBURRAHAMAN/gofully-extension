@@ -8,11 +8,11 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "How to Set Custom Keyboard Shortcuts for Screen Capture",
+  title: "Custom Keyboard Shortcuts for Screen Capture",
   description:
     "Learn how to trigger full-page scrolling capture, visible area snapshots, or selected region capture with hotkeys in Chrome using GoFully.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/custom-keyboard-shortcuts-for-screen-capture" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "How to Set Custom Keyboard Shortcuts for Fast Screen Capture — GoFully",
     description:
       "A complete guide to custom shortcut keybindings for browser screen capture and local OCR in GoFully.",
@@ -56,6 +56,8 @@ export default function CustomShortcutsGuidePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <SiteNav />
+
+      <main id="main">
 
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
@@ -126,7 +128,7 @@ export default function CustomShortcutsGuidePage() {
               </p>
 
               <div className="overflow-x-auto border border-neutral-200">
-                <table className="w-full text-left text-[14px]">
+                <table className="w-full text-left text-[14px]" tabIndex={0} aria-label="Keyboard shortcuts">
                   <thead className="bg-neutral-100 text-neutral-800 border-b border-neutral-200">
                     <tr>
                       <th className="p-3 font-semibold">Action</th>
@@ -259,6 +261,8 @@ export default function CustomShortcutsGuidePage() {
       <RelatedGuides currentSlug="custom-keyboard-shortcuts-for-screen-capture" />
 
       {/* Global CTA */}
+      </main>
+
       <CtaBand from="guides-custom-keyboard-shortcuts-for-screen-capture"
         title="Capture web pages at the speed of thought"
         sub="100% free, on-device, and private. Install GoFully now to capture full pages with zero hassle."

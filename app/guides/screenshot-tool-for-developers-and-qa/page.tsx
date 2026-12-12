@@ -8,11 +8,11 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "Best Screenshot Tool for Developers & QA Teams (2026)",
+  title: "Screenshot Tool for Developers and QA",
   description:
     "Why GoFully fits developer and QA bug-report workflows: full-page capture for long dashboards, one-click redaction for secrets, OCR for error text, and PDF export straight into your ticket.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/screenshot-tool-for-developers-and-qa" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "Best Screenshot Tool for Developers & QA Teams (2026)",
     description:
       "Full-page capture, redaction, local OCR, and PDF export built for bug reports and QA tickets — free, on-device, no account.",
@@ -74,6 +74,8 @@ export default function DevelopersQAGuidePage() {
     <div className="gf-industry min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }} />
       <SiteNav />
+
+      <main id="main">
 
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
@@ -172,6 +174,8 @@ export default function DevelopersQAGuidePage() {
       <RelatedGuides currentSlug="screenshot-tool-for-developers-and-qa" />
 
       {/* CTA */}
+      </main>
+
       <CtaBand from="guides-screenshot-tool-for-developers-and-qa"
         title="Better bug reports start with a better screenshot"
         sub="Full-page capture, redaction, OCR, and PDF export — free, on-device, no account."

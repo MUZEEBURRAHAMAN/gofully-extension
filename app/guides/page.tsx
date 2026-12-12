@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Step-by-step guides on full-page screenshots and screen recording in Chrome: product demos with auto zoom, on-device OCR, and privacy redaction.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "Screenshot & Screen Recording Guides — GoFully",
     description:
       "Step-by-step tutorials on capturing entire webpages, recording your screen, blurring sensitive information, and extracting text from images locally.",
@@ -216,6 +216,8 @@ export default function GuidesIndexPage() {
       />
       <SiteNav />
 
+      <main id="main">
+
       <div className="gf-crumbs">
         <Breadcrumbs items={[{ label: "Guides" }]} />
       </div>
@@ -232,6 +234,8 @@ export default function GuidesIndexPage() {
       </div>
 
       {/* CTA */}
+      </main>
+
       <CtaBand from="guides"
         title="Ready to streamline your screen captures?"
         sub="100% free, 100% on-device, and zero accounts. Capture full pages, extract text, and redact in seconds."

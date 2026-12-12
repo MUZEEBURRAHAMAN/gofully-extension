@@ -8,11 +8,11 @@ import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  title: "How to Extract Text in Multiple Languages with On-Device OCR",
+  title: "Extract Text in Multiple Languages (OCR)",
   description:
     "Learn how GoFully's on-device multi-language OCR lets you extract Spanish, French, German, Portuguese, and Chinese text from images and locked web apps — 100% locally in Chrome.",
   alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-extract-text-in-multiple-languages-ocr" },
-  openGraph: {
+  openGraph: { images: ["/og-image.png"],
     title: "How to Extract Text in Multiple Languages with On-Device OCR — GoFully",
     description:
       "A technical walkthrough of GoFully v1.1.2 multi-language on-device OCR engine. Extract international scripts with zero cloud uploads.",
@@ -56,6 +56,8 @@ export default function MultiLanguageOcrGuidePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
       />
       <SiteNav />
+
+      <main id="main">
 
       {/* Breadcrumbs */}
       <div className="gf-crumbs">
@@ -207,6 +209,8 @@ export default function MultiLanguageOcrGuidePage() {
       <RelatedGuides currentSlug="how-to-extract-text-in-multiple-languages-ocr" />
 
       {/* Global CTA */}
+      </main>
+
       <CtaBand from="guides-how-to-extract-text-in-multiple-languages-ocr"
         title="Ready to capture and extract without cloud leaks?"
         sub="100% free, 100% on-device, and zero accounts. Install GoFully today to capture, redact, and extract text with v1.1.2."
