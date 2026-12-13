@@ -479,12 +479,16 @@ test.describe("TS-VID-TL timeline zoom and menus", () => {
     expect(z.scale).toBe(1.5);
   });
 
-  test("TC-VID-TL-062 a zoom isn't added when less than 0.6 s is left", async ({ vpage, base }) => {
-    await openStudio(vpage, base, await seedRecording(vpage, { seconds: 3 }));
+  test("TC-VID-TL-062 with less than 0.6 s left, the zoom goes on the last three seconds instead", async ({ vpage, base }) => {
+    const id = await seedRecording(vpage, { seconds: 5 });
+    await openStudio(vpage, base, id);
     await vpage.keyboard.press("End");
     await seekBy(vpage, -0.3);
     await vpage.keyboard.press("z");
-    expect((await timeline(vpage)).zooms).toBe(0);
+    await expect.poll(async () => (await savedProject(vpage, id))?.zooms?.length ?? 0).toBe(1);
+    const z = (await savedProject(vpage, id)).zooms[0];
+    expect(z.start).toBeCloseTo(2, 0);
+    expect(z.end - z.start).toBeGreaterThanOrEqual(2);
   });
 
   test("TC-VID-TL-063 the zoom lane hint shows only while there are no zooms", async ({ vpage, base }) => {

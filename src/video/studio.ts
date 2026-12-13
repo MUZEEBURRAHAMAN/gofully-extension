@@ -674,7 +674,13 @@ function removeSelected(): void {
   }
 }
 
+/** At the very end there is nothing left to put an item on, so step back to the last three seconds. */
+function leaveEnd(): void {
+  if (totalLength(project) - outTime < 1) void seekOut(Math.max(0, totalLength(project) - 3));
+}
+
 function addZoom(): void {
+  leaveEnd();
   const { t } = outputToSource(project, outTime);
   // Inside an existing zoom: open that one rather than stacking a second on top of it.
   const inside = project.zooms.find((q) => t >= q.start && t < q.end);
@@ -702,6 +708,7 @@ function freeSpan(items: { start: number; end: number }[], want: number): { star
 }
 
 function addLayout(): void {
+  leaveEnd();
   const { t } = outputToSource(project, outTime);
   const inside = project.layouts!.find((q) => t >= q.start && t < q.end);
   if (inside) { select("layout", inside.id); return; }
@@ -719,6 +726,7 @@ function addLayout(): void {
 }
 
 function addOverlay(kind: Overlay["kind"], src?: string): void {
+  leaveEnd();
   const { t } = outputToSource(project, outTime);
   const end = Math.min(duration, t + (kind === "blur" ? Math.max(3, duration - t) : 3));
   if (end - t < 0.4) return;

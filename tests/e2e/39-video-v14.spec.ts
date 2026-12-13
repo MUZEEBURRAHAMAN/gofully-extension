@@ -111,6 +111,21 @@ test.describe("TS-VID-V14 overlays", () => {
     expect(p.overlays[0].src).toMatch(/^data:image\//);
   });
 
+  test("TC-VID-V14-012 with the playhead at the end, Add still adds, on the last three seconds", async ({ vpage, base }) => {
+    const id = await seedRecording(vpage, { seconds: 6, mode: "screen-camera" });
+    await openStudio(vpage, base, id);
+    for (const what of ["zoom", "layout", "text", "blur"]) {
+      await vpage.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      await vpage.keyboard.press("End");
+      await addFromMenu(vpage, what as "zoom");
+    }
+    await expect.poll(async () => (await savedProject(vpage, id))?.overlays?.length ?? 0).toBe(2);
+    const p = await savedProject(vpage, id);
+    expect(p.zooms).toHaveLength(1);
+    expect(p.layouts).toHaveLength(1);
+    expect(p.zooms[0].start).toBeCloseTo(3, 0);
+  });
+
   test("TC-VID-V14-004 a blur box hides part of the screen and can switch to pixelate", async ({ vpage, base }) => {
     const id = await seedRecording(vpage, { seconds: 4 });
     await openStudio(vpage, base, id);
