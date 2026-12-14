@@ -818,7 +818,8 @@ lanes.addEventListener("contextmenu", (e) => {
     b.type = "button";
     b.setAttribute("role", "menuitem");
     b.disabled = !enabled;
-    b.innerHTML = `<span></span><kbd>${key}</kbd>`;
+    b.innerHTML = "<span></span><kbd></kbd>";
+    b.querySelector("kbd")!.textContent = key;
     b.querySelector("span")!.textContent = label;
     b.addEventListener("click", () => { closeMenus(); fn(); });
     ctxMenu.append(b);
@@ -1267,8 +1268,16 @@ function renderStyles(): void {
   for (const s of all) {
     const b = document.createElement("div");
     b.className = `style${sameLook(s.look, project) ? " on" : ""}`;
-    b.innerHTML = `<button type="button" style="all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px"><canvas width="152" height="96"></canvas><span></span></button>${s.builtIn ? "" : `<button class="x" type="button" aria-label="Delete style ${s.name}">✕</button>`}`;
+    b.innerHTML = `<button type="button" style="all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px"><canvas width="152" height="96"></canvas><span></span></button>`;
     b.querySelector("span")!.textContent = s.name;
+    if (!s.builtIn) {
+      const x = document.createElement("button");
+      x.className = "x";
+      x.type = "button";
+      x.textContent = "✕";
+      x.setAttribute("aria-label", `Delete style ${s.name}`); // the name is typed by the person: never put it in HTML
+      b.append(x);
+    }
     b.firstElementChild!.setAttribute("aria-label", tr("Apply style {name}", { name: tr(s.name) }));
     const cv = b.querySelector("canvas")!;
     const p: Project = { ...project, ...s.look, camera: s.look.camera && rec.camera && rec.screen ? { ...s.look.camera, enabled: project.camera.enabled } : project.camera, zooms: [] };

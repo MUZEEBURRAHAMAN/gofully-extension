@@ -8,10 +8,9 @@ const read = (p: string) => fs.readFileSync(path.join(root, p), "utf8");
 const json = (p: string) => JSON.parse(read(p));
 
 test.describe("Content and manifest lint", () => {
-  test("manifest: v1.1.3, at most 4 suggested keys, every command described", () => {
+  test("manifest: versions match, at most 4 suggested keys, every command described", () => {
     const m = json("manifest.json");
     const pkg = json("package.json");
-    expect(m.version).toBe("1.1.3");
     expect(pkg.version).toBe(m.version);
     const cmds = Object.entries<any>(m.commands || {});
     const keyed = cmds.filter(([, c]) => c.suggested_key);

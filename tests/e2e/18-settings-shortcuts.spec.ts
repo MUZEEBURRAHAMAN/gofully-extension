@@ -9,7 +9,7 @@ test.describe("18 - Shortcut settings", () => {
     await page.waitForLoadState("domcontentloaded");
 
     const rows = page.locator("#chromeShortcutRows .shortcut-row");
-    await expect(rows).toHaveCount(5); // open popup + 3 capture commands + draw on page
+    await expect(rows).toHaveCount(6); // open popup + 3 capture commands + draw on page + measure
     await expect(rows.filter({ hasText: "Draw on this page" }).locator("kbd")).toHaveText("NOT SET");
     await expect(rows.filter({ hasText: "Draw on this page" }).locator("kbd")).toHaveClass(/unset/);
     await expect(rows.filter({ hasText: "Capture full page" })).toHaveCount(1);

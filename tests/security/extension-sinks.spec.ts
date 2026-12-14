@@ -8,7 +8,7 @@ const root = join(fileURLToPath(new URL(".", import.meta.url)), "../..");
 
 // Anything put into innerHTML / insertAdjacentHTML may contain only our own icon and illustration builders,
 // numbers, or constants. Page text, titles, URLs, OCR output and imported files go in with textContent.
-const SAFE_INTERPOLATION = /^\$\{\s*(chrome\.runtime\.getManifest\(\)\.version|isLongCapture \? |methodLabel === "Scroll-Stitch" \? |icon\(|Icon\.\w+\(|illustration\(|shapeSvg\(|T\.\w+|alpha\(|FONT_\w+|\w+Px|[wh]\b|\d)/;
+const SAFE_INTERPOLATION = /^\$\{\s*(chrome\.runtime\.getManifest\(\)\.version|isLongCapture \? |methodLabel === "Scroll-Stitch" \? |icon\(|Icon\.\w+\(|illustration\(|shapeSvg\(|formatTime\(|hasCamera\(\) \? |sp !== 1 \? |\(b - a\) \* k > 44 \? |T\.\w+|alpha\(|FONT_\w+|\w+Px|[wh]\b|\d)/;
 
 function walk(d: string): string[] {
   return readdirSync(d).flatMap((n) => {

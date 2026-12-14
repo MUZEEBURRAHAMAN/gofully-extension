@@ -37,7 +37,7 @@
     .card .sub { margin: 2px 0 var(--gf-s-2); color: var(--gf-text-2); }
     .field, .shortcut-row, .shortcut-edit-row { display: flex; align-items: center; justify-content: space-between; gap: var(--gf-s-6); padding: 14px 0; border-top: 1px solid var(--gf-border); }
     .field-text { min-width: 0; }
-    .field-label { font-weight: 500; }
+    .field-label { display: block; font-weight: 500; }
     .field-desc { color: var(--gf-text-2); font-size: 13px; line-height: 19.5px; }
     .field .gf-select { width: 200px; flex: none; }
     .field .gf-input[type="number"] { width: 110px; flex: none; }
@@ -95,7 +95,7 @@
             <h2 class="gf-t-heading" id="capture-h" data-i18n="settings.capture.heading">Capture</h2>
             <p class="sub gf-t-small">What happens when you take a screenshot.</p>
             <div class="field">
-              <div class="field-text"><div class="field-label" data-i18n="settings.capture.default_action.label">After a capture</div><div class="field-desc" data-i18n="settings.capture.default_action.desc">For visible area, selected area and element captures. Full-page captures open in a new tab.</div></div>
+              <div class="field-text"><label class="field-label" for="defaultAction" data-i18n="settings.capture.default_action.label">After a capture</label><div class="field-desc" data-i18n="settings.capture.default_action.desc">For visible area, selected area and element captures. Full-page captures open in a new tab.</div></div>
               <select class="gf-select" id="defaultAction">
                 <option value="result-bar">Show the capture card</option>
                 <option value="auto-copy">Copy to clipboard</option>
@@ -110,7 +110,7 @@
               <label class="gf-toggle"><input type="checkbox" role="switch" id="captureSound" checked><span></span></label>
             </div>
             <div class="field">
-              <div class="field-text"><div class="field-label" data-i18n="settings.capture.countdown.label">Delay before capture</div><div class="field-desc" data-i18n="settings.capture.countdown.desc">Time to open a menu or hover a tooltip first. The popup closes and a countdown shows on the page.</div></div>
+              <div class="field-text"><label class="field-label" for="captureCountdown" data-i18n="settings.capture.countdown.label">Delay before capture</label><div class="field-desc" data-i18n="settings.capture.countdown.desc">Time to open a menu or hover a tooltip first. The popup closes and a countdown shows on the page.</div></div>
               <select class="gf-select" id="captureCountdown" style="width:110px">
                 <option value="0">Off</option>
                 <option value="3">3 s</option>
@@ -123,7 +123,7 @@
               <label class="gf-toggle"><input type="checkbox" role="switch" id="skipStickyHeaders"><span></span></label>
             </div>
             <div class="field">
-              <div class="field-text"><div class="field-label" data-i18n="settings.capture.fullpage_mode.label">Full-page method</div><div class="field-desc" data-i18n="settings.capture.fullpage_mode.desc">Landing-page mode is for pages that animate as you scroll. It takes about twice as long.</div></div>
+              <div class="field-text"><label class="field-label" for="fullPageMode" data-i18n="settings.capture.fullpage_mode.label">Full-page method</label><div class="field-desc" data-i18n="settings.capture.fullpage_mode.desc">Landing-page mode is for pages that animate as you scroll. It takes about twice as long.</div></div>
               <select class="gf-select" id="fullPageMode">
                 <option value="auto" data-i18n="settings.capture.fullpage_mode.auto">Automatic</option>
                 <option value="standard" data-i18n="settings.capture.fullpage_mode.standard">Standard</option>
@@ -131,11 +131,11 @@
               </select>
             </div>
             <div class="field">
-              <div class="field-text"><div class="field-label" data-i18n="settings.capture.delay.label">Capture delay</div><div class="field-desc" data-i18n="settings.capture.delay.desc">Wait time between scroll frames (ms)</div></div>
+              <div class="field-text"><label class="field-label" for="captureDelay" data-i18n="settings.capture.delay.label">Capture delay</label><div class="field-desc" data-i18n="settings.capture.delay.desc">Wait time between scroll frames (ms)</div></div>
               <input class="gf-input" type="number" id="captureDelay" min="50" max="1000" step="50" value="150">
             </div>
             <div class="field">
-              <div class="field-text"><div class="field-label" data-i18n="settings.capture.lazy_wait.label">Lazy-load wait time</div><div class="field-desc" data-i18n="settings.capture.lazy_wait.desc">Max time to wait for lazy content (ms)</div></div>
+              <div class="field-text"><label class="field-label" for="lazyLoadWait" data-i18n="settings.capture.lazy_wait.label">Lazy-load wait time</label><div class="field-desc" data-i18n="settings.capture.lazy_wait.desc">Max time to wait for lazy content (ms)</div></div>
               <input class="gf-input" type="number" id="lazyLoadWait" min="500" max="10000" step="500" value="2000">
             </div>
             <div class="field">
@@ -148,15 +148,15 @@
             <h2 class="gf-t-heading" id="export-h" data-i18n="settings.export.heading">Export</h2>
             <p class="sub gf-t-small">Formats and files GoFully creates when you save.</p>
             <div class="field">
-              <div class="field-text"><div class="field-label" data-i18n="settings.export.format.label">Default image format</div><div class="field-desc" data-i18n="settings.export.format.desc">Format used when saving screenshots</div></div>
+              <div class="field-text"><label class="field-label" for="defaultExportFormat" data-i18n="settings.export.format.label">Default image format</label><div class="field-desc" data-i18n="settings.export.format.desc">Format used when saving screenshots</div></div>
               <select class="gf-select" id="defaultExportFormat" style="width:110px"><option value="png">PNG</option><option value="jpg">JPG</option><option value="webp">WebP</option></select>
             </div>
             <div class="field">
-              <div class="field-text"><div class="field-label" data-i18n="settings.export.png_location.label">PNG save location</div><div class="field-desc" data-i18n="settings.export.png_location.desc">Where to save PNG files</div></div>
+              <div class="field-text"><label class="field-label" for="pngSaveAs" data-i18n="settings.export.png_location.label">PNG save location</label><div class="field-desc" data-i18n="settings.export.png_location.desc">Where to save PNG files</div></div>
               <select class="gf-select" id="pngSaveAs"><option value="false">Downloads folder</option><option value="true">Ask each time</option></select>
             </div>
             <div class="field">
-              <div class="field-text"><div class="field-label" data-i18n="settings.export.pdf_size.label">PDF page size</div><div class="field-desc" data-i18n="settings.export.pdf_size.desc">Page format for PDF exports</div></div>
+              <div class="field-text"><label class="field-label" for="pdfPageSize" data-i18n="settings.export.pdf_size.label">PDF page size</label><div class="field-desc" data-i18n="settings.export.pdf_size.desc">Page format for PDF exports</div></div>
               <select class="gf-select" id="pdfPageSize" style="width:110px"><option value="a4">A4</option><option value="letter">Letter</option></select>
             </div>
             <div class="field">
@@ -199,7 +199,7 @@
               </div>
             </div>
             <div class="field">
-              <div class="field-text"><div class="field-label" data-i18n="settings.language.label">Interface language</div><div class="field-desc" data-i18n="settings.language.desc">Changes the language of the popup and this settings page</div></div>
+              <div class="field-text"><label class="field-label" for="uiLanguage" data-i18n="settings.language.label">Interface language</label><div class="field-desc" data-i18n="settings.language.desc">Changes the language of the popup and this settings page</div></div>
               <select class="gf-select" id="uiLanguage">
                 <option value="system">System</option>
                 <option value="en">English</option>
@@ -217,7 +217,7 @@
               <label class="gf-toggle"><input type="checkbox" role="switch" id="indexCaptureText"><span></span></label>
             </div>
             <div class="field">
-              <div class="field-text"><div class="field-label" data-i18n="settings.capture.ocr_lang.label">OCR language</div><div class="field-desc" data-i18n="settings.capture.ocr_lang.desc">Language used to recognize text in images (bundled, works offline)</div></div>
+              <div class="field-text"><label class="field-label" for="ocrLanguage" data-i18n="settings.capture.ocr_lang.label">OCR language</label><div class="field-desc" data-i18n="settings.capture.ocr_lang.desc">Language used to recognize text in images (bundled, works offline)</div></div>
               <select class="gf-select" id="ocrLanguage">
                 <option value="eng">English</option>
                 <option value="spa">Spanish</option>

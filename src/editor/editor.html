@@ -376,9 +376,9 @@
           <div class="export-row">
             <span class="export-row-label">Resize</span>
             <div class="export-resize-inputs">
-              <input class="gf-input" type="number" id="export-w" placeholder="W" min="1" max="16000">
+              <input class="gf-input" type="number" id="export-w" aria-label="Export width in pixels" placeholder="W" min="1" max="16000">
               <span class="export-resize-x">×</span>
-              <input class="gf-input" type="number" id="export-h" placeholder="H" min="1" max="16000">
+              <input class="gf-input" type="number" id="export-h" aria-label="Export height in pixels" placeholder="H" min="1" max="16000">
               <button class="export-resize-lock locked" id="resize-lock-btn" type="button" aria-pressed="true" aria-label="Lock aspect ratio"><i class="gf-icon" data-icon="lock" data-size="14"></i><span class="tip">Lock aspect ratio</span></button>
             </div>
           </div>
@@ -477,7 +477,7 @@
       </div>
       <div class="bf-section">
         <div class="bf-section-title">Style</div>
-        <select class="gf-select" id="bf-preset-select"><option value="">Custom</option></select>
+        <select class="gf-select" id="bf-preset-select" aria-label="Style preset"><option value="">Custom</option></select>
       </div>
       <div class="bf-section">
         <div class="bf-section-title">Background</div>
@@ -495,9 +495,9 @@
       </div>
       <div class="bf-section">
         <div class="bf-section-title">Spacing and shadow</div>
-        <div class="bf-row"><span class="bf-label">Padding</span><input type="range" class="bf-slider" id="bf-padding" min="0" max="120" value="40"><span class="bf-val" id="bf-padding-val">40px</span></div>
-        <div class="bf-row"><span class="bf-label">Radius</span><input type="range" class="bf-slider" id="bf-radius" min="0" max="32" value="12"><span class="bf-val" id="bf-radius-val">12px</span></div>
-        <div class="bf-row"><span class="bf-label">Shadow</span><input type="range" class="bf-slider" id="bf-shadow" min="0" max="80" value="30"><span class="bf-val" id="bf-shadow-val">30px</span></div>
+        <div class="bf-row"><label class="bf-label" for="bf-padding">Padding</label><input type="range" class="bf-slider" id="bf-padding" min="0" max="120" value="40"><span class="bf-val" id="bf-padding-val">40px</span></div>
+        <div class="bf-row"><label class="bf-label" for="bf-radius">Radius</label><input type="range" class="bf-slider" id="bf-radius" min="0" max="32" value="12"><span class="bf-val" id="bf-radius-val">12px</span></div>
+        <div class="bf-row"><label class="bf-label" for="bf-shadow">Shadow</label><input type="range" class="bf-slider" id="bf-shadow" min="0" max="80" value="30"><span class="bf-val" id="bf-shadow-val">30px</span></div>
       </div>
 
       <div class="bf-groups">
@@ -548,45 +548,45 @@
               <button class="bf-small-btn" data-p="-14,0,0" type="button">Lean back</button>
               <button class="bf-small-btn" data-p="0,0,-8" type="button">Rotate</button>
             </div>
-            <div class="bf-row"><span class="bf-label">Tilt X</span><input type="range" class="bf-slider" id="bf-rx" min="-45" max="45" value="0"><span class="bf-val" id="bf-rx-val">0°</span></div>
-            <div class="bf-row"><span class="bf-label">Tilt Y</span><input type="range" class="bf-slider" id="bf-ry" min="-45" max="45" value="0"><span class="bf-val" id="bf-ry-val">0°</span></div>
-            <div class="bf-row"><span class="bf-label">Rotate</span><input type="range" class="bf-slider" id="bf-rz" min="-30" max="30" value="0"><span class="bf-val" id="bf-rz-val">0°</span></div>
-            <div class="bf-row"><span class="bf-label">Zoom</span><input type="range" class="bf-slider" id="bf-zoom" min="50" max="150" value="100"><span class="bf-val" id="bf-zoom-val">100%</span></div>
-            <div class="bf-row"><span class="bf-label">Pan X</span><input type="range" class="bf-slider" id="bf-panx" min="-50" max="50" value="0"><span class="bf-val" id="bf-panx-val">0%</span></div>
-            <div class="bf-row"><span class="bf-label">Pan Y</span><input type="range" class="bf-slider" id="bf-pany" min="-50" max="50" value="0"><span class="bf-val" id="bf-pany-val">0%</span></div>
+            <div class="bf-row"><label class="bf-label" for="bf-rx">Tilt X</label><input type="range" class="bf-slider" id="bf-rx" min="-45" max="45" value="0"><span class="bf-val" id="bf-rx-val">0°</span></div>
+            <div class="bf-row"><label class="bf-label" for="bf-ry">Tilt Y</label><input type="range" class="bf-slider" id="bf-ry" min="-45" max="45" value="0"><span class="bf-val" id="bf-ry-val">0°</span></div>
+            <div class="bf-row"><label class="bf-label" for="bf-rz">Rotate</label><input type="range" class="bf-slider" id="bf-rz" min="-30" max="30" value="0"><span class="bf-val" id="bf-rz-val">0°</span></div>
+            <div class="bf-row"><label class="bf-label" for="bf-zoom">Zoom</label><input type="range" class="bf-slider" id="bf-zoom" min="50" max="150" value="100"><span class="bf-val" id="bf-zoom-val">100%</span></div>
+            <div class="bf-row"><label class="bf-label" for="bf-panx">Pan X</label><input type="range" class="bf-slider" id="bf-panx" min="-50" max="50" value="0"><span class="bf-val" id="bf-panx-val">0%</span></div>
+            <div class="bf-row"><label class="bf-label" for="bf-pany">Pan Y</label><input type="range" class="bf-slider" id="bf-pany" min="-50" max="50" value="0"><span class="bf-val" id="bf-pany-val">0%</span></div>
         </div>
       </details>
       <details class="bf-group" data-group="border">
         <summary><span class="bf-group-title">Border</span><span class="bf-group-hint">Width and colour</span><span class="bf-group-dot" aria-hidden="true"></span><span class="bf-chev" aria-hidden="true"></span></summary>
         <div class="bf-group-body">
-            <div class="bf-row"><span class="bf-label">Width</span><input type="range" class="bf-slider" id="bf-border" min="0" max="24" value="0"><span class="bf-val" id="bf-border-val">0px</span></div>
-            <div class="bf-row"><span class="bf-label">Colour</span><input type="color" class="bf-color-input" id="bf-border-color" value="#ffffff"><!-- ds-lint-allow: default value of an image-content colour --></div>
+            <div class="bf-row"><label class="bf-label" for="bf-border">Width</label><input type="range" class="bf-slider" id="bf-border" min="0" max="24" value="0"><span class="bf-val" id="bf-border-val">0px</span></div>
+            <div class="bf-row"><label class="bf-label" for="bf-border-color">Colour</label><input type="color" class="bf-color-input" id="bf-border-color" value="#ffffff"><!-- ds-lint-allow: default value of an image-content colour --></div>
         </div>
       </details>
       <details class="bf-group" data-group="effects">
         <summary><span class="bf-group-title">Effects</span><span class="bf-group-hint">Blur, grain, shadow strength</span><span class="bf-group-dot" aria-hidden="true"></span><span class="bf-chev" aria-hidden="true"></span></summary>
         <div class="bf-group-body">
-            <div class="bf-row"><span class="bf-label">Shadow opacity</span><input type="range" class="bf-slider" id="bf-shadow-opacity" min="0" max="100" value="40"><span class="bf-val" id="bf-shadow-opacity-val">40%</span></div>
+            <div class="bf-row"><label class="bf-label" for="bf-shadow-opacity">Shadow opacity</label><input type="range" class="bf-slider" id="bf-shadow-opacity" min="0" max="100" value="40"><span class="bf-val" id="bf-shadow-opacity-val">40%</span></div>
             <div class="bf-sub">Progressive blur</div>
-            <div class="bf-row"><span class="bf-label">Type</span><select id="bf-pb-mode" class="gf-select bf-text-input"><option value="off">Off</option><option value="linear">Directional</option><option value="radial">Radial</option></select></div>
-            <div class="bf-row"><span class="bf-label">Strongest</span><select id="bf-pb-dir" class="gf-select bf-text-input"><option value="bottom">Bottom</option><option value="top">Top</option><option value="left">Left</option><option value="right">Right</option></select></div>
-            <div class="bf-row"><span class="bf-label">Amount</span><input type="range" class="bf-slider" id="bf-pb-strength" min="2" max="60" value="20"><span class="bf-val" id="bf-pb-strength-val">20px</span></div>
-            <div class="bf-row"><span class="bf-label">Applies to</span><select id="bf-pb-scope" class="gf-select bf-text-input"><option value="inside">Screenshot only</option><option value="scene">Whole scene</option></select></div>
+            <div class="bf-row"><label class="bf-label" for="bf-pb-mode">Type</label><select id="bf-pb-mode" class="gf-select bf-text-input"><option value="off">Off</option><option value="linear">Directional</option><option value="radial">Radial</option></select></div>
+            <div class="bf-row"><label class="bf-label" for="bf-pb-dir">Strongest</label><select id="bf-pb-dir" class="gf-select bf-text-input"><option value="bottom">Bottom</option><option value="top">Top</option><option value="left">Left</option><option value="right">Right</option></select></div>
+            <div class="bf-row"><label class="bf-label" for="bf-pb-strength">Amount</label><input type="range" class="bf-slider" id="bf-pb-strength" min="2" max="60" value="20"><span class="bf-val" id="bf-pb-strength-val">20px</span></div>
+            <div class="bf-row"><label class="bf-label" for="bf-pb-scope">Applies to</label><select id="bf-pb-scope" class="gf-select bf-text-input"><option value="inside">Screenshot only</option><option value="scene">Whole scene</option></select></div>
             <div class="bf-sub">Noise texture</div>
-            <div class="bf-row"><span class="bf-label">Amount</span><input type="range" class="bf-slider" id="bf-noise" min="0" max="50" value="0"><span class="bf-val" id="bf-noise-val">0%</span></div>
+            <div class="bf-row"><label class="bf-label" for="bf-noise">Amount</label><input type="range" class="bf-slider" id="bf-noise" min="0" max="50" value="0"><span class="bf-val" id="bf-noise-val">0%</span></div>
         </div>
       </details>
       <details class="bf-group" data-group="watermark">
         <summary><span class="bf-group-title">Watermark</span><span class="bf-group-hint">Your name or handle</span><span class="bf-group-dot" aria-hidden="true"></span><span class="bf-chev" aria-hidden="true"></span></summary>
         <div class="bf-group-body">
             <div class="bf-row">
-              <input type="text" class="gf-input bf-text-input" id="bf-wm-text" placeholder="For example @yourname" maxlength="60">
-              <input type="color" class="bf-color-input" id="bf-wm-color" value="#ffffff"><!-- ds-lint-allow: default value of an image-content colour -->
+              <input type="text" class="gf-input bf-text-input" id="bf-wm-text" aria-label="Watermark text" placeholder="For example @yourname" maxlength="60">
+              <input type="color" class="bf-color-input" id="bf-wm-color" aria-label="Watermark colour" value="#ffffff"><!-- ds-lint-allow: default value of an image-content colour -->
             </div>
-            <div class="bf-row"><span class="bf-label">Size</span><input type="range" class="bf-slider" id="bf-wm-size" min="10" max="64" value="20"><span class="bf-val" id="bf-wm-size-val">20px</span></div>
-            <div class="bf-row"><span class="bf-label">Opacity</span><input type="range" class="bf-slider" id="bf-wm-opacity" min="10" max="100" value="60"><span class="bf-val" id="bf-wm-opacity-val">60%</span></div>
+            <div class="bf-row"><label class="bf-label" for="bf-wm-size">Size</label><input type="range" class="bf-slider" id="bf-wm-size" min="10" max="64" value="20"><span class="bf-val" id="bf-wm-size-val">20px</span></div>
+            <div class="bf-row"><label class="bf-label" for="bf-wm-opacity">Opacity</label><input type="range" class="bf-slider" id="bf-wm-opacity" min="10" max="100" value="60"><span class="bf-val" id="bf-wm-opacity-val">60%</span></div>
             <div class="bf-row">
-              <span class="bf-label">Place</span>
+              <label class="bf-label" for="bf-wm-pos">Place</label>
               <select id="bf-wm-pos" class="gf-select bf-text-input">
                 <option value="br">Bottom right</option><option value="bc">Bottom center</option><option value="bl">Bottom left</option>
                 <option value="mr">Middle right</option><option value="mc">Center</option><option value="ml">Middle left</option>
@@ -616,7 +616,7 @@
         <summary><span class="bf-group-title">Save as preset</span><span class="bf-group-hint">Reuse this look</span><span class="bf-group-dot" aria-hidden="true"></span><span class="bf-chev" aria-hidden="true"></span></summary>
         <div class="bf-group-body">
             <div class="bf-row">
-              <input class="gf-input bf-text-input" type="text" id="bf-preset-name" placeholder="Preset name" maxlength="30">
+              <input class="gf-input bf-text-input" type="text" id="bf-preset-name" aria-label="Preset name" placeholder="Preset name" maxlength="30">
               <button id="bf-preset-save-btn" class="bf-small-btn" type="button">Save</button>
             </div>
             <div class="bf-row">

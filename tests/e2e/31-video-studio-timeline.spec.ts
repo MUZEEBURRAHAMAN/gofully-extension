@@ -1,3 +1,4 @@
+import type { Locator } from "@playwright/test";
 import { test, expect, seedRecording, openStudio, timeline, secs, seekBy, savedProject } from "../fixtures/video";
 import type { Page } from "@playwright/test";
 
@@ -12,6 +13,13 @@ async function laneX(page: Page, t: number): Promise<number> {
 }
 
 const playLabel = (page: Page) => page.locator("#playBtn").getAttribute("aria-label");
+
+/** The lane is redrawn while the recording's pictures load, so wait until the element can be measured. */
+async function boxOf(el: Locator) {
+  let box: Awaited<ReturnType<Locator["boundingBox"]>> = null;
+  await expect.poll(async () => (box = await el.boundingBox())).not.toBeNull();
+  return box!;
+}
 
 test.describe("TS-VID-TL playback and transport", () => {
   test("TC-VID-TL-001 opens with one clip covering the whole recording", async ({ vpage, base }) => {
@@ -276,7 +284,7 @@ test.describe("TS-VID-TL editing", () => {
 
   test("TC-VID-TL-032 dragging a clip's left handle trims its start", async ({ vpage, base }) => {
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 4 }));
-    const h = (await vpage.locator("#clipLane .clip .handle.l").boundingBox())!;
+    const h = await boxOf(vpage.locator("#clipLane .clip .handle.l"));
     await vpage.mouse.move(h.x + h.width / 2, h.y + h.height / 2);
     await vpage.mouse.down();
     await vpage.mouse.move(h.x + 200, h.y + h.height / 2, { steps: 8 });
@@ -286,7 +294,7 @@ test.describe("TS-VID-TL editing", () => {
 
   test("TC-VID-TL-033 dragging a clip's right handle trims its end", async ({ vpage, base }) => {
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 4 }));
-    const h = (await vpage.locator("#clipLane .clip .handle.r").boundingBox())!;
+    const h = await boxOf(vpage.locator("#clipLane .clip .handle.r"));
     await vpage.mouse.move(h.x + h.width / 2, h.y + h.height / 2);
     await vpage.mouse.down();
     await vpage.mouse.move(h.x - 250, h.y + h.height / 2, { steps: 8 });
@@ -296,7 +304,7 @@ test.describe("TS-VID-TL editing", () => {
 
   test("TC-VID-TL-034 a trim never makes a clip shorter than 0.3 s", async ({ vpage, base }) => {
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 3 }));
-    const h = (await vpage.locator("#clipLane .clip .handle.r").boundingBox())!;
+    const h = await boxOf(vpage.locator("#clipLane .clip .handle.r"));
     await vpage.mouse.move(h.x + h.width / 2, h.y + h.height / 2);
     await vpage.mouse.down();
     await vpage.mouse.move(h.x - 3000, h.y + h.height / 2, { steps: 8 });
@@ -307,7 +315,7 @@ test.describe("TS-VID-TL editing", () => {
   test("TC-VID-TL-035 a trim is one undo step", async ({ vpage, base }) => {
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 4 }));
     const before = (await timeline(vpage)).total;
-    const h = (await vpage.locator("#clipLane .clip .handle.r").boundingBox())!;
+    const h = await boxOf(vpage.locator("#clipLane .clip .handle.r"));
     await vpage.mouse.move(h.x + 4, h.y + 10);
     await vpage.mouse.down();
     await vpage.mouse.move(h.x - 200, h.y + 10, { steps: 10 });
