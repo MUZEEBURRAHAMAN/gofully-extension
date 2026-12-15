@@ -33,6 +33,42 @@ interface GuideItem {
 
 const GUIDES: GuideItem[] = [
   {
+    slug: "how-to-highlight-text-on-a-webpage-and-capture-it",
+    title: "How to Highlight Text on a Webpage and Capture It With the Highlight",
+    subtitle:
+      "Select words, paint a marker over them and capture the page with your marks.",
+    tag: "Visual Annotation",
+    readTime: "3 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-add-sticky-notes-to-a-web-page",
+    title: "How to Add Sticky Notes to a Web Page (and Capture Them in a Screenshot)",
+    subtitle:
+      "Leave notes right on a live page and send the result.",
+    tag: "Visual Annotation",
+    readTime: "3 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-screenshot-a-social-media-post-cleanly",
+    title: "How to Screenshot a Social Media Post Cleanly, Without Sidebars or Menus",
+    subtitle:
+      "Element capture crops exactly to the post.",
+    tag: "Capture Tutorial",
+    readTime: "3 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-make-screenshots-for-a-slide-deck",
+    title: "How to Make Clean, Consistent Screenshots for a Slide Deck",
+    subtitle:
+      "Capture, crop to 16:9, hide private data and reuse one Beautify preset.",
+    tag: "Design & Workflow",
+    readTime: "4 min read",
+    date: "December 2026",
+  },
+  {
     slug: "how-to-take-a-scrolling-screenshot-on-linux",
     title: "How to Take a Scrolling (Full Page) Screenshot on Linux in Chrome",
     subtitle:

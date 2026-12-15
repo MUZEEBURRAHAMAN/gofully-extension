@@ -96,6 +96,10 @@ Status: v1.3.0 (December 2026) adds screen recording and the Video Studio.
 - [Export a step-by-step guide as Markdown](https://gofully.app/guides/how-to-export-a-step-by-step-guide-as-markdown): a ZIP with guide.md and one JPG per step, or a PDF; up to 30 steps.
 - [Change the language in GoFully](https://gofully.app/guides/how-to-change-the-language-in-gofully): interface language and OCR language settings.
 - [Write alt text for screenshots](https://gofully.app/guides/how-to-write-alt-text-for-screenshots): what to describe, how long, and when to repeat text.
+- [Highlight text on a webpage and capture it](https://gofully.app/guides/how-to-highlight-text-on-a-webpage-and-capture-it): Draw on page's Highlight text tool paints a marker over selected words; marks are saved per page.
+- [Add sticky notes to a web page](https://gofully.app/guides/how-to-add-sticky-notes-to-a-web-page): sticky notes, arrows and highlights on a live page, then capture with the marks.
+- [Screenshot a social media post cleanly](https://gofully.app/guides/how-to-screenshot-a-social-media-post-cleanly): Element capture crops exactly to one post or comment.
+- [Screenshots for a slide deck](https://gofully.app/guides/how-to-make-screenshots-for-a-slide-deck): capture, crop to 16:9, hide private data and reuse a Beautify preset.
 
 ## Feature pages
 
