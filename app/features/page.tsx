@@ -14,11 +14,11 @@ export const metadata: Metadata = {
   title: "All Features: Capture, Record and Edit",
   description:
     "Everything GoFully does: full-page screenshots, screen recording, a video editor, redaction, annotation, measuring and text from images. Free, on your device.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/features" },
+  alternates: { canonical: "https://gofully.app/features" },
   openGraph: { images: ["/og-image.png"],
     title: "GoFully features",
     description: "Screenshots, screen recording and editing in one free Chrome extension that keeps everything on your device.",
-    url: "https://gofully-extension.vercel.app/features",
+    url: "https://gofully.app/features",
     siteName: "GoFully",
   },
 };

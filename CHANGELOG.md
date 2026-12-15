@@ -1,6 +1,6 @@
 # Changelog
 
-The full notes, with pictures, are on the [roadmap page](https://gofully-extension.vercel.app/roadmap) (source: `app/roadmap/page.tsx`).
+The full notes, with pictures, are on the [roadmap page](https://gofully.app/roadmap) (source: `app/roadmap/page.tsx`).
 
 ## 1.3.0 — December 2026
 - Screen recording (screen, camera or both) and the Video Studio, with MP4 and WebM export.

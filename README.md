@@ -16,9 +16,9 @@ Free. Private. Everything runs on your device.
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 [**Install**](https://chromewebstore.google.com/detail/gofully-full-page-screens/akfbmhmdlbmljklgajkgoekobofhhofc) ·
-[Website](https://gofully-extension.vercel.app) ·
-[Guides](https://gofully-extension.vercel.app/guides) ·
-[Roadmap](https://gofully-extension.vercel.app/roadmap) ·
+[Website](https://gofully.app) ·
+[Guides](https://gofully.app/guides) ·
+[Roadmap](https://gofully.app/roadmap) ·
 [Report a bug](https://github.com/MUZEEBURRAHAMAN/gofully-extension/issues/new?template=bug_report.md) ·
 [Security](SECURITY.md)
 
@@ -240,7 +240,7 @@ store-listing/         Chrome Web Store text and screenshot briefs
 
 **Version 1.1.3** is the current release: live-page tools (Draw on Page, Redact page, Measure, Capture Element, delayed capture), the capture stack and QR reading, Beautify and Auto-redact, a smarter capture engine for animated pages, one design system, and a security review. It adds no permissions.
 
-**Next:** an upgraded text tool, custom editor shortcuts and Markdown export. The full list, with what shipped in every earlier version, is on the [public roadmap](https://gofully-extension.vercel.app/roadmap).
+**Next:** an upgraded text tool, custom editor shortcuts and Markdown export. The full list, with what shipped in every earlier version, is on the [public roadmap](https://gofully.app/roadmap).
 
 ## Contributing
 

@@ -10,11 +10,11 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "Capture a Single Element on a Webpage",
   description: "Capture just one card, table, chart or chat message in Chrome. GoFully's Capture Element outlines whatever is under your pointer and crops to it exactly.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-capture-a-single-element" },
+  alternates: { canonical: "https://gofully.app/guides/how-to-capture-a-single-element" },
   openGraph: { images: ["/og-image.png"],
     title: "How to Capture a Single Element on a Webpage (Card, Table or Chat Message) \u2014 GoFully",
     description: "Capture just one card, table, chart or chat message in Chrome. GoFully's Capture Element outlines whatever is under your pointer and crops to it exactly.",
-    url: "https://gofully-extension.vercel.app/guides/how-to-capture-a-single-element",
+    url: "https://gofully.app/guides/how-to-capture-a-single-element",
     siteName: "GoFully",
   },
 };
@@ -22,19 +22,19 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "@id": "https://gofully-extension.vercel.app/guides/how-to-capture-a-single-element#article",
-  url: "https://gofully-extension.vercel.app/guides/how-to-capture-a-single-element",
+  "@id": "https://gofully.app/guides/how-to-capture-a-single-element#article",
+  url: "https://gofully.app/guides/how-to-capture-a-single-element",
   headline: "How to Capture a Single Element on a Webpage (Card, Table or Chat Message)",
   description: "Capture just one card, table, chart or chat message in Chrome. GoFully's Capture Element outlines whatever is under your pointer and crops to it exactly.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-10-18",
   dateModified: "2026-10-18",
-  author: { "@type": "Organization", name: "GoFully", url: "https://gofully-extension.vercel.app/" },
+  author: { "@type": "Organization", name: "GoFully", url: "https://gofully.app/" },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
-    logo: { "@type": "ImageObject", url: "https://gofully-extension.vercel.app/logo.png" },
+    url: "https://gofully.app/",
+    logo: { "@type": "ImageObject", url: "https://gofully.app/logo.png" },
   },
 };
 

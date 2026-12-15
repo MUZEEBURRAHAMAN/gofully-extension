@@ -14,12 +14,12 @@ export const metadata: Metadata = {
   title: "Best Full Page Screenshot Chrome Extensions (2026)",
   description:
     "A fact-checked comparison of the best full page screenshot extensions for Chrome — GoFully, GoFullPage, Awesome Screenshot, FireShot, and Nimbus — by capture modes, OCR, pricing, and privacy.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/best-full-page-screenshot-extensions" },
+  alternates: { canonical: "https://gofully.app/guides/best-full-page-screenshot-extensions" },
   openGraph: { images: ["/og-image.png"],
     title: "Best Full Page Screenshot Chrome Extensions (2026)",
     description:
       "Five full page screenshot extensions compared feature-by-feature: capture modes, OCR, pricing, and privacy.",
-    url: "https://gofully-extension.vercel.app/guides/best-full-page-screenshot-extensions",
+    url: "https://gofully.app/guides/best-full-page-screenshot-extensions",
     siteName: "GoFully",
   },
 };
@@ -27,26 +27,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "@id": "https://gofully-extension.vercel.app/guides/best-full-page-screenshot-extensions#article",
-  url: "https://gofully-extension.vercel.app/guides/best-full-page-screenshot-extensions",
+  "@id": "https://gofully.app/guides/best-full-page-screenshot-extensions#article",
+  url: "https://gofully.app/guides/best-full-page-screenshot-extensions",
   headline: "Best Full Page Screenshot Chrome Extensions (2026)",
   description:
     "A fact-checked comparison of the best full page screenshot extensions for Chrome — GoFully, GoFullPage, Awesome Screenshot, FireShot, and Nimbus.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-08",
   dateModified: "2026-09-08",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };
@@ -55,11 +55,11 @@ const itemListJsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "GoFully", url: "https://gofully-extension.vercel.app/" },
-    { "@type": "ListItem", position: 2, name: "GoFullPage", url: "https://gofully-extension.vercel.app/alternatives/gofullpage" },
-    { "@type": "ListItem", position: 3, name: "Awesome Screenshot", url: "https://gofully-extension.vercel.app/alternatives/awesome-screenshot" },
-    { "@type": "ListItem", position: 4, name: "Nimbus Capture", url: "https://gofully-extension.vercel.app/alternatives/nimbus" },
-    { "@type": "ListItem", position: 5, name: "FireShot", url: "https://gofully-extension.vercel.app/alternatives/fireshot" },
+    { "@type": "ListItem", position: 1, name: "GoFully", url: "https://gofully.app/" },
+    { "@type": "ListItem", position: 2, name: "GoFullPage", url: "https://gofully.app/alternatives/gofullpage" },
+    { "@type": "ListItem", position: 3, name: "Awesome Screenshot", url: "https://gofully.app/alternatives/awesome-screenshot" },
+    { "@type": "ListItem", position: 4, name: "Nimbus Capture", url: "https://gofully.app/alternatives/nimbus" },
+    { "@type": "ListItem", position: 5, name: "FireShot", url: "https://gofully.app/alternatives/fireshot" },
   ],
 };
 

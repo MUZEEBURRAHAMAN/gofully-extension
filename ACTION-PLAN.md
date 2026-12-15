@@ -27,7 +27,7 @@ Prioritized by impact vs. effort to reach **10/10** across both the Website and 
 
 ## 🌐 Sprint 3: Website Authority & Core Web Vitals (Month 1)
 
-8. **Custom Domain Setup:** Map `gofully.app` (or similar) with 301 redirects from `gofully-extension.vercel.app` to build standalone root domain authority and lift Google organic rankings.
+8. **Custom Domain Setup:** Map `gofully.app` (or similar) with 301 redirects from `gofully.app` to build standalone root domain authority and lift Google organic rankings.
 9. **Next.js Image Optimization & CWV:** Switch homepage `<img>` elements to `next/image` with explicit aspect ratios, and remove `images.unoptimized: true` where possible to maximize mobile LCP.
 10. **Target 3 New High-Intent Guides:**
     - *"How to take a full page screenshot on Mac in Chrome"*

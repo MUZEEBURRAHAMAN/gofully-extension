@@ -13,11 +13,11 @@ export const metadata: Metadata = {
   title: "About GoFully",
   description:
     "Why GoFully exists: full-page screenshots, screen recording and editing in one free Chrome extension, with no account, no uploads and no watermark.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/about" },
+  alternates: { canonical: "https://gofully.app/about" },
   openGraph: { images: ["/og-image.png"],
     title: "About GoFully",
     description: "Screenshots and screen recording in one free extension that keeps everything on your device.",
-    url: "https://gofully-extension.vercel.app/about",
+    url: "https://gofully.app/about",
     siteName: "GoFully",
   },
 };
@@ -39,7 +39,7 @@ const FOUND_ON = [
   { name: "Product Hunt", role: "Launch", href: "https://www.producthunt.com/products/gofully" },
   { name: "AlternativeTo", role: "Listing", href: "https://alternativeto.net/software/gofully/about/" },
   { name: "SaaSFame", role: "Listing", href: "https://saasfame.com/item/gofully-gofully-extensionvercelapp" },
-  { name: "TinyShelf", role: "Listing", href: "https://www.tinyshelf.co/?ref=gofully-extension.vercel.app" },
+  { name: "TinyShelf", role: "Listing", href: "https://www.tinyshelf.co/?ref=gofully.app" },
   { name: "ufind.best", role: "Listing", href: "https://ufind.best/products/gofully" },
   { name: "Dofollow.Tools", role: "Listing", href: "https://dofollow.tools" },
   { name: "Roadmap", role: "What ships next", href: "/roadmap" },

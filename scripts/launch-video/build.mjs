@@ -209,7 +209,7 @@ const build = {
   outro(s) {
     const t0 = s.start;
     cue("whoosh", t0 - 0.2, 0.7); cue("chime", t0 + 0.4, 1);
-    const site = "gofully-extension.vercel.app";
+    const site = "gofully.app";
     const typed = [...site].map((c, i) => `<span class="ch" style="animation:${a("chIn", t0 + 2.2 + i * 0.03, 0.01, "both", "steps(1)")}">${c}</span>`).join("");
     return scene(s, `<div class="center col">
       <div class="lockup"><span class="tile" style="animation:${a("tileIn", t0 + 0.1, 0.8, "both", "cubic-bezier(.3,1.5,.5,1)")}"><img src="${LOGO}"></span><span class="word" style="animation:${a("wordIn", t0 + 0.45, 0.7)}">GoFully</span></div>

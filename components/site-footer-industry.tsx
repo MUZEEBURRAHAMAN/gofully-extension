@@ -10,7 +10,7 @@ import Image from "next/image";
 
 const DMCA_ID = "77c114b5-c41b-44ac-9991-85a94ab2a971";
 const REPO_URL = "https://github.com/MUZEEBURRAHAMAN/gofully-extension";
-const SITE = "https://gofully-extension.vercel.app";
+const SITE = "https://gofully.app";
 
 const COLUMNS: Array<{ title: string; links: Array<{ label: string; href: string; external?: boolean }> }> = [
   { title: "Product", links: [
@@ -53,7 +53,7 @@ const COLUMNS: Array<{ title: string; links: Array<{ label: string; href: string
 ];
 
 // "Ask about GoFully on": opens each assistant with the question already typed. No personal data in the URL.
-const ASK = "What is GoFully (gofully-extension.vercel.app), the free Chrome extension for full-page screenshots and screen recording? What can it do and how does it compare with other tools?";
+const ASK = "What is GoFully (gofully.app), the free Chrome extension for full-page screenshots and screen recording? What can it do and how does it compare with other tools?";
 const ASSISTANTS = [
   { label: "ChatGPT", href: `https://chatgpt.com/?q=${encodeURIComponent(ASK)}` },
   { label: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(ASK)}` },
@@ -68,7 +68,7 @@ const BADGES = [
   { href: "https://ufind.best/products/gofully", src: "/badges/ufind-best.svg", alt: "Featured on ufind.best", w: 150, h: 48 },
   { href: "https://saasfame.com/item/gofully-gofully-extensionvercelapp", src: "/badges/saasfame.svg", alt: "Featured on SaaSFame", w: 170, h: 54 },
   { href: "https://productfame.com/", src: "", alt: "Featured on ProductFame", w: 245, h: 54 },
-  { href: "https://www.tinyshelf.co/?ref=gofully-extension.vercel.app", src: "/badges/tinyshelf.svg", alt: "Featured on TinyShelf", w: 216, h: 64 },
+  { href: "https://www.tinyshelf.co/?ref=gofully.app", src: "/badges/tinyshelf.svg", alt: "Featured on TinyShelf", w: 216, h: 64 },
 ];
 
 export function SiteFooterIndustry({ activeHref }: { activeHref?: string; showRoadmap?: boolean }) {

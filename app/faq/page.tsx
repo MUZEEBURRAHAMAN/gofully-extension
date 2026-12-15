@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: "Screenshot and Screen Recording FAQ",
   description:
     "Answers about GoFully: full page screenshots, screen recording and the Video Studio, on-device OCR, redaction, browser permissions, and export formats.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/faq" },
+  alternates: { canonical: "https://gofully.app/faq" },
   openGraph: { images: ["/og-image.png"],
     title: "Frequently Asked Questions — GoFully",
     description:
       "Answers to common questions about GoFully full page screenshots, screen recording, local OCR, and privacy.",
-    url: "https://gofully-extension.vercel.app/faq",
+    url: "https://gofully.app/faq",
     siteName: "GoFully",
   },
   twitter: { images: ["/og-image.png"],

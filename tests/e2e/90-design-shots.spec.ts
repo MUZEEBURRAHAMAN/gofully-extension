@@ -64,7 +64,7 @@ test("design shots", async ({ vpage, base }) => {
   // Footage source: the live GoFully site.
   const site = await p.context().newPage();
   await site.setViewportSize({ width: 1440, height: 1200 });
-  await site.goto("https://gofully-extension.vercel.app", { waitUntil: "networkidle" }).catch(() => {});
+  await site.goto("https://gofully.app", { waitUntil: "networkidle" }).catch(() => {});
   const siteJpeg = "data:image/jpeg;base64," + (await site.screenshot({ type: "jpeg", quality: 85 })).toString("base64");
   await site.close();
 

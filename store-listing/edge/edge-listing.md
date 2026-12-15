@@ -18,9 +18,9 @@ The fields to paste into Partner Center, in the order the form asks for them.
 
 ## Properties
 - Category: **Productivity**
-- Privacy policy required: **Yes** → `https://gofully-extension.vercel.app/privacy`
-- Website: `https://gofully-extension.vercel.app`
-- Support contact: `https://gofully-extension.vercel.app/support`
+- Privacy policy required: **Yes** → `https://gofully.app/privacy`
+- Website: `https://gofully.app`
+- Support contact: `https://gofully.app/support`
 - Mature content: **No**
 
 ## Store listings (English)

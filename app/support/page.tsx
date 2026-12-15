@@ -12,11 +12,11 @@ export const metadata: Metadata = {
   title: "Support & Help Desk",
   description:
     "Contact GoFully support for questions, bug reports, feature suggestions, or security disclosures. We're here to help.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/support" },
+  alternates: { canonical: "https://gofully.app/support" },
   openGraph: { images: ["/og-image.png"],
     title: "Support & Help Desk",
     description: "Questions, feedback, or a bug to report? Contact the GoFully team.",
-    url: "https://gofully-extension.vercel.app/support",
+    url: "https://gofully.app/support",
     siteName: "GoFully",
   },
   twitter: { images: ["/og-image.png"],

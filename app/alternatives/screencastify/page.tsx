@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
-const URL = "https://gofully-extension.vercel.app/alternatives/screencastify";
+const URL = "https://gofully.app/alternatives/screencastify";
 
 export const metadata: Metadata = {
   title: "GoFully vs Screencastify (2026)",
@@ -21,11 +21,11 @@ const articleJsonLd = {
   url: URL,
   headline: "GoFully vs Screencastify — Free Screen Recorder Alternative (2026)",
   description: "Looking for a Screencastify alternative? GoFully records your screen and camera with no watermark and no video limit, edits with zooms, text and blur, and exports MP4 on your device.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-12-01",
   dateModified: "2026-12-01",
-  author: { "@type": "Organization", name: "GoFully", url: "https://gofully-extension.vercel.app/" },
-  publisher: { "@type": "Organization", name: "GoFully", url: "https://gofully-extension.vercel.app/", logo: { "@type": "ImageObject", url: "https://gofully-extension.vercel.app/logo.png" } },
+  author: { "@type": "Organization", name: "GoFully", url: "https://gofully.app/" },
+  publisher: { "@type": "Organization", name: "GoFully", url: "https://gofully.app/", logo: { "@type": "ImageObject", url: "https://gofully.app/logo.png" } },
 };
 
 const POINTS: Array<{ title: string; body: string }> = [

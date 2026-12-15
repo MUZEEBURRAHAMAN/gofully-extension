@@ -1,4 +1,4 @@
-# SEO Audit — GoFully (gofully-extension.vercel.app & Chrome Web Store)
+# SEO Audit — GoFully (gofully.app & Chrome Web Store)
 
 **Audit date:** 2026-09-30 (Updated with Sprint 1 fixes)
 **Scope:** Marketing site (29 routes: homepage, 11 `/guides` articles, 4 `/alternatives` comparisons, FAQ, security, privacy, terms, roadmap, support) + Chrome Web Store extension SEO.

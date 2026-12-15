@@ -14,12 +14,12 @@ export const metadata: Metadata = {
   title: "How to Take a Full Page Screenshot in Chrome",
   description:
     "Learn how to capture an entire scrolling webpage in Chrome without missing content or broken sticky headers. Compare Chrome DevTools vs the free 1-click GoFully extension.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-take-full-page-screenshot-chrome" },
+  alternates: { canonical: "https://gofully.app/guides/how-to-take-full-page-screenshot-chrome" },
   openGraph: { images: ["/og-image.png"],
     title: "How to Take a Full Page Screenshot in Chrome Without Cutting Off (2026)",
     description:
       "Step-by-step tutorial on taking full page scrolling screenshots in Google Chrome. Handles sticky headers, lazy-loaded images, and PDF exports.",
-    url: "https://gofully-extension.vercel.app/guides/how-to-take-full-page-screenshot-chrome",
+    url: "https://gofully.app/guides/how-to-take-full-page-screenshot-chrome",
     siteName: "GoFully",
   },
 };
@@ -27,26 +27,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "@id": "https://gofully-extension.vercel.app/guides/how-to-take-full-page-screenshot-chrome#article",
-  url: "https://gofully-extension.vercel.app/guides/how-to-take-full-page-screenshot-chrome",
+  "@id": "https://gofully.app/guides/how-to-take-full-page-screenshot-chrome#article",
+  url: "https://gofully.app/guides/how-to-take-full-page-screenshot-chrome",
   headline: "How to Take a Full Page Screenshot in Chrome Without Cutting Off Content",
   description:
     "Step-by-step instructions for capturing entire scrolling webpages in Google Chrome without cutting off content or repeating sticky headers.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-08",
   dateModified: "2026-09-20",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

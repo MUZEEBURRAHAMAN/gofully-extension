@@ -5,7 +5,7 @@ Ordered by how much each step is likely to move installs. Steps marked **Done** 
 ## This week
 
 1. **Deploy the code fixes** (Done in code): keyword title and description, heading fix, generated sitemap, llms.txt facts, GoFullPage FAQ, version 1.1.3 in structured data, tagged install links.
-2. **Search Console** (you, 10 minutes): submit `https://gofully-extension.vercel.app/sitemap.xml` again, then use URL Inspection → Request indexing for the home page, `/guides/how-to-take-full-page-screenshot-chrome`, `/guides/best-full-page-screenshot-extensions` and `/alternatives`.
+2. **Search Console** (you, 10 minutes): submit `https://gofully.app/sitemap.xml` again, then use URL Inspection → Request indexing for the home page, `/guides/how-to-take-full-page-screenshot-chrome`, `/guides/best-full-page-screenshot-extensions` and `/alternatives`.
 3. **Chrome Web Store reviews** (you): installs come mostly from Web Store search, which ranks by rating count, installs and listing text. Ask your first users for a review; five ratings is a small base.
 4. **Check the rating** (you): confirm the Store shows 5.0 from 5 ratings. If it changes, update `aggregateRating` in `app/layout.tsx` and the "5.0 on the Chrome Web Store" note on the home page together.
 5. **Watch installs by page**: in the Web Store developer dashboard, Analytics → Installs, filter by source `gofully-site` and medium (`home-hero`, `nav`, `guide-…`, `faq`…).

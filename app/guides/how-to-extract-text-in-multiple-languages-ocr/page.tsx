@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: "Extract Text in Multiple Languages (OCR)",
   description:
     "Learn how GoFully's on-device multi-language OCR lets you extract Spanish, French, German, Portuguese, and Chinese text from images and locked web apps — 100% locally in Chrome.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-extract-text-in-multiple-languages-ocr" },
+  alternates: { canonical: "https://gofully.app/guides/how-to-extract-text-in-multiple-languages-ocr" },
   openGraph: { images: ["/og-image.png"],
     title: "How to Extract Text in Multiple Languages with On-Device OCR — GoFully",
     description:
       "A technical walkthrough of GoFully v1.1.2 multi-language on-device OCR engine. Extract international scripts with zero cloud uploads.",
-    url: "https://gofully-extension.vercel.app/guides/how-to-extract-text-in-multiple-languages-ocr",
+    url: "https://gofully.app/guides/how-to-extract-text-in-multiple-languages-ocr",
     siteName: "GoFully",
   },
 };
@@ -24,26 +24,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "@id": "https://gofully-extension.vercel.app/guides/how-to-extract-text-in-multiple-languages-ocr#article",
-  url: "https://gofully-extension.vercel.app/guides/how-to-extract-text-in-multiple-languages-ocr",
+  "@id": "https://gofully.app/guides/how-to-extract-text-in-multiple-languages-ocr#article",
+  url: "https://gofully.app/guides/how-to-extract-text-in-multiple-languages-ocr",
   headline: "How to Extract Text in Multiple Languages with On-Device OCR",
   description:
     "A guide to GoFully's multi-language WebAssembly OCR engine for in-browser text extraction across international character sets.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-11",
   dateModified: "2026-09-20",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

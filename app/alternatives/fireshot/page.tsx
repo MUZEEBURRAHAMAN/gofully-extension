@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: "GoFully vs FireShot: Free Alternative (2026)",
   description:
     "Looking for a free FireShot Pro alternative? Compare GoFully vs FireShot: paginated PDF exports, local OCR, and CleanShot-grade annotations without paying $39.95.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/alternatives/fireshot" },
+  alternates: { canonical: "https://gofully.app/alternatives/fireshot" },
   openGraph: { images: ["/og-image.png"],
     title: "GoFully vs FireShot — Best Free FireShot Pro Alternative (2026)",
     description:
       "Compare GoFully and FireShot: full page capture, PDF export, and local OCR without a paid license.",
-    url: "https://gofully-extension.vercel.app/alternatives/fireshot",
+    url: "https://gofully.app/alternatives/fireshot",
     siteName: "GoFully",
   },
 };
@@ -23,26 +23,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "@id": "https://gofully-extension.vercel.app/alternatives/fireshot#article",
-  url: "https://gofully-extension.vercel.app/alternatives/fireshot",
+  "@id": "https://gofully.app/alternatives/fireshot#article",
+  url: "https://gofully.app/alternatives/fireshot",
   headline: "GoFully vs FireShot — Best Free FireShot Pro Alternative",
   description:
     "Compare GoFully and FireShot: full page capture, PDF export, and local OCR without a paid license.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-07",
   dateModified: "2026-09-08",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

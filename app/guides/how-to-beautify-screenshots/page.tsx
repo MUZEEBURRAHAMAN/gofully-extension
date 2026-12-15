@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: "How to Beautify Screenshots (Free)",
   description:
     "Turn raw browser screenshots into polished, presentation-ready images with custom backgrounds, browser frames, padding, and shadows — no Photoshop or paid tools needed.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-beautify-screenshots" },
+  alternates: { canonical: "https://gofully.app/guides/how-to-beautify-screenshots" },
   openGraph: { images: ["/og-image.png"],
     title: "How to Beautify Screenshots for Social Media & Presentations",
     description:
       "Add gradient backgrounds, browser window frames, rounded corners, and drop shadows to any screenshot — free, in your browser.",
-    url: "https://gofully-extension.vercel.app/guides/how-to-beautify-screenshots",
+    url: "https://gofully.app/guides/how-to-beautify-screenshots",
     siteName: "GoFully",
   },
 };
@@ -24,26 +24,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "@id": "https://gofully-extension.vercel.app/guides/how-to-beautify-screenshots#article",
-  url: "https://gofully-extension.vercel.app/guides/how-to-beautify-screenshots",
+  "@id": "https://gofully.app/guides/how-to-beautify-screenshots#article",
+  url: "https://gofully.app/guides/how-to-beautify-screenshots",
   headline: "How to Beautify Screenshots for Social Media and Presentations",
   description:
     "A guide to transforming raw screenshots into polished mockup images with gradient backgrounds, browser frames, rounded corners, and shadows.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-08",
   dateModified: "2026-09-20",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

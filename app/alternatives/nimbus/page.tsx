@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: "GoFully vs Nimbus Capture (2026)",
   description:
     "Looking for a fast, lightweight alternative to Nimbus Capture? Compare GoFully vs Nimbus: zero workspace bloat, on-device OCR, and free PDF exports with no subscriptions.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/alternatives/nimbus" },
+  alternates: { canonical: "https://gofully.app/alternatives/nimbus" },
   openGraph: { images: ["/og-image.png"],
     title: "GoFully vs Nimbus Capture — Fast, Lightweight Alternative (2026)",
     description:
       "Compare GoFully and Nimbus Capture: lightweight performance, on-device OCR, and free annotation without cloud lock-in.",
-    url: "https://gofully-extension.vercel.app/alternatives/nimbus",
+    url: "https://gofully.app/alternatives/nimbus",
     siteName: "GoFully",
   },
 };
@@ -23,26 +23,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "@id": "https://gofully-extension.vercel.app/alternatives/nimbus#article",
-  url: "https://gofully-extension.vercel.app/alternatives/nimbus",
+  "@id": "https://gofully.app/alternatives/nimbus#article",
+  url: "https://gofully.app/alternatives/nimbus",
   headline: "GoFully vs Nimbus Capture — Fast, Lightweight Alternative",
   description:
     "Compare GoFully and Nimbus Capture: lightweight performance, on-device OCR, and free annotation without cloud lock-in.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-07",
   dateModified: "2026-12-01",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: "GoFully vs Awesome Screenshot (2026)",
   description:
     "Looking for an Awesome Screenshot alternative? GoFully offers 100% free full-page captures, on-device OCR, redaction, and PDF exports without account registration or cloud paywalls.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/alternatives/awesome-screenshot" },
+  alternates: { canonical: "https://gofully.app/alternatives/awesome-screenshot" },
   openGraph: { images: ["/og-image.png"],
     title: "GoFully vs Awesome Screenshot — Best Free Alternative (2026)",
     description:
       "A feature-by-feature look at GoFully vs Awesome Screenshot. Free on-device OCR, zero cloud lock-in.",
-    url: "https://gofully-extension.vercel.app/alternatives/awesome-screenshot",
+    url: "https://gofully.app/alternatives/awesome-screenshot",
     siteName: "GoFully",
   },
 };
@@ -23,26 +23,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "@id": "https://gofully-extension.vercel.app/alternatives/awesome-screenshot#article",
-  url: "https://gofully-extension.vercel.app/alternatives/awesome-screenshot",
+  "@id": "https://gofully.app/alternatives/awesome-screenshot#article",
+  url: "https://gofully.app/alternatives/awesome-screenshot",
   headline: "GoFully vs Awesome Screenshot — Best Free Alternative",
   description:
     "A feature-by-feature comparison of GoFully vs Awesome Screenshot. Free on-device OCR, zero cloud lock-in.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-07",
   dateModified: "2026-12-01",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

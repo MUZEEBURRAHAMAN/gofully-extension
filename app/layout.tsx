@@ -6,7 +6,7 @@ import "./globals.css";
 import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gofully-extension.vercel.app"),
+  metadataBase: new URL("https://gofully.app"),
   title: {
     default: "GoFully: Free Full Page Screenshot & Screen Recorder for Chrome",
     template: "%s | GoFully",
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
   category: "Productivity",
   manifest: "/site.webmanifest",
   alternates: {
-    canonical: "https://gofully-extension.vercel.app",
+    canonical: "https://gofully.app",
   },
   robots: {
     index: true,
@@ -99,11 +99,11 @@ export const metadata: Metadata = {
     title: "GoFully: Free Full Page Screenshot & Screen Recorder for Chrome",
     description:
       "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Everything stays on your device, with no account.",
-    url: "https://gofully-extension.vercel.app",
+    url: "https://gofully.app",
     siteName: "GoFully",
     images: [
       {
-        url: "https://gofully-extension.vercel.app/og-image.png",
+        url: "https://gofully.app/og-image.png",
         width: 1200,
         height: 630,
         alt: "GoFully, the screenshot and screen recording studio that stays on your device",
@@ -116,7 +116,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "GoFully: Free Full Page Screenshot & Screen Recorder for Chrome",
     description: "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Everything stays on your device, with no account.",
-    images: ["https://gofully-extension.vercel.app/og-image.png"],
+    images: ["https://gofully.app/og-image.png"],
   },
 };
 
@@ -131,7 +131,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://gofully-extension.vercel.app/#software",
+      "@id": "https://gofully.app/#software",
       "name": "GoFully: Full Page Screenshot, Screen Recorder & OCR",
       "alternateName": [
         "GoFully Screenshot Tool",
@@ -161,13 +161,13 @@ const jsonLd = {
       },
       "description":
         "The screenshot and screen recording studio for Chrome that stays on your device: full page, element and area capture, screen and camera recording with a video editor, redact before you capture, measure, on-device OCR, markup and PDF export.",
-      "url": "https://gofully-extension.vercel.app/",
-      "image": "https://gofully-extension.vercel.app/logo.png",
-      "screenshot": "https://gofully-extension.vercel.app/og-image.png",
+      "url": "https://gofully.app/",
+      "image": "https://gofully.app/logo.png",
+      "screenshot": "https://gofully.app/og-image.png",
       "softwareVersion": "1.3.0",
       "installUrl": "https://chromewebstore.google.com/detail/gofully-full-page-screens/akfbmhmdlbmljklgajkgoekobofhhofc",
-      "author": { "@id": "https://gofully-extension.vercel.app/#person" },
-      "publisher": { "@id": "https://gofully-extension.vercel.app/#organization" },
+      "author": { "@id": "https://gofully.app/#person" },
+      "publisher": { "@id": "https://gofully.app/#organization" },
       "featureList": [
         "Full page scrolling screenshot capture",
         "Screen recording of a tab, a window or the whole screen, with camera and microphone",
@@ -191,25 +191,25 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://gofully-extension.vercel.app/#website",
-      "url": "https://gofully-extension.vercel.app/",
+      "@id": "https://gofully.app/#website",
+      "url": "https://gofully.app/",
       "name": "GoFully",
       "alternateName": ["GoFully Extension", "GoFully Screenshot Tool", "GoFully Full Page Screenshot", "Go Fully"],
       "description":
         "The screenshot and screen recording studio that stays on your device: capture, record, redact, measure, read text, mark up and share.",
-      "publisher": { "@id": "https://gofully-extension.vercel.app/#organization" },
+      "publisher": { "@id": "https://gofully.app/#organization" },
     },
     {
       "@type": "Organization",
-      "@id": "https://gofully-extension.vercel.app/#organization",
+      "@id": "https://gofully.app/#organization",
       "name": "GoFully",
       "alternateName": "Go Fully",
-      "url": "https://gofully-extension.vercel.app/",
+      "url": "https://gofully.app/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://gofully-extension.vercel.app/logo.png"
+        "url": "https://gofully.app/logo.png"
       },
-      "founder": { "@id": "https://gofully-extension.vercel.app/#person" },
+      "founder": { "@id": "https://gofully.app/#person" },
       "sameAs": [
         "https://chromewebstore.google.com/detail/gofully-full-page-screens/akfbmhmdlbmljklgajkgoekobofhhofc",
         "https://github.com/MUZEEBURRAHAMAN/gofully-extension",
@@ -218,40 +218,40 @@ const jsonLd = {
     },
     {
       "@type": "Person",
-      "@id": "https://gofully-extension.vercel.app/#person",
+      "@id": "https://gofully.app/#person",
       "name": "Muzeeb Urrahaman",
-      "url": "https://gofully-extension.vercel.app/",
+      "url": "https://gofully.app/",
       "sameAs": [
         "https://github.com/MUZEEBURRAHAMAN"
       ]
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://gofully-extension.vercel.app/#breadcrumb",
+      "@id": "https://gofully.app/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://gofully-extension.vercel.app/"
+          "item": "https://gofully.app/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Guides",
-          "item": "https://gofully-extension.vercel.app/guides"
+          "item": "https://gofully.app/guides"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Alternatives",
-          "item": "https://gofully-extension.vercel.app/alternatives"
+          "item": "https://gofully.app/alternatives"
         },
         {
           "@type": "ListItem",
           "position": 4,
           "name": "FAQ",
-          "item": "https://gofully-extension.vercel.app/faq"
+          "item": "https://gofully.app/faq"
         }
       ]
     },

@@ -14,12 +14,12 @@ export const metadata: Metadata = {
   title: "Save a Full Webpage as PDF in Chrome",
   description:
     "Learn 3 ways to save an entire scrolling webpage as a clean, paginated PDF in Chrome — print dialog, DevTools, and one-click extension methods compared.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-save-webpage-as-pdf" },
+  alternates: { canonical: "https://gofully.app/guides/how-to-save-webpage-as-pdf" },
   openGraph: { images: ["/og-image.png"],
     title: "How to Save a Full Webpage as PDF in Chrome (2026)",
     description:
       "Stop getting cut-off PDFs. Capture the entire page — including lazy-loaded content — and export a properly paginated PDF.",
-    url: "https://gofully-extension.vercel.app/guides/how-to-save-webpage-as-pdf",
+    url: "https://gofully.app/guides/how-to-save-webpage-as-pdf",
     siteName: "GoFully",
   },
 };
@@ -27,26 +27,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "@id": "https://gofully-extension.vercel.app/guides/how-to-save-webpage-as-pdf#article",
-  url: "https://gofully-extension.vercel.app/guides/how-to-save-webpage-as-pdf",
+  "@id": "https://gofully.app/guides/how-to-save-webpage-as-pdf#article",
+  url: "https://gofully.app/guides/how-to-save-webpage-as-pdf",
   headline: "How to Save a Full Webpage as PDF in Chrome",
   description:
     "Three methods to export entire webpages as clean, paginated PDFs without cutting off content or repeating headers.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-08",
   dateModified: "2026-09-20",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

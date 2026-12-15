@@ -11,7 +11,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 import { USE_CASES, type UseCase } from "./data";
 import s from "@/components/features/features.module.css";
 
-const SITE = "https://gofully-extension.vercel.app";
+const SITE = "https://gofully.app";
 
 export function useCaseMetadata(u: UseCase): Metadata {
   const url = `${SITE}/use-cases/${u.slug}`;

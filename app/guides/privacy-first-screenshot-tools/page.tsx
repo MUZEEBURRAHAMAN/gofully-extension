@@ -14,12 +14,12 @@ export const metadata: Metadata = {
   title: "Privacy-First Screenshot Tools (2026)",
   description:
     "Most screenshot extensions upload your images to external servers. Learn why offline-first tools protect your data — and which Chrome extensions actually keep everything local.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/privacy-first-screenshot-tools" },
+  alternates: { canonical: "https://gofully.app/guides/privacy-first-screenshot-tools" },
   openGraph: { images: ["/og-image.png"],
     title: "Privacy-First Screenshot Tools: Why Offline Capture Matters",
     description:
       "Your screenshots contain passwords, API keys, internal dashboards, and customer data. Here's why the tool you use to capture them matters.",
-    url: "https://gofully-extension.vercel.app/guides/privacy-first-screenshot-tools",
+    url: "https://gofully.app/guides/privacy-first-screenshot-tools",
     siteName: "GoFully",
   },
 };
@@ -33,7 +33,7 @@ const articleJsonLd = {
   publisher: { "@type": "Organization", name: "GoFully" },
   datePublished: "2026-09-15",
   dateModified: "2026-09-15",
-  url: "https://gofully-extension.vercel.app/guides/privacy-first-screenshot-tools",
+  url: "https://gofully.app/guides/privacy-first-screenshot-tools",
 };
 
 export default function PrivacyFirstScreenshotToolsGuide() {

@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: "Custom Keyboard Shortcuts for Screen Capture",
   description:
     "Learn how to trigger full-page scrolling capture, visible area snapshots, or selected region capture with hotkeys in Chrome using GoFully.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/custom-keyboard-shortcuts-for-screen-capture" },
+  alternates: { canonical: "https://gofully.app/guides/custom-keyboard-shortcuts-for-screen-capture" },
   openGraph: { images: ["/og-image.png"],
     title: "How to Set Custom Keyboard Shortcuts for Fast Screen Capture — GoFully",
     description:
       "A complete guide to custom shortcut keybindings for browser screen capture and local OCR in GoFully.",
-    url: "https://gofully-extension.vercel.app/guides/custom-keyboard-shortcuts-for-screen-capture",
+    url: "https://gofully.app/guides/custom-keyboard-shortcuts-for-screen-capture",
     siteName: "GoFully",
   },
 };
@@ -24,26 +24,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "@id": "https://gofully-extension.vercel.app/guides/custom-keyboard-shortcuts-for-screen-capture#article",
-  url: "https://gofully-extension.vercel.app/guides/custom-keyboard-shortcuts-for-screen-capture",
+  "@id": "https://gofully.app/guides/custom-keyboard-shortcuts-for-screen-capture#article",
+  url: "https://gofully.app/guides/custom-keyboard-shortcuts-for-screen-capture",
   headline: "How to Set Custom Keyboard Shortcuts for Fast Screen Capture",
   description:
     "Learn how to configure custom hotkeys for full page screenshots, region selection, and instant OCR text extraction without clicking extension icons.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-11",
   dateModified: "2026-09-20",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: "Screenshot Tool for Developers and QA",
   description:
     "Why GoFully fits developer and QA bug-report workflows: full-page capture for long dashboards, one-click redaction for secrets, OCR for error text, and PDF export straight into your ticket.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/screenshot-tool-for-developers-and-qa" },
+  alternates: { canonical: "https://gofully.app/guides/screenshot-tool-for-developers-and-qa" },
   openGraph: { images: ["/og-image.png"],
     title: "Best Screenshot Tool for Developers & QA Teams (2026)",
     description:
       "Full-page capture, redaction, local OCR, and PDF export built for bug reports and QA tickets — free, on-device, no account.",
-    url: "https://gofully-extension.vercel.app/guides/screenshot-tool-for-developers-and-qa",
+    url: "https://gofully.app/guides/screenshot-tool-for-developers-and-qa",
     siteName: "GoFully",
   },
 };
@@ -24,26 +24,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "@id": "https://gofully-extension.vercel.app/guides/screenshot-tool-for-developers-and-qa#article",
-  url: "https://gofully-extension.vercel.app/guides/screenshot-tool-for-developers-and-qa",
+  "@id": "https://gofully.app/guides/screenshot-tool-for-developers-and-qa#article",
+  url: "https://gofully.app/guides/screenshot-tool-for-developers-and-qa",
   headline: "The Screenshot Workflow Built for Developers & QA",
   description:
     "Why GoFully fits developer and QA bug-report workflows: full-page capture for long dashboards, one-click redaction for secrets, OCR for error text, and PDF export straight into your ticket.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-08",
   dateModified: "2026-09-08",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

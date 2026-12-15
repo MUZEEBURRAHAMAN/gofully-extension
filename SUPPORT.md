@@ -8,9 +8,9 @@ Thank you for using GoFully! We want you to have the best experience capturing, 
 
 Before asking a question or filing a bug, check out our comprehensive guides and FAQs:
 
-- **Documentation & Tutorials**: [https://gofully-extension.vercel.app/guides](https://gofully-extension.vercel.app/guides)
-- **Frequently Asked Questions**: [https://gofully-extension.vercel.app/faq](https://gofully-extension.vercel.app/faq)
-- **Release Roadmap**: [https://gofully-extension.vercel.app/roadmap](https://gofully-extension.vercel.app/roadmap)
+- **Documentation & Tutorials**: [https://gofully.app/guides](https://gofully.app/guides)
+- **Frequently Asked Questions**: [https://gofully.app/faq](https://gofully.app/faq)
+- **Release Roadmap**: [https://gofully.app/roadmap](https://gofully.app/roadmap)
 
 ---
 

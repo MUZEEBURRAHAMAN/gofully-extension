@@ -160,7 +160,7 @@ Voice-over (VO) is written to be spoken at about 150 words a minute. On-screen t
 **VO.**
 "Eleven minutes. One extension. And none of it left her computer: no account, no uploads, nothing sent anywhere. GoFully. Add it to Chrome. It's free."
 
-**OST.** "No account. No uploads. Free." Then end card: "GoFully, Add to Chrome" and the address `gofully-extension.vercel.app`.
+**OST.** "No account. No uploads. Free." Then end card: "GoFully, Add to Chrome" and the address `gofully.app`.
 
 **Sound.** Music resolves on the last line. A single soft chime on the end card.
 
@@ -258,7 +258,7 @@ Features deliberately shown only in passing, or left out, to keep the story clea
 > 2:48 Free, private, on your device
 >
 > Add GoFully to Chrome: https://chromewebstore.google.com/detail/gofully-full-page-screens/akfbmhmdlbmljklgajkgoekobofhhofc
-> Website: https://gofully-extension.vercel.app
+> Website: https://gofully.app
 
 ---
 

@@ -21,12 +21,12 @@ Productivity
 English
 
 ## Website
-https://gofully-extension.vercel.app/
+https://gofully.app/
 
 ## Support & Privacy URL
-- **Website**: https://gofully-extension.vercel.app/
-- **Support**: https://gofully-extension.vercel.app/support
-- **Privacy Policy**: https://gofully-extension.vercel.app/privacy
+- **Website**: https://gofully.app/
+- **Support**: https://gofully.app/support
+- **Privacy Policy**: https://gofully.app/privacy
 - **Repository**: https://github.com/MUZEEBURRAHAMAN/gofully-extension
 
 (Note: this previously listed a "Help Center" at `/help.html` and a Privacy

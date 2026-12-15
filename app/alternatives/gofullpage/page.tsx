@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: "GoFully vs GoFullPage (2026)",
   description:
     "Looking for a GoFullPage alternative? Compare GoFully vs GoFullPage: capture modes, local OCR, annotation, redaction, and export formats — all free, no account, no premium paywall.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/alternatives/gofullpage" },
+  alternates: { canonical: "https://gofully.app/alternatives/gofullpage" },
   openGraph: { images: ["/og-image.png"],
     title: "GoFully vs GoFullPage — Free Full Page Screenshot Comparison",
     description:
       "A feature-by-feature look at GoFully and GoFullPage for full page screenshots, OCR, annotation, and export.",
-    url: "https://gofully-extension.vercel.app/alternatives/gofullpage",
+    url: "https://gofully.app/alternatives/gofullpage",
     siteName: "GoFully",
   },
 };
@@ -23,26 +23,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "@id": "https://gofully-extension.vercel.app/alternatives/gofullpage#article",
-  url: "https://gofully-extension.vercel.app/alternatives/gofullpage",
+  "@id": "https://gofully.app/alternatives/gofullpage#article",
+  url: "https://gofully.app/alternatives/gofullpage",
   headline: "GoFully vs GoFullPage — Free Full Page Screenshot Comparison",
   description:
     "A feature-by-feature comparison of GoFully and GoFullPage for full page screenshots, OCR, annotation, and export.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-07",
   dateModified: "2026-09-20",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

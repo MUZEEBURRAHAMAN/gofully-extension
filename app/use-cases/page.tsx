@@ -13,11 +13,11 @@ export const metadata: Metadata = {
   title: "Use Cases for Teams",
   description:
     "How teams use GoFully: bug reports for developers and QA, spacing checks for designers, redacted answers for support, demos for product and marketing, lessons for teachers.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/use-cases" },
+  alternates: { canonical: "https://gofully.app/use-cases" },
   openGraph: { images: ["/og-image.png"],
     title: "GoFully use cases",
     description: "Screenshots, screen recording and editing for the way your team works. Free, on your device.",
-    url: "https://gofully-extension.vercel.app/use-cases",
+    url: "https://gofully.app/use-cases",
     siteName: "GoFully",
   },
 };

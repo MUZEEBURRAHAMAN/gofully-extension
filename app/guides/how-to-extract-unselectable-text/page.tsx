@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: "Copy Unselectable Text From Any Webpage",
   description:
     "Extract unselectable text from images, video frames, charts, or copy-protected websites in Chrome using 100% on-device WebAssembly OCR. Zero cloud uploads.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-extract-unselectable-text" },
+  alternates: { canonical: "https://gofully.app/guides/how-to-extract-unselectable-text" },
   openGraph: { images: ["/og-image.png"],
     title: "How to Extract & Copy Unselectable Text from Any Webpage (2026)",
     description:
       "A complete guide to extracting text from images, videos, canvas charts, and copy-protected web pages using local in-browser OCR.",
-    url: "https://gofully-extension.vercel.app/guides/how-to-extract-unselectable-text",
+    url: "https://gofully.app/guides/how-to-extract-unselectable-text",
     siteName: "GoFully",
   },
 };
@@ -24,26 +24,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "@id": "https://gofully-extension.vercel.app/guides/how-to-extract-unselectable-text#article",
-  url: "https://gofully-extension.vercel.app/guides/how-to-extract-unselectable-text",
+  "@id": "https://gofully.app/guides/how-to-extract-unselectable-text#article",
+  url: "https://gofully.app/guides/how-to-extract-unselectable-text",
   headline: "How to Extract and Copy Unselectable Text from Any Webpage or Image",
   description:
     "Step-by-step instructions for extracting text from images, charts, videos, and locked web pages locally using in-browser WebAssembly OCR.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-08",
   dateModified: "2026-09-20",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

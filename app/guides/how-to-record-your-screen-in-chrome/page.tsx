@@ -8,7 +8,7 @@ import { RelatedGuides } from "@/components/related-guides";
 import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
 
-const URL = "https://gofully-extension.vercel.app/guides/how-to-record-your-screen-in-chrome";
+const URL = "https://gofully.app/guides/how-to-record-your-screen-in-chrome";
 
 export const metadata: Metadata = {
   title: "How to Record Your Screen in Chrome",
@@ -24,11 +24,11 @@ const articleJsonLd = {
   url: URL,
   headline: "How to Record Your Screen in Chrome (With Your Camera and Sound)",
   description: "Record a tab, a window or your whole screen in Chrome with GoFully, add your camera and microphone, then edit and export an MP4. Free, no watermark, no account, nothing uploaded.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-12-01",
   dateModified: "2026-12-01",
-  author: { "@type": "Organization", name: "GoFully", url: "https://gofully-extension.vercel.app/" },
-  publisher: { "@type": "Organization", name: "GoFully", url: "https://gofully-extension.vercel.app/", logo: { "@type": "ImageObject", url: "https://gofully-extension.vercel.app/logo.png" } },
+  author: { "@type": "Organization", name: "GoFully", url: "https://gofully.app/" },
+  publisher: { "@type": "Organization", name: "GoFully", url: "https://gofully.app/", logo: { "@type": "ImageObject", url: "https://gofully.app/logo.png" } },
 };
 
 export default function RecordYourScreenGuidePage() {

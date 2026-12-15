@@ -7,7 +7,7 @@ import { execFileSync } from "child_process";
 // Each URL's date is the last commit that touched its page; when git history isn't available the
 // date is left out rather than guessed (search engines ignore lastmod they can't trust).
 
-const BASE = "https://gofully-extension.vercel.app";
+const BASE = "https://gofully.app";
 const APP = join(/* turbopackIgnore: true */ process.cwd(), "app");
 const HIDDEN = new Set(["/uninstall-feedback"]);
 

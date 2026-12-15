@@ -13,9 +13,9 @@ Upload `gofully-v1.3.0.zip`.
 
 ## Properties
 - Category: **Productivity**
-- Privacy policy: `https://gofully-extension.vercel.app/privacy`
-- Website: `https://gofully-extension.vercel.app`
-- Support contact: `https://gofully-extension.vercel.app/support`
+- Privacy policy: `https://gofully.app/privacy`
+- Website: `https://gofully.app`
+- Support contact: `https://gofully.app/support`
 - Mature content: No
 
 ## Store listing (English)

@@ -9,7 +9,7 @@ import { DEMOS } from "@/components/landing/demo-data";
 import { serializeJsonLd } from "@/components/json-ld";
 import s from "@/components/landing/landing.module.css";
 
-const URL = "https://gofully-extension.vercel.app/demo";
+const URL = "https://gofully.app/demo";
 const DESC = "Click through GoFully before you install it: screen recording, full page capture, redaction, measuring, text capture and more, played on a real page by the real extension.";
 
 export const metadata: Metadata = {
@@ -26,8 +26,8 @@ const jsonLd = {
   url: URL,
   name: "Interact with GoFully",
   description: DESC,
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
-  about: { "@id": "https://gofully-extension.vercel.app/#software" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
+  about: { "@id": "https://gofully.app/#software" },
 };
 
 export default function DemoPage() {

@@ -4,7 +4,7 @@ Tagline everywhere: **The screenshot studio that stays on your device.**
 
 Links to use:
 - Chrome Web Store: https://chromewebstore.google.com/detail/akfbmhmdlbmljklgajkgoekobofhhofc
-- Website: https://gofully-extension.vercel.app
+- Website: https://gofully.app
 - Source (MIT): https://github.com/MUZEEBURRAHAMAN/gofully-extension
 
 Media to attach (all in `store-listing/`):
@@ -67,19 +67,19 @@ Feedback welcome, I read every reply.
 Before you send a screenshot, check the corner for a customer email.
 
 Or let GoFully cover emails, card numbers and API keys on the live page before you capture. Free, on your device.
-https://gofully-extension.vercel.app
+https://gofully.app
 
 **Measure** (attach `03-measure.png`)
 Hover any element for its size and padding. Click two for the gap between them. Pick any color as hex.
 
 Measure is built into GoFully, free, works on any site.
-https://gofully-extension.vercel.app
+https://gofully.app
 
 **Delay** (attach `04-menus.png`)
 How do you screenshot a dropdown that closes when you click away?
 
 GoFully: set a 5 second delay, open the menu, done.
-https://gofully-extension.vercel.app
+https://gofully.app
 
 **Privacy angle**
 Most screenshot extensions upload your captures to their servers.
@@ -190,7 +190,7 @@ Chrome Web Store: https://chromewebstore.google.com/detail/akfbmhmdlbmljklgajkgo
 ### Short version (for a reshare or a company page)
 
 GoFully 1.1.3 is live: the screenshot studio that stays on your device. Capture any part of a page, hide private details before you capture, measure spacing and colors, and share. Free, no account, open source.
-https://gofully-extension.vercel.app
+https://gofully.app
 
 ---
 
@@ -308,5 +308,5 @@ GoFully is a free Chrome extension for screenshots that never leave your compute
 1:23 Free, no account, no uploads
 
 Chrome Web Store: https://chromewebstore.google.com/detail/akfbmhmdlbmljklgajkgoekobofhhofc
-Website: https://gofully-extension.vercel.app
+Website: https://gofully.app
 Source: https://github.com/MUZEEBURRAHAMAN/gofully-extension

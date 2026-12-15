@@ -10,11 +10,11 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "Step-by-Step Guides From Screenshots",
   description: "Turn several GoFully captures into one how-to document. Add captions, reorder steps and export a PDF or a Markdown ZIP, all on your device.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-make-a-step-by-step-guide-from-screenshots" },
+  alternates: { canonical: "https://gofully.app/guides/how-to-make-a-step-by-step-guide-from-screenshots" },
   openGraph: { images: ["/og-image.png"],
     title: "How to Build a Step-by-Step Guide from Screenshots (PDF or Markdown) \u2014 GoFully",
     description: "Turn several GoFully captures into one how-to document. Add captions, reorder steps and export a PDF or a Markdown ZIP, all on your device.",
-    url: "https://gofully-extension.vercel.app/guides/how-to-make-a-step-by-step-guide-from-screenshots",
+    url: "https://gofully.app/guides/how-to-make-a-step-by-step-guide-from-screenshots",
     siteName: "GoFully",
   },
 };
@@ -22,19 +22,19 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "@id": "https://gofully-extension.vercel.app/guides/how-to-make-a-step-by-step-guide-from-screenshots#article",
-  url: "https://gofully-extension.vercel.app/guides/how-to-make-a-step-by-step-guide-from-screenshots",
+  "@id": "https://gofully.app/guides/how-to-make-a-step-by-step-guide-from-screenshots#article",
+  url: "https://gofully.app/guides/how-to-make-a-step-by-step-guide-from-screenshots",
   headline: "How to Build a Step-by-Step Guide from Screenshots (PDF or Markdown)",
   description: "Turn several GoFully captures into one how-to document. Add captions, reorder steps and export a PDF or a Markdown ZIP, all on your device.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-10-18",
   dateModified: "2026-10-18",
-  author: { "@type": "Organization", name: "GoFully", url: "https://gofully-extension.vercel.app/" },
+  author: { "@type": "Organization", name: "GoFully", url: "https://gofully.app/" },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
-    logo: { "@type": "ImageObject", url: "https://gofully-extension.vercel.app/logo.png" },
+    url: "https://gofully.app/",
+    logo: { "@type": "ImageObject", url: "https://gofully.app/logo.png" },
   },
 };
 

@@ -17,7 +17,7 @@ By participating in this project, you agree to abide by our [Code of Conduct](CO
 This repository contains both the Chrome extension (Manifest V3) and the official documentation/landing page:
 
 - `src/` — Chrome Extension source code (content scripts, service worker, editor UI, OCR workers, capture engine).
-- `app/` — Next.js documentation and landing page (`https://gofully-extension.vercel.app/`).
+- `app/` — Next.js documentation and landing page (`https://gofully.app/`).
 - `public/` — Static assets, icons, manifest template, and metadata.
 - `tests/` — Playwright end-to-end and security tests.
 - `build.mjs` — Extension bundler and packaging script.
@@ -130,4 +130,4 @@ Add a test with every change. For anything that touches page content, messages b
 
 Have questions or need help?
 - Open a discussion or question in the [GitHub Issues](https://github.com/MUZEEBURRAHAMAN/gofully-extension/issues).
-- Check the official guides on our [Documentation Site](https://gofully-extension.vercel.app/guides).
+- Check the official guides on our [Documentation Site](https://gofully.app/guides).

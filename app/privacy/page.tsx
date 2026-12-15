@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "GoFully does not collect, track, or transmit any user data. All screenshot capture, annotation, and OCR runs 100% locally on your machine.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/privacy" },
+  alternates: { canonical: "https://gofully.app/privacy" },
   openGraph: { images: ["/og-image.png"],
     title: "Privacy Policy — GoFully Screenshot Extension",
     description: "100% private and on-device. No telemetry, no tracking, no cloud servers.",
-    url: "https://gofully-extension.vercel.app/privacy",
+    url: "https://gofully.app/privacy",
     siteName: "GoFully",
   },
 };
@@ -195,7 +195,7 @@ export default function PrivacyPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center" style={{ gap: 6 }}>
                   <span className="gf-heading-font font-semibold">Support Desk</span>
                   <a href="/support" style={{ fontSize: 13, fontWeight: 600, color: "var(--gf-color-accent)" }}>
-                    gofully-extension.vercel.app/support
+                    gofully.app/support
                   </a>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center" style={{ gap: 6 }}>

@@ -7,12 +7,12 @@ One source for every directory form. Copy the variant that fits the field's limi
 | Field | Value |
 |---|---|
 | Product URL (use this one) | https://chromewebstore.google.com/detail/akfbmhmdlbmljklgajkgoekobofhhofc?utm_source=`<platform-slug>` |
-| Website | https://gofully-extension.vercel.app |
+| Website | https://gofully.app |
 | Source code | https://github.com/MUZEEBURRAHAMAN/gofully-extension |
-| Privacy policy | https://gofully-extension.vercel.app/privacy |
-| Changelog | https://gofully-extension.vercel.app/roadmap |
+| Privacy policy | https://gofully.app/privacy |
+| Changelog | https://gofully.app/roadmap |
 | Product Hunt | https://www.producthunt.com/products/gofully |
-| Support | https://gofully-extension.vercel.app/support |
+| Support | https://gofully.app/support |
 
 `<platform-slug>` is the platform's name in lowercase with no spaces (`betalist`, `uneed`, `devhunt`…), so the Web Store dashboard shows which directory sent each install.
 

@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   title: "Product Roadmap & Changelog",
   description:
     "Explore the development roadmap and release history of GoFully: upcoming features, full-page scrolling engine enhancements, on-device OCR, and export additions.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/roadmap" },
+  alternates: { canonical: "https://gofully.app/roadmap" },
   openGraph: { images: ["/og-image.png"],
     title: "Product Roadmap & Changelog",
     description: "Follow what's shipping next and the full development journey of GoFully.",
-    url: "https://gofully-extension.vercel.app/roadmap",
+    url: "https://gofully.app/roadmap",
     siteName: "GoFully",
   },
   twitter: { images: ["/og-image.png"],

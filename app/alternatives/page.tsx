@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   title: "Chrome Screenshot & Recorder Alternatives (2026)",
   description:
     "Compare GoFully with GoFullPage, Awesome Screenshot, FireShot, Nimbus, Loom and Screencastify: screenshots, screen recording and editing, free and on your device.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/alternatives" },
+  alternates: { canonical: "https://gofully.app/alternatives" },
   openGraph: { images: ["/og-image.png"],
     title: "Best Chrome Screenshot & Screen Recorder Alternatives (2026) — GoFully",
     description:
       "A feature-by-feature comparison of screenshot and screen recording tools: GoFully vs GoFullPage, Awesome Screenshot, FireShot, Nimbus, Loom and Screencastify.",
-    url: "https://gofully-extension.vercel.app/alternatives",
+    url: "https://gofully.app/alternatives",
     siteName: "GoFully",
   },
 };
@@ -104,18 +104,18 @@ function Check({ text, invert = false }: { text: string; invert?: boolean }) {
 const webPageJsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://gofully-extension.vercel.app/alternatives#collection",
-  url: "https://gofully-extension.vercel.app/alternatives",
+  "@id": "https://gofully.app/alternatives#collection",
+  url: "https://gofully.app/alternatives",
   name: "Best Chrome Screenshot & Screen Recorder Alternatives (2026)",
   description: "Compare GoFully vs GoFullPage, Awesome Screenshot, FireShot, Nimbus, Loom and Screencastify.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   dateModified: "2026-12-01",
   mainEntity: {
     "@type": "ItemList",
     itemListElement: ALTERNATIVES.map((alt, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `https://gofully-extension.vercel.app/alternatives/${alt.slug}`,
+      url: `https://gofully.app/alternatives/${alt.slug}`,
       name: `GoFully vs ${alt.name}`,
     })),
   },

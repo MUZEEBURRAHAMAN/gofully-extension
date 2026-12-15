@@ -13,7 +13,7 @@ export function Breadcrumbs({
   items: BreadcrumbItem[];
   className?: string;
 }) {
-  const siteUrl = "https://gofully-extension.vercel.app";
+  const siteUrl = "https://gofully.app";
 
   const allItems = [
     { label: "Home", href: "/" },

@@ -7,11 +7,11 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "Terms of service and usage conditions for the GoFully Chrome Extension.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/terms" },
+  alternates: { canonical: "https://gofully.app/terms" },
   openGraph: { images: ["/og-image.png"],
     title: "Terms of Service — GoFully",
     description: "Terms of service and usage conditions for GoFully.",
-    url: "https://gofully-extension.vercel.app/terms",
+    url: "https://gofully.app/terms",
     siteName: "GoFully",
   },
 };
@@ -74,7 +74,7 @@ export default function TermsPage() {
               <h2 className="gf-legal-h">Agreement to Terms</h2>
               <p className="gf-p mt-3">
                 These Terms of Service (&ldquo;Terms&rdquo;, &ldquo;Agreement&rdquo;) constitute a legally binding contract between you (&ldquo;User&rdquo;, &ldquo;you&rdquo;, or &ldquo;your&rdquo;) and GoFully (&ldquo;GoFully&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) governing your installation, access, and use of the GoFully Chrome browser extension, website (
-                <a href="https://gofully-extension.vercel.app" style={{ color: "var(--gf-color-accent)", textDecoration: "underline" }}>https://gofully-extension.vercel.app</a>
+                <a href="https://gofully.app" style={{ color: "var(--gf-color-accent)", textDecoration: "underline" }}>https://gofully.app</a>
                 ), and associated software products (collectively, the &ldquo;Software&rdquo; or &ldquo;Service&rdquo;).
               </p>
               <p className="gf-p mt-3">

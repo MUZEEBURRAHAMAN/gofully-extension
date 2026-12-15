@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: "Security and Permissions",
   description:
     "Learn how GoFully protects your privacy: 100% on-device WebAssembly OCR, zero cloud uploads, minimal Chrome permissions, and no user tracking.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/security" },
+  alternates: { canonical: "https://gofully.app/security" },
   openGraph: { images: ["/og-image.png"],
     title: "Security & Permissions Architecture — GoFully",
     description:
       "GoFully runs 100% on-device. Zero telemetry, no cloud uploads, and transparent browser permissions.",
-    url: "https://gofully-extension.vercel.app/security",
+    url: "https://gofully.app/security",
     siteName: "GoFully",
   },
   twitter: { images: ["/og-image.png"],

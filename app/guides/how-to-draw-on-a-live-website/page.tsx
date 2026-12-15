@@ -10,11 +10,11 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "Draw on a Live Website and Capture It",
   description: "Use GoFully's Draw on Page to sketch arrows, highlight text and add sticky notes right on a live website, then capture the visible area or the full page with your marks in place.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-draw-on-a-live-website" },
+  alternates: { canonical: "https://gofully.app/guides/how-to-draw-on-a-live-website" },
   openGraph: { images: ["/og-image.png"],
     title: "How to Draw on Any Live Website and Capture It with Your Marks \u2014 GoFully",
     description: "Use GoFully's Draw on Page to sketch arrows, highlight text and add sticky notes right on a live website, then capture the visible area or the full page with your marks in place.",
-    url: "https://gofully-extension.vercel.app/guides/how-to-draw-on-a-live-website",
+    url: "https://gofully.app/guides/how-to-draw-on-a-live-website",
     siteName: "GoFully",
   },
 };
@@ -22,19 +22,19 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "@id": "https://gofully-extension.vercel.app/guides/how-to-draw-on-a-live-website#article",
-  url: "https://gofully-extension.vercel.app/guides/how-to-draw-on-a-live-website",
+  "@id": "https://gofully.app/guides/how-to-draw-on-a-live-website#article",
+  url: "https://gofully.app/guides/how-to-draw-on-a-live-website",
   headline: "How to Draw on Any Live Website and Capture It with Your Marks",
   description: "Use GoFully's Draw on Page to sketch arrows, highlight text and add sticky notes right on a live website, then capture the visible area or the full page with your marks in place.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-10-18",
   dateModified: "2026-10-18",
-  author: { "@type": "Organization", name: "GoFully", url: "https://gofully-extension.vercel.app/" },
+  author: { "@type": "Organization", name: "GoFully", url: "https://gofully.app/" },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
-    logo: { "@type": "ImageObject", url: "https://gofully-extension.vercel.app/logo.png" },
+    url: "https://gofully.app/",
+    logo: { "@type": "ImageObject", url: "https://gofully.app/logo.png" },
   },
 };
 

@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: "Use the Highlighter Tool in Screenshots",
   description:
     "Learn how GoFully's smart highlighter tool with semi-transparent blending and straight-line snapping lets you emphasize key UI elements cleanly without obscuring text.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-use-highlighter-tool-in-screenshots" },
+  alternates: { canonical: "https://gofully.app/guides/how-to-use-highlighter-tool-in-screenshots" },
   openGraph: { images: ["/og-image.png"],
     title: "How to Use the Highlighter Tool in Screenshots Without Obscuring Text — GoFully",
     description:
       "A technical walkthrough of GoFully v1.1.2 highlighter tool. CleanShot-grade text emphasis with multiply-blend canvas rendering.",
-    url: "https://gofully-extension.vercel.app/guides/how-to-use-highlighter-tool-in-screenshots",
+    url: "https://gofully.app/guides/how-to-use-highlighter-tool-in-screenshots",
     siteName: "GoFully",
   },
 };
@@ -24,26 +24,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "@id": "https://gofully-extension.vercel.app/guides/how-to-use-highlighter-tool-in-screenshots#article",
-  url: "https://gofully-extension.vercel.app/guides/how-to-use-highlighter-tool-in-screenshots",
+  "@id": "https://gofully.app/guides/how-to-use-highlighter-tool-in-screenshots#article",
+  url: "https://gofully.app/guides/how-to-use-highlighter-tool-in-screenshots",
   headline: "How to Use the Highlighter Tool in Screenshots Without Obscuring Text",
   description:
     "A guide to GoFully's annotation highlighter: semi-transparent multiply-blending, straight-line snapping, and crisp contrast for documentation.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-11",
   dateModified: "2026-09-20",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

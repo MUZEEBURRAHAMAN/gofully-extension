@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: "Screenshot & Screen Recording Guides",
   description:
     "Step-by-step guides on full-page screenshots and screen recording in Chrome: product demos with auto zoom, on-device OCR, and privacy redaction.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides" },
+  alternates: { canonical: "https://gofully.app/guides" },
   openGraph: { images: ["/og-image.png"],
     title: "Screenshot & Screen Recording Guides — GoFully",
     description:
       "Step-by-step tutorials on capturing entire webpages, recording your screen, blurring sensitive information, and extracting text from images locally.",
-    url: "https://gofully-extension.vercel.app/guides",
+    url: "https://gofully.app/guides",
     siteName: "GoFully",
   },
 };
@@ -190,18 +190,18 @@ const GUIDES: GuideItem[] = [
 const webPageJsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://gofully-extension.vercel.app/guides#collection",
-  url: "https://gofully-extension.vercel.app/guides",
+  "@id": "https://gofully.app/guides#collection",
+  url: "https://gofully.app/guides",
   name: "Browser Capture & Screenshot Guides",
   description: "Tutorials on full page screenshots, local OCR, and privacy redaction.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   dateModified: "2026-09-11",
   mainEntity: {
     "@type": "ItemList",
     itemListElement: GUIDES.map((g, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `https://gofully-extension.vercel.app/guides/${g.slug}`,
+      url: `https://gofully.app/guides/${g.slug}`,
       name: g.title,
     })),
   },

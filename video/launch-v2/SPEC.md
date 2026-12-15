@@ -11,7 +11,7 @@ MUSIC:   "Ambient Cinematic" by leberch (Pixabay Content License). Beatless: per
          or pulse. It lifts gently from 46 s under the end card. No beat grid, no beat-locked effects.
 SOURCES: old extension UI = gofully-v1.1.2.zip rendered by scripts/launch-video/ui-pages.mjs;
          new extension UI = today's dist/ by the same script; old website = commit 8ebf73e rebuilt
-         locally, new website = gofully-extension.vercel.app, both by scripts/launch-video/site-shots.mjs;
+         locally, new website = gofully.app, both by scripts/launch-video/site-shots.mjs;
          design system = dist/ds tokens.css and components.css (transitions stripped for the film).
 LOOK:    old world: neutral grey #F1F1F2, plain Inter, no accent. New world: navy #014073 type column,
          canvas #FAF9F7 stage, sky #6AB0FF only on the selection, the accent word and the mark.

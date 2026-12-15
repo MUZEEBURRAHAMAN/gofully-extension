@@ -12,7 +12,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 import { FEATURES, type Feature } from "./data";
 import s from "./features.module.css";
 
-const SITE = "https://gofully-extension.vercel.app";
+const SITE = "https://gofully.app";
 
 export function featureMetadata(f: Feature): Metadata {
   const url = `${SITE}/features/${f.slug}`;

@@ -240,9 +240,9 @@ A: Yes. QR codes and common barcodes in a capture are read on your device. Only 
 🔗 LINKS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Official Website: https://gofully-extension.vercel.app
-Support: https://gofully-extension.vercel.app/support
-Privacy Policy: https://gofully-extension.vercel.app/privacy
+Official Website: https://gofully.app
+Support: https://gofully.app/support
+Privacy Policy: https://gofully.app/privacy
 Source code: https://github.com/MUZEEBURRAHAMAN/gofully-extension
 ```
 
@@ -260,9 +260,9 @@ English
 - Promo video: upload store-listing/video/gofully-launch.mp4 to YouTube, then paste its link here
 
 ### Additional fields
-- Official URL: https://gofully-extension.vercel.app
-- Homepage URL: https://gofully-extension.vercel.app
-- Support URL: https://gofully-extension.vercel.app/support
+- Official URL: https://gofully.app
+- Homepage URL: https://gofully.app
+- Support URL: https://gofully.app/support
 - Mature content: No
 
 ## 3. Privacy practices tab
@@ -313,7 +313,7 @@ Tick all three certifications:
 - I do not use or transfer user data to determine creditworthiness or for lending purposes
 
 ### Privacy policy URL
-https://gofully-extension.vercel.app/privacy
+https://gofully.app/privacy
 
 ## 4. Distribution tab
 - Payments: Free of charge

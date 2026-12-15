@@ -1,6 +1,6 @@
 # GoFully website: SEO, AEO and GEO audit
 
-Site: https://gofully-extension.vercel.app · Audited 15 Nov 2026 · Goal: more Chrome Web Store installs
+Site: https://gofully.app · Audited 15 Nov 2026 · Goal: more Chrome Web Store installs
 
 ## Summary
 

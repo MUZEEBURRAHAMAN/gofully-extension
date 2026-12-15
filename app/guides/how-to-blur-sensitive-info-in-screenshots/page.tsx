@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   title: "Blur or Redact Info in Screenshots",
   description:
     "Learn how to properly blur, pixelate, or redact passwords, API keys, and customer data in screenshots before sharing. Avoid reversible highlighter mistakes.",
-  alternates: { canonical: "https://gofully-extension.vercel.app/guides/how-to-blur-sensitive-info-in-screenshots" },
+  alternates: { canonical: "https://gofully.app/guides/how-to-blur-sensitive-info-in-screenshots" },
   openGraph: { images: ["/og-image.png"],
     title: "How to Blur Text & Redact Sensitive Info in Screenshots (2026)",
     description:
       "A complete guide to masking confidential data in screenshots using blur, mosaic pixelation, and solid blackouts on Mac, Windows, and Chrome.",
-    url: "https://gofully-extension.vercel.app/guides/how-to-blur-sensitive-info-in-screenshots",
+    url: "https://gofully.app/guides/how-to-blur-sensitive-info-in-screenshots",
     siteName: "GoFully",
   },
 };
@@ -24,26 +24,26 @@ export const metadata: Metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "@id": "https://gofully-extension.vercel.app/guides/how-to-blur-sensitive-info-in-screenshots#article",
-  url: "https://gofully-extension.vercel.app/guides/how-to-blur-sensitive-info-in-screenshots",
+  "@id": "https://gofully.app/guides/how-to-blur-sensitive-info-in-screenshots#article",
+  url: "https://gofully.app/guides/how-to-blur-sensitive-info-in-screenshots",
   headline: "How to Blur or Redact Sensitive Information in Screenshots",
   description:
     "A complete technical guide to masking confidential data in screenshots using blur, mosaic pixelation, and solid blackouts on Mac, Windows, and Chrome.",
-  isPartOf: { "@id": "https://gofully-extension.vercel.app/#website" },
+  isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-08",
   dateModified: "2026-09-20",
   author: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
   },
   publisher: {
     "@type": "Organization",
     name: "GoFully",
-    url: "https://gofully-extension.vercel.app/",
+    url: "https://gofully.app/",
     logo: {
       "@type": "ImageObject",
-      url: "https://gofully-extension.vercel.app/logo.png",
+      url: "https://gofully.app/logo.png",
     },
   },
 };

@@ -36,8 +36,8 @@ Paste the whole of **`store-listing/v1.3.0/description.txt`** (15,953 of 16,000 
 - Promo video (optional): upload `store-listing/video/gofully-launch-v2.mp4` to YouTube and paste its link.
 
 ### Additional fields
-- Official URL / Homepage: `https://gofully-extension.vercel.app`
-- Support URL: `https://gofully-extension.vercel.app/support`
+- Official URL / Homepage: `https://gofully.app`
+- Support URL: `https://gofully.app/support`
 
 ## 3. Privacy practices tab
 
@@ -88,7 +88,7 @@ Tick all three certifications:
 - I do not use or transfer user data to determine creditworthiness or for lending purposes
 
 ### Privacy policy URL
-`https://gofully-extension.vercel.app/privacy` (updated to version 2.6 with a section on recordings; deploy the website first so the live page shows it).
+`https://gofully.app/privacy` (updated to version 2.6 with a section on recordings; deploy the website first so the live page shows it).
 
 ## 4. Distribution tab
 - Payments: Free of charge

@@ -1,7 +1,7 @@
 # GoFully — End-to-End Manual Testing & Edge Case Matrix
 
 > **Product Version**: `v1.1.2` (shipped — see `/roadmap` for the `v1.2.0` preview specifications)  
-> **Target Platforms**: Google Chrome / Chromium (macOS, Windows, Linux) & Live Marketing Site (`https://gofully-extension.vercel.app`)  
+> **Target Platforms**: Google Chrome / Chromium (macOS, Windows, Linux) & Live Marketing Site (`https://gofully.app`)  
 > **Document Purpose**: Exhaustive, step-by-step manual test cases covering every user flow, button, keyboard shortcut, rendering mode, and critical edge case.
 
 ---
@@ -607,7 +607,7 @@
 ## Suite 13: Live Website & SEO Architecture
 
 ### TC-WEB-001: Homepage & Brand Integrity
-* **URL**: `https://gofully-extension.vercel.app/`
+* **URL**: `https://gofully.app/`
 * **Checks**:
   * Header navigation contains: Features, How It Works, Comparison, Guides, Alternatives, Install button.
   * "Add to Chrome" buttons link to correct Chrome Web Store URL (`id: akfbmhmdlbmljklgajkgoekobofhhofc`).
@@ -615,7 +615,7 @@
   * Footer displays version, MIT license, GitHub, and documentation links.
 
 ### TC-WEB-002: Guides Hub & "Coming Soon" Badges
-* **URL**: `https://gofully-extension.vercel.app/guides`
+* **URL**: `https://gofully.app/guides`
 * **Checks**:
   * Guides collection displays all 8 articles:
     1. The Screenshot Workflow Built for Developers & QA
@@ -631,14 +631,14 @@
 
 ### TC-WEB-003: Guide Pages Detail & Schema.org Validation
 * **Steps**:
-  1. Navigate to [`/guides/how-to-extract-text-in-multiple-languages-ocr`](https://gofully-extension.vercel.app/guides/how-to-extract-text-in-multiple-languages-ocr).
+  1. Navigate to [`/guides/how-to-extract-text-in-multiple-languages-ocr`](https://gofully.app/guides/how-to-extract-text-in-multiple-languages-ocr).
   2. View source / inspect head:
      * Breadcrumbs render: `Home > Guides > Multi-Language OCR Guide`.
      * `application/ld+json` contains valid `TechArticle` schema with publisher, author, and headline.
      * Header displays: `Available Now · Live in v1.1.2` badge with pulsing dot.
   3. Repeat verification for:
-     * [`/guides/custom-keyboard-shortcuts-for-screen-capture`](https://gofully-extension.vercel.app/guides/custom-keyboard-shortcuts-for-screen-capture)
-     * [`/guides/how-to-use-highlighter-tool-in-screenshots`](https://gofully-extension.vercel.app/guides/how-to-use-highlighter-tool-in-screenshots)
+     * [`/guides/custom-keyboard-shortcuts-for-screen-capture`](https://gofully.app/guides/custom-keyboard-shortcuts-for-screen-capture)
+     * [`/guides/how-to-use-highlighter-tool-in-screenshots`](https://gofully.app/guides/how-to-use-highlighter-tool-in-screenshots)
 
 ### TC-WEB-004: Alternative Comparison Pages
 * **URLs**:
