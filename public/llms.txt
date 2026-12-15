@@ -64,6 +64,11 @@ Status: v1.3.0 (December 2026) adds screen recording and the Video Studio.
 - [Write a bug report with screenshots](https://gofully.app/guides/how-to-write-a-bug-report-with-screenshots): title, steps, expected and actual results, environment, and an annotated screenshot with private data hidden.
 - [Full page screenshot on a Chromebook](https://gofully.app/guides/how-to-take-a-full-page-screenshot-on-a-chromebook): ChromeOS screenshots capture only the screen; GoFully captures the whole page with Ctrl+Shift+F.
 - [Record your screen and webcam together](https://gofully.app/guides/how-to-record-your-screen-and-webcam-together): Screen + camera records two tracks; place the camera as a bubble, circle, split or full screen afterwards.
+- [Scrolling screenshot on Windows](https://gofully.app/guides/how-to-take-a-scrolling-screenshot-on-windows): Print Screen and the Snipping Tool capture only the screen; GoFully captures a whole page with Ctrl+Shift+F.
+- [Trim and edit a screen recording](https://gofully.app/guides/how-to-trim-and-edit-a-screen-recording): trim, split, delete, speed up 0.5x to 4x, blur and export in the Video Studio.
+- [Show shortcuts and clicks in a recording](https://gofully.app/guides/how-to-show-keyboard-shortcuts-and-clicks-in-a-screen-recording): click ripples, cursor highlight and shortcut captions for tab recordings; typed characters are never recorded.
+- [Export a screen recording as MP4](https://gofully.app/guides/how-to-export-a-screen-recording-as-mp4): MP4 or WebM, 720p, 1080p or original, 30 or 60 fps, made on the device.
+- [Are screenshot extensions safe?](https://gofully.app/guides/are-screenshot-chrome-extensions-safe): what each permission means, how to check any extension, and what GoFully asks for.
 
 ## Feature pages
 

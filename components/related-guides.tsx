@@ -12,6 +12,46 @@ export interface GuideMeta {
 
 export const ALL_GUIDES: GuideMeta[] = [
   {
+    slug: "how-to-take-a-scrolling-screenshot-on-windows",
+    title: "How to Take a Scrolling Screenshot on Windows 10 and 11 (Whole Page, One Image)",
+    subtitle:
+      "Print Screen and the Snipping Tool stop at the screen edge. Capture the whole page in Chrome.",
+    tag: "Capture Tutorial",
+    readTime: "4 min read",
+  },
+  {
+    slug: "how-to-trim-and-edit-a-screen-recording",
+    title: "How to Trim and Edit a Screen Recording (Cut Mistakes, Speed Up, Export)",
+    subtitle:
+      "Trim, split, speed up, blur and export a recording in the free Video Studio.",
+    tag: "Screen Recording",
+    readTime: "5 min read",
+  },
+  {
+    slug: "how-to-show-keyboard-shortcuts-and-clicks-in-a-screen-recording",
+    title: "How to Show Keyboard Shortcuts and Clicks in a Screen Recording",
+    subtitle:
+      "Click ripples, a cursor highlight and shortcut captions. Typed characters are never recorded.",
+    tag: "Screen Recording",
+    readTime: "4 min read",
+  },
+  {
+    slug: "how-to-export-a-screen-recording-as-mp4",
+    title: "How to Export a Screen Recording as an MP4 (or WebM) in Chrome",
+    subtitle:
+      "Choose the format, size and frame rate, see a size estimate, and export on your device.",
+    tag: "Screen Recording",
+    readTime: "4 min read",
+  },
+  {
+    slug: "are-screenshot-chrome-extensions-safe",
+    title: "Are Screenshot and Screen Recorder Chrome Extensions Safe? What the Permissions Mean",
+    subtitle:
+      "How to judge any extension, and what GoFully asks for and why.",
+    tag: "Privacy & Security",
+    readTime: "6 min read",
+  },
+  {
     slug: "how-to-write-a-bug-report-with-screenshots",
     title: "How to Write a Bug Report With Screenshots and Annotations (a Template Developers Like)",
     subtitle:
