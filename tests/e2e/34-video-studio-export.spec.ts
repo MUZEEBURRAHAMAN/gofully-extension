@@ -1,4 +1,4 @@
-import { test, expect, seedRecording, openStudio, timeline, secs, seekBy } from "../fixtures/video";
+import { test, expect, skipWithoutAac, seedRecording, openStudio, timeline, secs, seekBy } from "../fixtures/video";
 import type { Page } from "@playwright/test";
 import { execFileSync } from "child_process";
 import fs from "fs";
@@ -116,6 +116,7 @@ test.describe("TS-VID-EXP exporting", () => {
   test.skip(!hasFfprobe, "ffprobe is needed to inspect exported files");
 
   test("TC-VID-EXP-020 MP4 export downloads an H.264 MP4 with sound at the chosen size and rate", async ({ vpage, base }) => {
+    await skipWithoutAac(vpage);
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 2, width: 640, height: 360 }));
     await setExport(vpage, { format: "mp4", quality: "720", fps: "30" });
     const file = await exportFile(vpage);

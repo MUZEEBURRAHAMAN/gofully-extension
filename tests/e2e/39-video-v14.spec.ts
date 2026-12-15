@@ -1,4 +1,4 @@
-import { test, expect, seedRecording, openStudio, seekBy, previewPixel, savedProject, isCameraColour, isScreenColour } from "../fixtures/video";
+import { test, expect, skipWithoutAac, seedRecording, openStudio, seekBy, previewPixel, savedProject, isCameraColour, isScreenColour } from "../fixtures/video";
 import type { Page } from "@playwright/test";
 import { execFileSync } from "child_process";
 import fs from "fs";
@@ -238,6 +238,7 @@ test.describe("TS-VID-V14 cuts and backgrounds", () => {
 
 test.describe("TS-VID-V14 export", () => {
   test("TC-VID-V14-030 overlays and layout changes are in the exported file (fast path)", async ({ vpage, base }) => {
+    await skipWithoutAac(vpage);
     const id = await seedRecording(vpage, { seconds: 4 });
     await openStudio(vpage, base, id);
     await vpage.keyboard.press("t");

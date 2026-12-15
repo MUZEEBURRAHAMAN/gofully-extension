@@ -255,3 +255,18 @@ export const previewSize = (page: Page) => page.evaluate(() => {
   const c = document.getElementById("preview") as HTMLCanvasElement;
   return { w: c.width, h: c.height };
 });
+
+/**
+ * Skip a test that needs the MP4 fast path when this browser cannot encode AAC.
+ * Playwright's bundled Chromium on Linux (the GitHub runners) has no AAC encoder, so the studio
+ * correctly falls back to real-time export and writes VP9 into the MP4. Desktop Chrome has the encoder.
+ */
+export async function skipWithoutAac(page: Page): Promise<void> {
+  const ok = await page.evaluate(async () => {
+    try {
+      const r = await AudioEncoder.isConfigSupported({ codec: "mp4a.40.2", sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 });
+      return !!r.supported;
+    } catch { return false; }
+  });
+  test.skip(!ok, "this Chromium has no AAC encoder (the fast MP4 path needs one)");
+}

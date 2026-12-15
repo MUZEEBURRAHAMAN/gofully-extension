@@ -1,4 +1,4 @@
-import { test, expect, seedRecording, openStudio, seekBy } from "../fixtures/video";
+import { test, expect, skipWithoutAac, seedRecording, openStudio, seekBy } from "../fixtures/video";
 import type { Page } from "@playwright/test";
 
 // TS-VID-V13: v1.3 recording features.
@@ -274,6 +274,7 @@ async function timedExport(page: Page): Promise<{ file: string; ms: number }> {
 
 test.describe("TS-VID-V13 faster export", () => {
   test("TC-VID-V13-030 MP4 export takes the fast path and keeps an exact frame rate", async ({ vpage, base }) => {
+    await skipWithoutAac(vpage);
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 3, width: 640, height: 360 }));
     await exportSettings(vpage, "mp4", "720", "30");
     const { file } = await timedExport(vpage);
@@ -297,6 +298,7 @@ test.describe("TS-VID-V13 faster export", () => {
   });
 
   test("TC-VID-V13-032 the fast path is quicker than the recording is long", async ({ vpage, base }) => {
+    await skipWithoutAac(vpage);
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 8, width: 640, height: 360 }));
     await exportSettings(vpage, "mp4", "720", "30");
     const { file, ms } = await timedExport(vpage);
@@ -306,6 +308,7 @@ test.describe("TS-VID-V13 faster export", () => {
   });
 
   test("TC-VID-V13-033 a cut is left out and the length matches the edit", async ({ vpage, base }) => {
+    await skipWithoutAac(vpage);
     await openStudio(vpage, base, await seedRecording(vpage, { seconds: 4 }));
     await exportSettings(vpage, "mp4", "720", "30");
     await seekBy(vpage, 2);
