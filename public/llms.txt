@@ -69,6 +69,12 @@ Status: v1.3.0 (December 2026) adds screen recording and the Video Studio.
 - [Show shortcuts and clicks in a recording](https://gofully.app/guides/how-to-show-keyboard-shortcuts-and-clicks-in-a-screen-recording): click ripples, cursor highlight and shortcut captions for tab recordings; typed characters are never recorded.
 - [Export a screen recording as MP4](https://gofully.app/guides/how-to-export-a-screen-recording-as-mp4): MP4 or WebM, 720p, 1080p or original, 30 or 60 fps, made on the device.
 - [Are screenshot extensions safe?](https://gofully.app/guides/are-screenshot-chrome-extensions-safe): what each permission means, how to check any extension, and what GoFully asks for.
+- [Fix a cut-off, blank or repeating full page screenshot](https://gofully.app/guides/how-to-fix-a-full-page-screenshot-that-is-cut-off-or-blank): sticky headers, lazy-loaded images and content that scrolls inside a box.
+- [Blur sensitive info in a screen recording](https://gofully.app/guides/how-to-blur-sensitive-info-in-a-screen-recording): Blur on page while recording a tab, then blur or pixelate boxes in the Video Studio.
+- [Screen recording for social media](https://gofully.app/guides/how-to-make-a-screen-recording-for-social-media): 16:9, 9:16, 1:1 and 4:5 shapes, twelve backgrounds, MP4 export.
+- [Add text and a logo to a screen recording](https://gofully.app/guides/how-to-add-text-and-a-logo-to-a-screen-recording): text callouts and images on their own timeline lanes.
+- [Search text inside old screenshots](https://gofully.app/guides/how-to-search-for-text-inside-old-screenshots): History keeps the last 50 captures and searches the text in each on the device.
+- [Pin a screenshot on a web page](https://gofully.app/guides/how-to-pin-a-screenshot-on-top-of-a-web-page): a floating reference you can drag, resize and fade; up to five pins, kept only in memory.
 
 ## Feature pages
 

@@ -33,6 +33,60 @@ interface GuideItem {
 
 const GUIDES: GuideItem[] = [
   {
+    slug: "how-to-fix-a-full-page-screenshot-that-is-cut-off-or-blank",
+    title: "Full Page Screenshot Cut Off, Blank or Repeating a Header? Here Is How to Fix It",
+    subtitle:
+      "Fix repeated headers, blank images and missing sections in a long-page capture.",
+    tag: "Troubleshooting",
+    readTime: "5 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-blur-sensitive-info-in-a-screen-recording",
+    title: "How to Blur Sensitive Info in a Screen Recording (Before and After You Record)",
+    subtitle:
+      "Blur on page while recording, then blur boxes that stay put when the video zooms.",
+    tag: "Privacy & Security",
+    readTime: "5 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-make-a-screen-recording-for-social-media",
+    title: "How to Make a Screen Recording for Social Media (Vertical, Square and 4:5)",
+    subtitle:
+      "Change the shape, add a background and zoom in so it fills the feed.",
+    tag: "Screen Recording",
+    readTime: "4 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-add-text-and-a-logo-to-a-screen-recording",
+    title: "How to Add Text, a Logo and Callouts to a Screen Recording",
+    subtitle:
+      "Titles, labels and your logo, each on its own timeline lane.",
+    tag: "Screen Recording",
+    readTime: "4 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-search-for-text-inside-old-screenshots",
+    title: "How to Search for Text Inside Old Screenshots (Find It by the Words in It)",
+    subtitle:
+      "History of your last 50 captures, searched by the text inside, on your device.",
+    tag: "OCR & Productivity",
+    readTime: "4 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-pin-a-screenshot-on-top-of-a-web-page",
+    title: "How to Pin a Screenshot on Top of a Web Page as a Floating Reference",
+    subtitle:
+      "Drag, resize and fade a capture over the page while you work.",
+    tag: "Design & Workflow",
+    readTime: "3 min read",
+    date: "December 2026",
+  },
+  {
     slug: "how-to-take-a-scrolling-screenshot-on-windows",
     title: "How to Take a Scrolling Screenshot on Windows 10 and 11 (Whole Page, One Image)",
     subtitle:
