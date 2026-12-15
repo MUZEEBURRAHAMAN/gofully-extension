@@ -19,6 +19,11 @@ export const COVERS: Record<string, string> = {
   "how-to-use-highlighter-tool-in-screenshots": "draw-2",
   "how-to-record-your-screen-in-chrome": "record-2",
   "how-to-make-a-product-demo-video": "record-5",
+  "how-to-take-a-scrolling-screenshot-on-mac": "element-1",
+  "how-to-screenshot-a-long-chat": "element-1",
+  "free-screen-recorder-for-chrome-no-watermark": "record-2",
+  "how-to-record-a-chrome-tab-with-audio": "record-2",
+  "best-free-screen-recorders-for-chrome": "record-3",
 };
 
 /** The cover for a guide. Every guide gets one; a new guide without an entry falls back to the full-page shot. */

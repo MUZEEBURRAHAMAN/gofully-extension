@@ -50,6 +50,14 @@ Status: v1.3.0 (December 2026) adds screen recording and the Video Studio.
 - Capture stack: quick captures stay in the corner of the page with their own Copy, Save, Edit and Pin buttons, and can be dragged into other apps. Settings chooses what happens after a capture.
 - QR codes and barcodes: read on the device from any capture and listed on its card, and in the editor with Find codes. Only http and https links get an Open button.
 
+## Guides added December 2026
+
+- [Scrolling screenshot on Mac](https://gofully.app/guides/how-to-take-a-scrolling-screenshot-on-mac): macOS has no scrolling screenshot; GoFully captures a whole page in Chrome with Command+Shift+F.
+- [Screenshot a long chat](https://gofully.app/guides/how-to-screenshot-a-long-chat): capture a ChatGPT, Slack or WhatsApp Web conversation as one image with Scrolling area, after hiding private details.
+- [Free screen recorder for Chrome, no watermark](https://gofully.app/guides/free-screen-recorder-for-chrome-no-watermark): no watermark, no time limit, no account; recordings stay on the device.
+- [Record a Chrome tab with audio](https://gofully.app/guides/how-to-record-a-chrome-tab-with-audio): tab sound, microphone or both, and what Chrome can share on each system.
+- [Best free screen recorders for Chrome](https://gofully.app/guides/best-free-screen-recorders-for-chrome): GoFully, Loom and Screencastify compared on free-plan limits.
+
 ## Feature pages
 
 - [All features](https://gofully.app/features)

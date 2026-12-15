@@ -33,6 +33,51 @@ interface GuideItem {
 
 const GUIDES: GuideItem[] = [
   {
+    slug: "how-to-take-a-scrolling-screenshot-on-mac",
+    title: "How to Take a Scrolling Screenshot on Mac (the Whole Page in One Image)",
+    subtitle:
+      "macOS can't scroll-capture a page. Capture a whole long webpage as one image in Chrome, free.",
+    tag: "Capture Tutorial",
+    readTime: "4 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-screenshot-a-long-chat",
+    title: "How to Screenshot a Long Chat (ChatGPT, Slack, WhatsApp Web) as One Image",
+    subtitle:
+      "Capture a whole conversation from a scrolling chat panel, with private details hidden first.",
+    tag: "Capture Tutorial",
+    readTime: "4 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "free-screen-recorder-for-chrome-no-watermark",
+    title: "Free Screen Recorder for Chrome With No Watermark and No Time Limit",
+    subtitle:
+      "Record a tab, window or screen with camera and mic. No account, nothing uploaded.",
+    tag: "Screen Recording",
+    readTime: "4 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-record-a-chrome-tab-with-audio",
+    title: "How to Record a Chrome Tab With Audio (Tab Sound, Microphone or Both)",
+    subtitle:
+      "Set up tab sound and your microphone, and what Chrome can and cannot share.",
+    tag: "Screen Recording",
+    readTime: "4 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "best-free-screen-recorders-for-chrome",
+    title: "Best Free Screen Recorders for Chrome in 2026 (Limits, Watermarks, Accounts)",
+    subtitle:
+      "GoFully, Loom and Screencastify compared on free-plan limits, accounts and where videos live.",
+    tag: "Comparison",
+    readTime: "5 min read",
+    date: "December 2026",
+  },
+  {
     slug: "how-to-record-your-screen-in-chrome",
     title: "How to Record Your Screen in Chrome (With Your Camera and Sound)",
     subtitle:
