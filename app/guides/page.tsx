@@ -33,6 +33,60 @@ interface GuideItem {
 
 const GUIDES: GuideItem[] = [
   {
+    slug: "how-to-copy-a-screenshot-to-the-clipboard-in-chrome",
+    title: "How to Copy a Screenshot to the Clipboard in Chrome (and Paste It Anywhere)",
+    subtitle:
+      "Copy straight to the clipboard and paste into Slack, email, Jira, Figma or Notion.",
+    tag: "Capture Tutorial",
+    readTime: "3 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-annotate-a-screenshot-in-chrome",
+    title: "How to Annotate a Screenshot in Chrome (Arrows, Callouts, Numbered Steps and Blur)",
+    subtitle:
+      "Arrows, numbered steps, callouts, spotlight and blur in a free editor.",
+    tag: "Visual Annotation",
+    readTime: "5 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-crop-a-screenshot-to-an-exact-aspect-ratio",
+    title: "How to Crop a Screenshot to an Exact Aspect Ratio (1:1, 16:9, 9:16 and More)",
+    subtitle:
+      "Preset ratios, arrow-key nudging, and annotations that stay editable.",
+    tag: "Design & Workflow",
+    readTime: "3 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "png-vs-jpg-vs-webp-for-screenshots",
+    title: "PNG vs JPG vs WebP for Screenshots: Which Format Should You Save?",
+    subtitle:
+      "When to use each format, and when a PDF is the better choice.",
+    tag: "Export Tutorial",
+    readTime: "4 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-take-a-high-resolution-screenshot-of-a-webpage",
+    title: "How to Take a High-Resolution (4K) Screenshot of a Webpage in Chrome",
+    subtitle:
+      "Zoom, window width and export settings for a sharp result.",
+    tag: "Capture Tutorial",
+    readTime: "4 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-recover-a-screen-recording-after-chrome-crashes",
+    title: "How to Recover a Screen Recording After Chrome Crashes or the Window Closes",
+    subtitle:
+      "Saved every second on your device, with a recovery offer next time.",
+    tag: "Screen Recording",
+    readTime: "4 min read",
+    date: "December 2026",
+  },
+  {
     slug: "how-to-fix-a-full-page-screenshot-that-is-cut-off-or-blank",
     title: "Full Page Screenshot Cut Off, Blank or Repeating a Header? Here Is How to Fix It",
     subtitle:

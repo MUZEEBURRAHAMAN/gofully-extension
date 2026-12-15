@@ -75,6 +75,12 @@ Status: v1.3.0 (December 2026) adds screen recording and the Video Studio.
 - [Add text and a logo to a screen recording](https://gofully.app/guides/how-to-add-text-and-a-logo-to-a-screen-recording): text callouts and images on their own timeline lanes.
 - [Search text inside old screenshots](https://gofully.app/guides/how-to-search-for-text-inside-old-screenshots): History keeps the last 50 captures and searches the text in each on the device.
 - [Pin a screenshot on a web page](https://gofully.app/guides/how-to-pin-a-screenshot-on-top-of-a-web-page): a floating reference you can drag, resize and fade; up to five pins, kept only in memory.
+- [Copy a screenshot to the clipboard](https://gofully.app/guides/how-to-copy-a-screenshot-to-the-clipboard-in-chrome): the Copy button puts a PNG on the clipboard; Settings can copy every capture automatically.
+- [Annotate a screenshot in Chrome](https://gofully.app/guides/how-to-annotate-a-screenshot-in-chrome): arrows, callouts, numbered steps, spotlight, highlighter, blur and auto-redact.
+- [Crop a screenshot to an aspect ratio](https://gofully.app/guides/how-to-crop-a-screenshot-to-an-exact-aspect-ratio): Cropping Studio presets from 1:1 to 9:16; annotations stay editable.
+- [PNG vs JPG vs WebP for screenshots](https://gofully.app/guides/png-vs-jpg-vs-webp-for-screenshots): which format to save, and when to use a PDF.
+- [High-resolution screenshot of a webpage](https://gofully.app/guides/how-to-take-a-high-resolution-screenshot-of-a-webpage): capture at 100 percent zoom and export at native resolution, 1080p or 4K UHD.
+- [Recover a screen recording after a crash](https://gofully.app/guides/how-to-recover-a-screen-recording-after-chrome-crashes): recordings are saved every second and a recovery is offered next time.
 
 ## Feature pages
 
