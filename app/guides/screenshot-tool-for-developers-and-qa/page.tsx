@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description:
     "Why GoFully fits developer and QA bug-report workflows: full-page capture for long dashboards, one-click redaction for secrets, OCR for error text, and PDF export straight into your ticket.",
   alternates: { canonical: "https://gofully.app/guides/screenshot-tool-for-developers-and-qa" },
-  openGraph: { images: ["/og-image.png"],
+  twitter: { card: "summary_large_image", images: ["/og/guide/screenshot-tool-for-developers-and-qa"] },
+  openGraph: { images: ["/og/guide/screenshot-tool-for-developers-and-qa"],
     title: "Best Screenshot Tool for Developers & QA Teams (2026)",
     description:
       "Full-page capture, redaction, local OCR, and PDF export built for bug reports and QA tickets — free, on-device, no account.",

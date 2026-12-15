@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   description:
     "Most screenshot extensions upload your images to external servers. Learn why offline-first tools protect your data — and which Chrome extensions actually keep everything local.",
   alternates: { canonical: "https://gofully.app/guides/privacy-first-screenshot-tools" },
-  openGraph: { images: ["/og-image.png"],
+  twitter: { card: "summary_large_image", images: ["/og/guide/privacy-first-screenshot-tools"] },
+  openGraph: { images: ["/og/guide/privacy-first-screenshot-tools"],
     title: "Privacy-First Screenshot Tools: Why Offline Capture Matters",
     description:
       "Your screenshots contain passwords, API keys, internal dashboards, and customer data. Here's why the tool you use to capture them matters.",

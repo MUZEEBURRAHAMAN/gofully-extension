@@ -42,8 +42,8 @@ export function guideMetadata(g: GuideData): Metadata {
     title: g.metaTitle,
     description: g.metaDescription,
     alternates: { canonical: url },
-    openGraph: { images: ["/og-image.png"], title: `${g.title} — GoFully`, description: g.metaDescription, url, siteName: "GoFully", type: "article" },
-    twitter: { images: ["/og-image.png"], card: "summary_large_image", title: g.title, description: g.metaDescription },
+    openGraph: { images: [{ url: `/og/guide/${g.slug}`, width: 1200, height: 630, alt: g.title }], title: `${g.title} — GoFully`, description: g.metaDescription, url, siteName: "GoFully", type: "article" },
+    twitter: { images: [`/og/guide/${g.slug}`], card: "summary_large_image", title: g.title, description: g.metaDescription },
   };
 }
 

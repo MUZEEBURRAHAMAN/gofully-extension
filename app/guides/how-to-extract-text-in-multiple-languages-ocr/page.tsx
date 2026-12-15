@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description:
     "Learn how GoFully's on-device multi-language OCR lets you extract Spanish, French, German, Portuguese, and Chinese text from images and locked web apps — 100% locally in Chrome.",
   alternates: { canonical: "https://gofully.app/guides/how-to-extract-text-in-multiple-languages-ocr" },
-  openGraph: { images: ["/og-image.png"],
+  twitter: { card: "summary_large_image", images: ["/og/guide/how-to-extract-text-in-multiple-languages-ocr"] },
+  openGraph: { images: ["/og/guide/how-to-extract-text-in-multiple-languages-ocr"],
     title: "How to Extract Text in Multiple Languages with On-Device OCR — GoFully",
     description:
       "A technical walkthrough of GoFully v1.1.2 multi-language on-device OCR engine. Extract international scripts with zero cloud uploads.",

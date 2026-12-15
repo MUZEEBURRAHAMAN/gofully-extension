@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description:
     "Learn how GoFully's smart highlighter tool with semi-transparent blending and straight-line snapping lets you emphasize key UI elements cleanly without obscuring text.",
   alternates: { canonical: "https://gofully.app/guides/how-to-use-highlighter-tool-in-screenshots" },
-  openGraph: { images: ["/og-image.png"],
+  twitter: { card: "summary_large_image", images: ["/og/guide/how-to-use-highlighter-tool-in-screenshots"] },
+  openGraph: { images: ["/og/guide/how-to-use-highlighter-tool-in-screenshots"],
     title: "How to Use the Highlighter Tool in Screenshots Without Obscuring Text — GoFully",
     description:
       "A technical walkthrough of GoFully v1.1.2 highlighter tool. CleanShot-grade text emphasis with multiply-blend canvas rendering.",

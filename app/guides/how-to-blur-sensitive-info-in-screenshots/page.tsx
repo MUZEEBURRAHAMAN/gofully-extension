@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description:
     "Learn how to properly blur, pixelate, or redact passwords, API keys, and customer data in screenshots before sharing. Avoid reversible highlighter mistakes.",
   alternates: { canonical: "https://gofully.app/guides/how-to-blur-sensitive-info-in-screenshots" },
-  openGraph: { images: ["/og-image.png"],
+  twitter: { card: "summary_large_image", images: ["/og/guide/how-to-blur-sensitive-info-in-screenshots"] },
+  openGraph: { images: ["/og/guide/how-to-blur-sensitive-info-in-screenshots"],
     title: "How to Blur Text & Redact Sensitive Info in Screenshots (2026)",
     description:
       "A complete guide to masking confidential data in screenshots using blur, mosaic pixelation, and solid blackouts on Mac, Windows, and Chrome.",

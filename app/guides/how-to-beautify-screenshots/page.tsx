@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description:
     "Turn raw browser screenshots into polished, presentation-ready images with custom backgrounds, browser frames, padding, and shadows — no Photoshop or paid tools needed.",
   alternates: { canonical: "https://gofully.app/guides/how-to-beautify-screenshots" },
-  openGraph: { images: ["/og-image.png"],
+  twitter: { card: "summary_large_image", images: ["/og/guide/how-to-beautify-screenshots"] },
+  openGraph: { images: ["/og/guide/how-to-beautify-screenshots"],
     title: "How to Beautify Screenshots for Social Media & Presentations",
     description:
       "Add gradient backgrounds, browser window frames, rounded corners, and drop shadows to any screenshot — free, in your browser.",

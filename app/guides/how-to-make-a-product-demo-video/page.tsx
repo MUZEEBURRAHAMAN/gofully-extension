@@ -14,7 +14,8 @@ export const metadata: Metadata = {
   title: "How to Make a Product Demo Video with Auto Zoom",
   description: "Turn a tab recording into a polished product demo with GoFully: Auto zoom on your clicks, click ripples, shortcut captions, text, blur and your camera, exported as an MP4 on your device.",
   alternates: { canonical: URL },
-  openGraph: { images: ["/og-image.png"], title: "How to Make a Product Demo Video with Auto Zoom — GoFully", description: "Turn a tab recording into a polished product demo with GoFully: Auto zoom on your clicks, click ripples, shortcut captions, text, blur and your camera, exported as an MP4 on your device.", url: URL, siteName: "GoFully" },
+  twitter: { card: "summary_large_image", images: ["/og/guide/how-to-make-a-product-demo-video"] },
+  openGraph: { images: ["/og/guide/how-to-make-a-product-demo-video"], title: "How to Make a Product Demo Video with Auto Zoom — GoFully", description: "Turn a tab recording into a polished product demo with GoFully: Auto zoom on your clicks, click ripples, shortcut captions, text, blur and your camera, exported as an MP4 on your device.", url: URL, siteName: "GoFully" },
 };
 
 const articleJsonLd = {

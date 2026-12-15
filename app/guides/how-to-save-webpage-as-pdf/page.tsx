@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   description:
     "Learn 3 ways to save an entire scrolling webpage as a clean, paginated PDF in Chrome — print dialog, DevTools, and one-click extension methods compared.",
   alternates: { canonical: "https://gofully.app/guides/how-to-save-webpage-as-pdf" },
-  openGraph: { images: ["/og-image.png"],
+  twitter: { card: "summary_large_image", images: ["/og/guide/how-to-save-webpage-as-pdf"] },
+  openGraph: { images: ["/og/guide/how-to-save-webpage-as-pdf"],
     title: "How to Save a Full Webpage as PDF in Chrome (2026)",
     description:
       "Stop getting cut-off PDFs. Capture the entire page — including lazy-loaded content — and export a properly paginated PDF.",

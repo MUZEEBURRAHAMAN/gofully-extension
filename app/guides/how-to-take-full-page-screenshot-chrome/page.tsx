@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   description:
     "Learn how to capture an entire scrolling webpage in Chrome without missing content or broken sticky headers. Compare Chrome DevTools vs the free 1-click GoFully extension.",
   alternates: { canonical: "https://gofully.app/guides/how-to-take-full-page-screenshot-chrome" },
-  openGraph: { images: ["/og-image.png"],
+  twitter: { card: "summary_large_image", images: ["/og/guide/how-to-take-full-page-screenshot-chrome"] },
+  openGraph: { images: ["/og/guide/how-to-take-full-page-screenshot-chrome"],
     title: "How to Take a Full Page Screenshot in Chrome Without Cutting Off (2026)",
     description:
       "Step-by-step tutorial on taking full page scrolling screenshots in Google Chrome. Handles sticky headers, lazy-loaded images, and PDF exports.",

@@ -14,7 +14,8 @@ export const metadata: Metadata = {
   title: "How to Record Your Screen in Chrome",
   description: "Record a tab, a window or your whole screen in Chrome with GoFully, add your camera and microphone, then edit and export an MP4. Free, no watermark, no account, nothing uploaded.",
   alternates: { canonical: URL },
-  openGraph: { images: ["/og-image.png"], title: "How to Record Your Screen in Chrome (With Your Camera and Sound) — GoFully", description: "Record a tab, a window or your whole screen in Chrome with GoFully, add your camera and microphone, then edit and export an MP4. Free, no watermark, no account, nothing uploaded.", url: URL, siteName: "GoFully" },
+  twitter: { card: "summary_large_image", images: ["/og/guide/how-to-record-your-screen-in-chrome"] },
+  openGraph: { images: ["/og/guide/how-to-record-your-screen-in-chrome"], title: "How to Record Your Screen in Chrome (With Your Camera and Sound) — GoFully", description: "Record a tab, a window or your whole screen in Chrome with GoFully, add your camera and microphone, then edit and export an MP4. Free, no watermark, no account, nothing uploaded.", url: URL, siteName: "GoFully" },
 };
 
 const articleJsonLd = {

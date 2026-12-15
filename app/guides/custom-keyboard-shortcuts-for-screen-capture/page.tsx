@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description:
     "Learn how to trigger full-page scrolling capture, visible area snapshots, or selected region capture with hotkeys in Chrome using GoFully.",
   alternates: { canonical: "https://gofully.app/guides/custom-keyboard-shortcuts-for-screen-capture" },
-  openGraph: { images: ["/og-image.png"],
+  twitter: { card: "summary_large_image", images: ["/og/guide/custom-keyboard-shortcuts-for-screen-capture"] },
+  openGraph: { images: ["/og/guide/custom-keyboard-shortcuts-for-screen-capture"],
     title: "How to Set Custom Keyboard Shortcuts for Fast Screen Capture — GoFully",
     description:
       "A complete guide to custom shortcut keybindings for browser screen capture and local OCR in GoFully.",

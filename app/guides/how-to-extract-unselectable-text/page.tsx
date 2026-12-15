@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description:
     "Extract unselectable text from images, video frames, charts, or copy-protected websites in Chrome using 100% on-device WebAssembly OCR. Zero cloud uploads.",
   alternates: { canonical: "https://gofully.app/guides/how-to-extract-unselectable-text" },
-  openGraph: { images: ["/og-image.png"],
+  twitter: { card: "summary_large_image", images: ["/og/guide/how-to-extract-unselectable-text"] },
+  openGraph: { images: ["/og/guide/how-to-extract-unselectable-text"],
     title: "How to Extract & Copy Unselectable Text from Any Webpage (2026)",
     description:
       "A complete guide to extracting text from images, videos, canvas charts, and copy-protected web pages using local in-browser OCR.",
