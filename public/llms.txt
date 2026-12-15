@@ -81,6 +81,14 @@ Status: v1.3.0 (December 2026) adds screen recording and the Video Studio.
 - [PNG vs JPG vs WebP for screenshots](https://gofully.app/guides/png-vs-jpg-vs-webp-for-screenshots): which format to save, and when to use a PDF.
 - [High-resolution screenshot of a webpage](https://gofully.app/guides/how-to-take-a-high-resolution-screenshot-of-a-webpage): capture at 100 percent zoom and export at native resolution, 1080p or 4K UHD.
 - [Recover a screen recording after a crash](https://gofully.app/guides/how-to-recover-a-screen-recording-after-chrome-crashes): recordings are saved every second and a recovery is offered next time.
+- [Make a 3D mockup from a screenshot](https://gofully.app/guides/how-to-make-a-3d-mockup-from-a-screenshot): Beautify's 3D mockup with Tilt, Rotate, Zoom, Pan and six presets.
+- [Add a watermark to a screenshot](https://gofully.app/guides/how-to-add-a-watermark-to-a-screenshot): a text watermark with size, opacity, color and position; GoFully adds none of its own.
+- [Combine screenshots into one image](https://gofully.app/guides/how-to-combine-screenshots-into-one-image): Beautify collage, side by side or stacked.
+- [Hide private info before a screenshot](https://gofully.app/guides/how-to-hide-private-info-on-a-webpage-before-a-screenshot): Redact page covers emails, cards, phones, IDs, IBANs, IPs and API keys on the live page.
+- [Use GoFully in Edge, Brave and Opera](https://gofully.app/guides/how-to-use-gofully-in-edge-brave-and-opera): it runs in Chromium browsers; install from the Chrome Web Store.
+- [Does GoFully work offline?](https://gofully.app/guides/does-gofully-work-offline): capture, OCR, redaction, recording and export run on the device.
+- [Clear your screenshot history and recordings](https://gofully.app/guides/how-to-clear-your-screenshot-history-and-recordings): what is stored, where, and how to delete it.
+- [Save and share Beautify presets](https://gofully.app/guides/how-to-save-and-share-beautify-presets): export a .gofullypreset file and import it on a teammate's GoFully.
 
 ## Feature pages
 

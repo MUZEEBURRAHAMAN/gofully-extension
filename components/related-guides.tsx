@@ -12,6 +12,70 @@ export interface GuideMeta {
 
 export const ALL_GUIDES: GuideMeta[] = [
   {
+    slug: "how-to-make-a-3d-mockup-from-a-screenshot",
+    title: "How to Make a 3D Mockup From a Screenshot in Chrome (Tilt, Rotate and Presets)",
+    subtitle:
+      "Tilt a screenshot in perspective with six presets and a background.",
+    tag: "Design & Workflow",
+    readTime: "4 min read",
+  },
+  {
+    slug: "how-to-add-a-watermark-to-a-screenshot",
+    title: "How to Add a Watermark to a Screenshot (Your Handle, Site or Brand)",
+    subtitle:
+      "Set the size, opacity, color and position of your own credit line.",
+    tag: "Design & Workflow",
+    readTime: "3 min read",
+  },
+  {
+    slug: "how-to-combine-screenshots-into-one-image",
+    title: "How to Combine Multiple Screenshots Into One Image (Side by Side or Stacked)",
+    subtitle:
+      "A collage for before and after, mobile and desktop, or a short sequence.",
+    tag: "Design & Workflow",
+    readTime: "3 min read",
+  },
+  {
+    slug: "how-to-hide-private-info-on-a-webpage-before-a-screenshot",
+    title: "How to Hide Private Info on a Webpage Before You Take a Screenshot",
+    subtitle:
+      "Redact page covers emails, cards, phones and keys on the live page, even for full-page captures.",
+    tag: "Privacy & Security",
+    readTime: "4 min read",
+  },
+  {
+    slug: "how-to-use-gofully-in-edge-brave-and-opera",
+    title: "How to Use GoFully in Microsoft Edge, Brave and Opera",
+    subtitle:
+      "It runs in Chromium browsers. How to install it in each.",
+    tag: "Install",
+    readTime: "3 min read",
+  },
+  {
+    slug: "does-gofully-work-offline",
+    title: "Does GoFully Work Offline? What Runs on Your Device and What Does Not",
+    subtitle:
+      "Capture, OCR, redaction, recording and export all run locally.",
+    tag: "Privacy & Security",
+    readTime: "3 min read",
+  },
+  {
+    slug: "how-to-clear-your-screenshot-history-and-recordings",
+    title: "How to Clear Your Screenshot History and Recordings (and What GoFully Stores)",
+    subtitle:
+      "What is stored, where, and how to delete it.",
+    tag: "Privacy & Security",
+    readTime: "4 min read",
+  },
+  {
+    slug: "how-to-save-and-share-beautify-presets",
+    title: "How to Save and Share Beautify Presets So Every Screenshot Matches",
+    subtitle:
+      "Export a .gofullypreset file and import it on a teammate's GoFully.",
+    tag: "Design & Workflow",
+    readTime: "3 min read",
+  },
+  {
     slug: "how-to-copy-a-screenshot-to-the-clipboard-in-chrome",
     title: "How to Copy a Screenshot to the Clipboard in Chrome (and Paste It Anywhere)",
     subtitle:
