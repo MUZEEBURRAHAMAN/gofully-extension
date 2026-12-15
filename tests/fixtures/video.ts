@@ -67,8 +67,12 @@ export const test = base.extend<{ base: string; vpage: Page }, { vctx: BrowserCo
     await page.goto(`${base}/studio.html`);
     await resetVideoState(page);
     await use(page);
-    await page.close().catch(() => {});
-    for (const p of vctx.pages()) if (p !== page && !p.isClosed()) await p.close().catch(() => {});
+    // Bound every close: a Studio tab opened by a recording can fail to close on the CI runner (the trace shows
+    // page.close() never returning), and an unbounded wait here fails a test whose assertions all passed. The
+    // context is torn down with the worker, so a tab that will not close is safe to leave.
+    const closeQuickly = (p: Page) => Promise.race([p.close().catch(() => {}), new Promise<void>((r) => setTimeout(r, 5000))]);
+    await closeQuickly(page);
+    for (const p of vctx.pages()) if (p !== page && !p.isClosed()) await closeQuickly(p);
   },
 });
 
