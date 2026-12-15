@@ -1,0 +1,10 @@
+TITLE
+GoFully: an MIT-licensed Chrome screenshot extension with on-device OCR and redaction
+
+BODY
+I maintain GoFully, a Manifest V3 extension: full page and partial capture, OCR with Tesseract in 6 languages, redaction before capture, a measure tool and an annotation editor. Captures are not uploaded.
+
+It asks for activeTab, tabs, scripting, offscreen, downloads and storage, plus access to all sites, because a screenshot tool has to work on whatever page you are on.
+
+Repo: https://github.com/MUZEEBURRAHAMAN/gofully-extension
+Issues and pull requests are welcome.

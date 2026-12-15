@@ -1,0 +1,14 @@
+Screenshots
+Full page screenshot
+Chrome extension
+Screen capture
+OCR
+Data redaction
+Annotation
+Design measurement
+PDF export
+Step-by-step guides
+Privacy
+Developer tools
+QA testing
+Open source

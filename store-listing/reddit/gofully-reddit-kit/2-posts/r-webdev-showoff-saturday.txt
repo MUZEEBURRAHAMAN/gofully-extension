@@ -1,0 +1,8 @@
+TITLE
+[Showoff Saturday] A screenshot extension with a built-in measure tool and redaction before capture
+
+BODY
+I built this for my own bug reports and design reviews. Measure shows sizes and gaps in CSS pixels and copies colors. Redact page covers emails, card numbers and API keys on the live page, so they do not end up in a ticket (check the result before sharing).
+
+Free, no account, no uploads, MIT.
+https://github.com/MUZEEBURRAHAMAN/gofully-extension

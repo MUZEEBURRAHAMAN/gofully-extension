@@ -1,0 +1,17 @@
+Name: GoFully   -> r/GoFully  (if taken: r/GoFullyApp)
+Type: Public
+Description: Help, ideas and bug reports for GoFully, the free Chrome extension for screenshots that stay on your device.
+Icon: icon-256x256.png
+Banners: banner-desktop-1920x384.png and banner-mobile-1600x480.png
+
+RULES
+1. Be kind.
+2. Bug reports: include your browser, GoFully version and the steps.
+3. Never post screenshots with real private data.
+4. Stay on the topic of GoFully and screenshots.
+5. No spam or unrelated promotion.
+
+WELCOME POST
+Title: Welcome to r/GoFully
+I'm the developer of GoFully. Post bugs, questions and feature ideas here. Tell me your browser and version when something breaks.
+Store: https://chromewebstore.google.com/detail/akfbmhmdlbmljklgajkgoekobofhhofc?utm_source=reddit

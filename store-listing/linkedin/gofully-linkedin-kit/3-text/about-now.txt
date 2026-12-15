@@ -1,0 +1,16 @@
+GoFully is a free Chrome extension for screenshots that stay on your device.
+
+Capture a full page, the visible area, a box you drag, a scrolling panel or a single element. Then make it ready to share.
+
+• Redact emails, card numbers, phone numbers and API keys on the live page before you capture
+• Measure sizes, gaps and colors
+• Copy text out of images with on-device OCR
+• Draw on the live page, or mark up in the editor
+• Export to PNG, JPG, WebP or PDF, or build a step-by-step guide from several captures
+
+Everything runs on your device. No account, no uploads. The source is open under the MIT license.
+
+Made for developers, designers, QA testers, support teams and anyone who explains things with screenshots.
+
+Add it to Chrome: https://chromewebstore.google.com/detail/akfbmhmdlbmljklgajkgoekobofhhofc
+Website: https://gofully.app

@@ -1,0 +1,11 @@
+Page name: GoFully
+Category: type "Software" and pick it. You can add "Product/service" if it lets you add more.
+Bio: see bio-now.txt
+Username (first choice): gofully   -> facebook.com/gofully
+  If taken: gofullyapp, then gofullyhq
+Website: https://gofully.app
+Profile picture: 1-profile-picture/gofully-profile-320x320.png
+Cover photo: 2-cover/cover-now-1702x630.png
+Action button: one that opens a website, such as Learn more ->
+  https://chromewebstore.google.com/detail/akfbmhmdlbmljklgajkgoekobofhhofc
+Email, phone, address, opening hours: optional. Leave empty; an email you add here is public.

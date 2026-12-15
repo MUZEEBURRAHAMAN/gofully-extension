@@ -1,0 +1,19 @@
+TITLE
+I built a free screenshot extension that does not upload your captures: full page, redaction, measure, OCR (open source)
+
+BODY
+Hi all, I'm the developer of GoFully.
+
+What it does:
+- Captures a full page, the visible area, a region, a scrolling panel or a single element
+- Redact page covers emails, card numbers, phone numbers and API keys on the live page before you capture (check the result, automatic detection can miss things)
+- Measure shows sizes, gaps and colors on any site
+- Reads text from images on your device
+- Editor with arrows, steps, blur and backgrounds; exports PNG, JPG, WebP, PDF or a step-by-step guide
+
+No account, no uploads. Manifest V3, MIT licensed.
+
+Store: https://chromewebstore.google.com/detail/akfbmhmdlbmljklgajkgoekobofhhofc?utm_source=reddit
+Code: https://github.com/MUZEEBURRAHAMAN/gofully-extension
+
+I would love to hear what is missing or confusing.

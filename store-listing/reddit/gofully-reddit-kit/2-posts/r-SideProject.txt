@@ -1,0 +1,14 @@
+TITLE
+My side project: a private screenshot studio for Chrome (free, open source)
+
+BODY
+I have been building GoFully, a Chrome extension that captures a page or any part of it, covers private details before the capture, measures spacing and colors, and lets you mark up the result. It runs in the browser and the code is MIT.
+
+Two things I learned building it:
+- Stitching long pages is mostly a fight with sticky headers and lazy-loaded images
+- Chrome only allows four default shortcuts per extension, so the rest have to be handled on the page
+
+Happy to answer questions about the build.
+https://chromewebstore.google.com/detail/akfbmhmdlbmljklgajkgoekobofhhofc?utm_source=reddit
+
+(Add one line in your own words about why you started it.)

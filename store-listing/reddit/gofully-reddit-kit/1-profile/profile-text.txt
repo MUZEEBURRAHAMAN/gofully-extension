@@ -1,0 +1,6 @@
+Username idea (if you make a new account): GoFullyApp, or GoFully_dev
+  A username cannot be changed later, so choose carefully.
+Display name: GoFully
+About: I build GoFully, a free and open source (MIT) Chrome extension for screenshots that stay on your device.
+Link 1: https://gofully.app
+Link 2: https://github.com/MUZEEBURRAHAMAN/gofully-extension

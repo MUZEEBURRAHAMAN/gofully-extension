@@ -1,0 +1,14 @@
+Page type: Company
+Name: GoFully
+LinkedIn public URL (first choice): linkedin.com/company/gofully
+  If taken: gofully-app, then gofullyhq
+Website: https://gofully.app
+Industry: Software Development
+Organization size: 0-1 employees (change it if more people work on GoFully)
+Organization type: Self-employed (pick Privately held only if you have a registered company)
+Logo: 1-logo/gofully-logo-400x400.png
+Tagline: see tagline.txt
+Year founded: 2026
+Custom button: Visit website -> https://gofully.app
+Specialties: see specialties.txt
+Location / phone: leave empty unless LinkedIn requires it
