@@ -12,6 +12,30 @@ export interface GuideMeta {
 
 export const ALL_GUIDES: GuideMeta[] = [
   {
+    slug: "how-to-write-a-bug-report-with-screenshots",
+    title: "How to Write a Bug Report With Screenshots and Annotations (a Template Developers Like)",
+    subtitle:
+      "Title, steps, expected and actual results, plus a marked-up screenshot with private data hidden.",
+    tag: "Use Case",
+    readTime: "5 min read",
+  },
+  {
+    slug: "how-to-take-a-full-page-screenshot-on-a-chromebook",
+    title: "How to Take a Full Page (Scrolling) Screenshot on a Chromebook",
+    subtitle:
+      "ChromeOS screenshots stop at the screen edge. Capture the whole page with one shortcut.",
+    tag: "Capture Tutorial",
+    readTime: "4 min read",
+  },
+  {
+    slug: "how-to-record-your-screen-and-webcam-together",
+    title: "How to Record Your Screen and Webcam Together in Chrome (Free)",
+    subtitle:
+      "Record screen and camera as separate tracks, then place yourself as a bubble, circle or split.",
+    tag: "Screen Recording",
+    readTime: "4 min read",
+  },
+  {
     slug: "how-to-measure-spacing-fonts-and-colors-on-any-website",
     title: "How to Measure Spacing, Fonts and Colors on Any Website (Without DevTools)",
     subtitle:

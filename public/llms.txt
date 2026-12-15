@@ -61,6 +61,9 @@ Status: v1.3.0 (December 2026) adds screen recording and the Video Studio.
 - [Pick a color from a webpage](https://gofully.app/guides/how-to-pick-a-color-from-a-webpage): press C in Measure, click any pixel, and the color is copied as hex.
 - [Scan a QR code from a screenshot](https://gofully.app/guides/how-to-scan-a-qr-code-from-a-screenshot): QR codes and barcodes in a capture are read on the device; Find codes lists every code in the editor.
 - [Screenshot a hover menu or dropdown](https://gofully.app/guides/how-to-screenshot-a-hover-menu-or-dropdown): a 3, 5 or 10 second delay with an on-page countdown that is left out of the image.
+- [Write a bug report with screenshots](https://gofully.app/guides/how-to-write-a-bug-report-with-screenshots): title, steps, expected and actual results, environment, and an annotated screenshot with private data hidden.
+- [Full page screenshot on a Chromebook](https://gofully.app/guides/how-to-take-a-full-page-screenshot-on-a-chromebook): ChromeOS screenshots capture only the screen; GoFully captures the whole page with Ctrl+Shift+F.
+- [Record your screen and webcam together](https://gofully.app/guides/how-to-record-your-screen-and-webcam-together): Screen + camera records two tracks; place the camera as a bubble, circle, split or full screen afterwards.
 
 ## Feature pages
 
