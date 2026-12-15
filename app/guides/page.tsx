@@ -33,6 +33,33 @@ interface GuideItem {
 
 const GUIDES: GuideItem[] = [
   {
+    slug: "how-to-screenshot-a-scrolling-panel-inside-a-page",
+    title: "How to Screenshot a Scrolling Panel Inside a Page (Chat, Feed or Sidebar)",
+    subtitle:
+      "Scrolling area stitches a panel that scrolls on its own into one tall image.",
+    tag: "Capture Tutorial",
+    readTime: "3 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-add-speech-bubble-callouts-to-a-screenshot",
+    title: "How to Add Speech Bubble Callouts to a Screenshot in Chrome",
+    subtitle:
+      "Editable bubbles that point at the exact spot.",
+    tag: "Visual Annotation",
+    readTime: "3 min read",
+    date: "December 2026",
+  },
+  {
+    slug: "how-to-add-a-window-frame-and-border-to-a-screenshot",
+    title: "How to Add a Window Frame, Border and Rounded Corners to a Screenshot",
+    subtitle:
+      "Padding, corner radius, shadow, frame and border in Beautify.",
+    tag: "Design & Workflow",
+    readTime: "3 min read",
+    date: "December 2026",
+  },
+  {
     slug: "how-to-highlight-text-on-a-webpage-and-capture-it",
     title: "How to Highlight Text on a Webpage and Capture It With the Highlight",
     subtitle:

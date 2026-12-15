@@ -100,6 +100,9 @@ Status: v1.3.0 (December 2026) adds screen recording and the Video Studio.
 - [Add sticky notes to a web page](https://gofully.app/guides/how-to-add-sticky-notes-to-a-web-page): sticky notes, arrows and highlights on a live page, then capture with the marks.
 - [Screenshot a social media post cleanly](https://gofully.app/guides/how-to-screenshot-a-social-media-post-cleanly): Element capture crops exactly to one post or comment.
 - [Screenshots for a slide deck](https://gofully.app/guides/how-to-make-screenshots-for-a-slide-deck): capture, crop to 16:9, hide private data and reuse a Beautify preset.
+- [Screenshot a scrolling panel inside a page](https://gofully.app/guides/how-to-screenshot-a-scrolling-panel-inside-a-page): Scrolling area captures a chat, feed or sidebar that scrolls on its own, with Auto-Scroll or Manual capture.
+- [Add speech bubble callouts to a screenshot](https://gofully.app/guides/how-to-add-speech-bubble-callouts-to-a-screenshot): editable callout bubbles, arrows and highlights in the editor.
+- [Add a window frame and border to a screenshot](https://gofully.app/guides/how-to-add-a-window-frame-and-border-to-a-screenshot): padding, corner radius, shadow, window frame and border in Beautify.
 
 ## Feature pages
 
