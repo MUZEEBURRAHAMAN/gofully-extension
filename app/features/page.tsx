@@ -1,4 +1,5 @@
 import { closeShot } from "@/components/site/hero-shot";
+import { PageJsonLd } from "@/components/page-jsonld";
 import { NewBadge } from "@/components/site/new-badge";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
 export default function FeaturesIndex() {
   return (
     <div className={s.page}>
+      <PageJsonLd breadcrumb={false} path="/features" name="Features" type="CollectionPage" description="Everything GoFully does: full page capture, screen recording, a video editor, redaction, annotation and on-device text reading." trail={[]} />
       <SiteNav />
       <main id="main">
         <section className={s.hero} aria-labelledby="features-title">

@@ -1,4 +1,5 @@
 import { closeShot } from "@/components/site/hero-shot";
+import { PageJsonLd } from "@/components/page-jsonld";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 export default function UseCasesIndex() {
   return (
     <div className={s.page}>
+      <PageJsonLd breadcrumb={false} path="/use-cases" name="Use cases" type="CollectionPage" description="How designers, developers, support teams, marketers and students use GoFully to capture, record and share." trail={[]} />
       <SiteNav />
       <main id="main">
         <section className={s.hero} aria-labelledby="uc-title">

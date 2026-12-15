@@ -145,7 +145,13 @@ const jsonLd = {
         "Chrome Screen Recorder",
         "GoFully Video Studio"
       ],
-      "applicationCategory": "UtilitiesApplication",
+      "applicationCategory": "BrowserApplication",
+      "applicationSubCategory": "Screenshot and screen recording",
+      "isAccessibleForFree": true,
+      "inLanguage": ["en", "de", "es", "fr", "pt-BR"],
+      "softwareRequirements": "Google Chrome or a Chromium browser (Microsoft Edge, Brave, Opera)",
+      "downloadUrl": "https://chromewebstore.google.com/detail/gofully-full-page-screens/akfbmhmdlbmljklgajkgoekobofhhofc",
+      "license": "https://github.com/MUZEEBURRAHAMAN/gofully-extension/blob/main/LICENSE",
       "operatingSystem": "Google Chrome, Chromium, Brave, Microsoft Edge",
       "offers": {
         "@type": "Offer",
@@ -198,6 +204,7 @@ const jsonLd = {
       "description":
         "The screenshot and screen recording studio that stays on your device: capture, record, redact, measure, read text, mark up and share.",
       "publisher": { "@id": "https://gofully.app/#organization" },
+      "inLanguage": "en",
     },
     {
       "@type": "Organization",
@@ -223,36 +230,6 @@ const jsonLd = {
       "url": "https://gofully.app/",
       "sameAs": [
         "https://github.com/MUZEEBURRAHAMAN"
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://gofully.app/#breadcrumb",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://gofully.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Guides",
-          "item": "https://gofully.app/guides"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Alternatives",
-          "item": "https://gofully.app/alternatives"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "FAQ",
-          "item": "https://gofully.app/faq"
-        }
       ]
     },
   ],

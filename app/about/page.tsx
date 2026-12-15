@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/page-jsonld";
 import Image from "next/image";
 import "@fontsource-variable/source-serif-4";
 import Link from "next/link";
@@ -49,6 +50,7 @@ const FOUND_ON = [
 export default function AboutPage() {
   return (
     <div className={s.page}>
+      <PageJsonLd path="/about" name="About GoFully" type="AboutPage" description="Why GoFully exists: full-page screenshots, screen recording and editing in one free Chrome extension, with no account, no uploads and no watermark." trail={[]} />
       <SiteNav />
 
       <main id="main" className={s.frame}>

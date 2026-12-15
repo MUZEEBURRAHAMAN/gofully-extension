@@ -9,6 +9,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaBand } from "@/components/site/content";
 import { AddToChrome } from "@/components/site/chrome-button";
 import { serializeJsonLd } from "@/components/json-ld";
+import { PageJsonLd } from "@/components/page-jsonld";
 import { FEATURES, type Feature } from "./data";
 import s from "./features.module.css";
 
@@ -37,6 +38,7 @@ export function FeaturePage({ feature: f }: { feature: Feature }) {
   return (
     <div className={s.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }} />
+      <PageJsonLd breadcrumb={false} path={`/features/${f.slug}`} name={f.name} description={f.metaDescription} trail={[{ name: "Features", path: "/features" }]} />
       <SiteNav />
 
       <main id="main">

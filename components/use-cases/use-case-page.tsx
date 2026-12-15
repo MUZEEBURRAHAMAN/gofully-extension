@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaBand } from "@/components/site/content";
 import { AddToChrome } from "@/components/site/chrome-button";
 import { serializeJsonLd } from "@/components/json-ld";
+import { PageJsonLd } from "@/components/page-jsonld";
 import { USE_CASES, type UseCase } from "./data";
 import s from "@/components/features/features.module.css";
 
@@ -36,6 +37,7 @@ export function UseCasePage({ useCase: u }: { useCase: UseCase }) {
   return (
     <div className={s.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }} />
+      <PageJsonLd breadcrumb={false} path={`/use-cases/${u.slug}`} name={`GoFully for ${u.who.toLowerCase()}`} description={u.metaDescription} trail={[{ name: "Use cases", path: "/use-cases" }]} />
       <SiteNav />
 
       <main id="main">
