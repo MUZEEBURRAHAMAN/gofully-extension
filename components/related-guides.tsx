@@ -12,6 +12,62 @@ export interface GuideMeta {
 
 export const ALL_GUIDES: GuideMeta[] = [
   {
+    slug: "how-to-take-a-scrolling-screenshot-on-linux",
+    title: "How to Take a Scrolling (Full Page) Screenshot on Linux in Chrome",
+    subtitle:
+      "Desktop tools capture the screen. Capture the whole page from inside the browser.",
+    tag: "Capture Tutorial",
+    readTime: "3 min read",
+  },
+  {
+    slug: "how-to-screenshot-a-page-behind-a-login",
+    title: "How to Screenshot a Page Behind a Login (Dashboards, Admin Panels and Intranets)",
+    subtitle:
+      "Online tools cannot sign in as you. An extension captures what your browser shows.",
+    tag: "Capture Tutorial",
+    readTime: "3 min read",
+  },
+  {
+    slug: "which-to-record-a-tab-a-window-or-the-whole-screen",
+    title: "Record a Tab, a Window or the Whole Screen? How to Choose in Chrome",
+    subtitle:
+      "What each option captures, and which gets click effects and Auto zoom.",
+    tag: "Screen Recording",
+    readTime: "4 min read",
+  },
+  {
+    slug: "how-to-pause-restart-and-count-down-a-screen-recording",
+    title: "How to Pause, Restart and Count Down a Screen Recording in Chrome",
+    subtitle:
+      "Countdown, pause, restart and discard from slim controls.",
+    tag: "Screen Recording",
+    readTime: "3 min read",
+  },
+  {
+    slug: "how-to-export-a-step-by-step-guide-as-markdown",
+    title: "How to Export a Step-by-Step Guide as Markdown (guide.md and One Image per Step)",
+    subtitle:
+      "A ZIP with guide.md and one JPG per step, ready for a repo or wiki.",
+    tag: "Workflow & Docs",
+    readTime: "4 min read",
+  },
+  {
+    slug: "how-to-change-the-language-in-gofully",
+    title: "How to Change the Language in GoFully (Interface Language and OCR Language)",
+    subtitle:
+      "Interface in five languages; text recognition in six.",
+    tag: "Settings",
+    readTime: "3 min read",
+  },
+  {
+    slug: "how-to-write-alt-text-for-screenshots",
+    title: "How to Write Good Alt Text for Screenshots (With Examples)",
+    subtitle:
+      "Describe what matters, keep it short, and repeat key text.",
+    tag: "Accessibility",
+    readTime: "4 min read",
+  },
+  {
     slug: "how-to-make-a-3d-mockup-from-a-screenshot",
     title: "How to Make a 3D Mockup From a Screenshot in Chrome (Tilt, Rotate and Presets)",
     subtitle:

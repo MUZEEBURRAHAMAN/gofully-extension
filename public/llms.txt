@@ -89,6 +89,13 @@ Status: v1.3.0 (December 2026) adds screen recording and the Video Studio.
 - [Does GoFully work offline?](https://gofully.app/guides/does-gofully-work-offline): capture, OCR, redaction, recording and export run on the device.
 - [Clear your screenshot history and recordings](https://gofully.app/guides/how-to-clear-your-screenshot-history-and-recordings): what is stored, where, and how to delete it.
 - [Save and share Beautify presets](https://gofully.app/guides/how-to-save-and-share-beautify-presets): export a .gofullypreset file and import it on a teammate's GoFully.
+- [Scrolling screenshot on Linux](https://gofully.app/guides/how-to-take-a-scrolling-screenshot-on-linux): desktop tools capture the screen; GoFully captures the whole page from inside Chrome or a Chromium browser.
+- [Screenshot a page behind a login](https://gofully.app/guides/how-to-screenshot-a-page-behind-a-login): online tools cannot sign in as you; an extension captures what your browser shows, on the device.
+- [Record a tab, a window or the whole screen](https://gofully.app/guides/which-to-record-a-tab-a-window-or-the-whole-screen): tab recordings get click ripples, shortcut captions and Auto zoom.
+- [Pause, restart and count down a recording](https://gofully.app/guides/how-to-pause-restart-and-count-down-a-screen-recording): countdown, Pause, Restart and Discard controls.
+- [Export a step-by-step guide as Markdown](https://gofully.app/guides/how-to-export-a-step-by-step-guide-as-markdown): a ZIP with guide.md and one JPG per step, or a PDF; up to 30 steps.
+- [Change the language in GoFully](https://gofully.app/guides/how-to-change-the-language-in-gofully): interface language and OCR language settings.
+- [Write alt text for screenshots](https://gofully.app/guides/how-to-write-alt-text-for-screenshots): what to describe, how long, and when to repeat text.
 
 ## Feature pages
 
