@@ -12,6 +12,38 @@ export interface GuideMeta {
 
 export const ALL_GUIDES: GuideMeta[] = [
   {
+    slug: "how-to-measure-spacing-fonts-and-colors-on-any-website",
+    title: "How to Measure Spacing, Fonts and Colors on Any Website (Without DevTools)",
+    subtitle:
+      "Hover for sizes, click two elements for the gap, drag a ruler, and save the specs.",
+    tag: "Design & Workflow",
+    readTime: "4 min read",
+  },
+  {
+    slug: "how-to-pick-a-color-from-a-webpage",
+    title: "How to Pick a Color From Any Webpage and Copy the Hex Code",
+    subtitle:
+      "Point at a color on a page or image and copy it as hex in one click.",
+    tag: "Design & Workflow",
+    readTime: "3 min read",
+  },
+  {
+    slug: "how-to-scan-a-qr-code-from-a-screenshot",
+    title: "How to Scan a QR Code From a Screenshot or Image (No Phone Needed)",
+    subtitle:
+      "GoFully reads QR codes and barcodes in a capture on your device.",
+    tag: "OCR & Productivity",
+    readTime: "3 min read",
+  },
+  {
+    slug: "how-to-screenshot-a-hover-menu-or-dropdown",
+    title: "How to Screenshot a Hover Menu, Tooltip or Dropdown That Disappears",
+    subtitle:
+      "Set a 3, 5 or 10 second delay, open the menu, and GoFully takes the shot.",
+    tag: "Capture Tutorial",
+    readTime: "3 min read",
+  },
+  {
     slug: "how-to-take-a-scrolling-screenshot-on-mac",
     title: "How to Take a Scrolling Screenshot on Mac (the Whole Page in One Image)",
     subtitle:

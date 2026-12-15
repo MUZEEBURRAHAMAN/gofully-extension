@@ -57,6 +57,10 @@ Status: v1.3.0 (December 2026) adds screen recording and the Video Studio.
 - [Free screen recorder for Chrome, no watermark](https://gofully.app/guides/free-screen-recorder-for-chrome-no-watermark): no watermark, no time limit, no account; recordings stay on the device.
 - [Record a Chrome tab with audio](https://gofully.app/guides/how-to-record-a-chrome-tab-with-audio): tab sound, microphone or both, and what Chrome can share on each system.
 - [Best free screen recorders for Chrome](https://gofully.app/guides/best-free-screen-recorders-for-chrome): GoFully, Loom and Screencastify compared on free-plan limits.
+- [Measure spacing, fonts and colors](https://gofully.app/guides/how-to-measure-spacing-fonts-and-colors-on-any-website): hover for size, padding, margin and text style; click two elements for the gap; drag a ruler; save the specs.
+- [Pick a color from a webpage](https://gofully.app/guides/how-to-pick-a-color-from-a-webpage): press C in Measure, click any pixel, and the color is copied as hex.
+- [Scan a QR code from a screenshot](https://gofully.app/guides/how-to-scan-a-qr-code-from-a-screenshot): QR codes and barcodes in a capture are read on the device; Find codes lists every code in the editor.
+- [Screenshot a hover menu or dropdown](https://gofully.app/guides/how-to-screenshot-a-hover-menu-or-dropdown): a 3, 5 or 10 second delay with an on-page countdown that is left out of the image.
 
 ## Feature pages
 
