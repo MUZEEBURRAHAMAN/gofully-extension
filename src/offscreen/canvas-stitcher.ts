@@ -53,8 +53,9 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
             ),
           ]);
 
+        // tesseract.js 5+: the language is loaded and the engine initialised when the worker is created.
         worker = await withTimeout(
-          createWorker({
+          createWorker(ocrLang, 1 /* OEM.LSTM_ONLY */, {
             workerPath,
             corePath,
             langPath,
@@ -68,15 +69,21 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
           "starting engine"
         );
 
-        await withTimeout(worker.loadLanguage(ocrLang), "loading language");
-        await withTimeout(worker.initialize(ocrLang), "initializing engine");
-        const ret: any = await withTimeout(worker.recognize(dataUrl), "recognizing text", 30000);
+        // Word boxes need the block tree, which tesseract.js 6+ only returns when asked for.
+        const ret: any = await withTimeout(
+          worker.recognize(dataUrl, {}, { text: true, blocks: !!wantWords }),
+          "recognizing text",
+          30000
+        );
         const text = (ret?.data?.text || "").trim();
         if (wantWords) {
           // Word boxes in the image's own pixels, tagged with the line they sit on,
           // for features that need to know WHERE text is (smart redact, search).
           const words: { text: string; x0: number; y0: number; x1: number; y1: number; line: number }[] = [];
-          (ret?.data?.lines || []).forEach((ln: any, li: number) => {
+          const lines: any[] = (ret?.data?.blocks || []).flatMap((bl: any) =>
+            (bl.paragraphs || []).flatMap((pa: any) => pa.lines || [])
+          );
+          lines.forEach((ln: any, li: number) => {
             for (const w of ln.words || []) {
               const b = w.bbox || {};
               if (typeof w.text === "string" && w.text.trim() && typeof b.x0 === "number") {
