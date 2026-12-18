@@ -13,7 +13,7 @@ const CWS_URL = cwsLink("guide-privacy-first-screenshot-tools");
 export const metadata: Metadata = {
   title: "Privacy-First Screenshot Tools (2026)",
   description:
-    "Most screenshot extensions upload your images to external servers. Learn why offline-first tools protect your data — and which Chrome extensions actually keep everything local.",
+    "Many screenshot extensions upload your images. Why tools that work on your device protect your data, and which Chrome extensions keep everything local.",
   alternates: { canonical: "https://gofully.app/guides/privacy-first-screenshot-tools" },
   twitter: { card: "summary_large_image", images: ["/og/guide/privacy-first-screenshot-tools"] },
   openGraph: { images: ["/og/guide/privacy-first-screenshot-tools"],

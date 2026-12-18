@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-record-your-screen-and-webcam-together",
   metaTitle: "How to Record Your Screen and Webcam Together in Chrome",
-  metaDescription: "Record your screen and webcam at the same time in Chrome, then place your camera as a bubble, circle, side by side or full screen. Free, no watermark, no account.",
+  metaDescription: "Record your screen and webcam together in Chrome, then show your camera as a bubble, circle, side by side or full screen. Free, no watermark.",
   title: "How to Record Your Screen and Webcam Together in Chrome (Free)",
   eyebrow: "Screen recording",
   lede: "A face in the corner makes a walkthrough feel personal. The trick is to record screen and camera as separate tracks, so you can place yourself afterwards.",

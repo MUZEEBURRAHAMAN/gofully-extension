@@ -12,7 +12,7 @@ import s from "@/components/features/features.module.css";
 export const metadata: Metadata = {
   title: "Use Cases for Teams",
   description:
-    "How teams use GoFully: bug reports for developers and QA, spacing checks for designers, redacted answers for support, demos for product and marketing, lessons for teachers.",
+    "How teams use GoFully: bug reports for QA, spacing checks for designers, redacted replies for support, demos for marketing and lessons for teachers.",
   alternates: { canonical: "https://gofully.app/use-cases" },
   openGraph: { images: ["/og-image.png"],
     title: "GoFully use cases",

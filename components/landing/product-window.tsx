@@ -55,6 +55,14 @@ export function ProductWindow() {
     return () => clearTimeout(t);
   }, [i, auto, paused, held]);
 
+  // Only the scene on show and the next one are drawn, so the page HTML carries one scene instead of five;
+  // each is drawn when the tour or a tab reaches it, and stays (switching back is instant).
+  const [drawn, setDrawn] = useState<number[]>([0]);
+  useEffect(() => {
+    const next = (i + 1) % TABS.length;
+    setDrawn((d) => (d.includes(i) && d.includes(next) ? d : [...new Set([...d, i, next])]));
+  }, [i]);
+
   const tab = TABS[i];
   const running = auto && !paused && !held;
 
@@ -96,7 +104,7 @@ export function ProductWindow() {
         <div className={s.stage} id="pw-panel" role="tabpanel" aria-labelledby={`pw-tab-${tab.id}`} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
           {TABS.map((t, n) => (
             <div key={t.id} role="img" aria-label={t.alt} aria-hidden={n !== i} className={`${s.scene} ${n === i ? s.sceneOn : ""}`} data-scene={t.id}>
-              <Scene id={t.id} />
+              {drawn.includes(n) && <Scene id={t.id} />}
             </div>
           ))}
         </div>

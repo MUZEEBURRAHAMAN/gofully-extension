@@ -1,6 +1,6 @@
 // Feature pages: one entry per page under /features. Every claim here is traced to the extension:
 // the popup's modes (src/popup/popup.html), the release notes (app/roadmap/page.tsx) and the guides.
-// Screenshots are the browser window alone (public/landing/win, scripts/landing-shots/crop-windows.mjs).
+// Each img names a scene drawn by components/site/product-shot.tsx; real-shot.ts maps it to the real screenshot for search engines.
 
 export type FeatureRow = { title: string; body: string; points: string[]; img: string; alt: string };
 export type Feature = {
@@ -28,7 +28,7 @@ export const FEATURES: Feature[] = [
     name: "Full page screenshot",
     note: "The whole page as one image",
     metaTitle: "Full Page Screenshot for Chrome, Free",
-    metaDescription: "Capture a whole web page as one image in one click. GoFully scrolls, stitches and keeps sticky headers from repeating. Save PNG, JPG, WebP or PDF. Free, on your device.",
+    metaDescription: "Capture a whole web page as one image in one click. GoFully scrolls, stitches and stops sticky headers repeating. Save PNG, JPG, WebP or PDF. Free.",
     eyebrow: "Full page screenshot",
     title: "The whole page,",
     titleGrey: " in one image.",
@@ -122,7 +122,7 @@ export const FEATURES: Feature[] = [
     name: "Video Studio",
     note: "Zoom, text, blur, MP4",
     metaTitle: "Free Video Editor for Screen Recordings",
-    metaDescription: "Edit screen recordings into demos in GoFully’s Video Studio: trim, speed up, auto zoom on clicks, text, blur and camera layouts. Export MP4 or WebM on your device.",
+    metaDescription: "Edit screen recordings into demos in GoFully's Video Studio: trim, speed up, auto zoom on clicks, text, blur and camera layouts. Export MP4 or WebM.",
     eyebrow: "Video Studio",
     title: "Edit it into a demo",
     titleGrey: " worth sharing.",

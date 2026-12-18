@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-take-a-full-page-screenshot-on-a-chromebook",
   metaTitle: "How to Take a Full Page Screenshot on a Chromebook",
-  metaDescription: "A Chromebook screenshot only captures the screen. Here is how to capture a whole scrolling webpage as one image on ChromeOS with a free Chrome extension, in one shortcut.",
+  metaDescription: "A Chromebook screenshot only captures the screen. Capture a whole scrolling webpage as one image on ChromeOS with a free extension, in one shortcut.",
   title: "How to Take a Full Page (Scrolling) Screenshot on a Chromebook",
   eyebrow: "Capture tutorial",
   lede: "ChromeOS has a handy screenshot tool, but it stops at the edge of the screen. A Chrome extension can capture the whole page.",

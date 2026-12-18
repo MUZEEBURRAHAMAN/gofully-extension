@@ -37,7 +37,7 @@ export function FeaturePage({ feature: f }: { feature: Feature }) {
   return (
     <div className={s.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }} />
-      <PageJsonLd breadcrumb={false} path={`/features/${f.slug}`} name={f.name} description={f.metaDescription} trail={[{ name: "Features", path: "/features" }]} />
+      <PageJsonLd breadcrumb={false} path={`/features/${f.slug}`} name={f.name} description={f.metaDescription} trail={[{ name: "Features", path: "/features" }]} images={[{ src: f.hero.img, alt: f.hero.alt }, ...f.rows.map((r) => ({ src: r.img, alt: r.alt }))]} />
       <SiteNav />
 
       <main id="main">

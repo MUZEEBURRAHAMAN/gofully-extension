@@ -9,12 +9,12 @@ import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
   title: "Auto-Redact Emails, Cards and API Keys",
-  description: "GoFully's Auto-redact reads your screenshot on your device and covers emails, card numbers, phone numbers, ID numbers, IP addresses and API keys with black boxes you review before export.",
+  description: "Auto-redact reads your screenshot on your device and covers emails, card numbers, phones, IDs, IP addresses and API keys. You review before export.",
   alternates: { canonical: "https://gofully.app/guides/how-to-auto-redact-sensitive-info" },
   twitter: { card: "summary_large_image", images: ["/og/guide/how-to-auto-redact-sensitive-info"] },
   openGraph: { images: ["/og/guide/how-to-auto-redact-sensitive-info"],
     title: "How to Auto-Redact Emails, Card Numbers and API Keys in Screenshots \u2014 GoFully",
-    description: "GoFully's Auto-redact reads your screenshot on your device and covers emails, card numbers, phone numbers, ID numbers, IP addresses and API keys with black boxes you review before export.",
+    description: "Auto-redact reads your screenshot on your device and covers emails, card numbers, phones, IDs, IP addresses and API keys. You review before export.",
     url: "https://gofully.app/guides/how-to-auto-redact-sensitive-info",
     siteName: "GoFully",
   },
@@ -26,7 +26,7 @@ const articleJsonLd = {
   "@id": "https://gofully.app/guides/how-to-auto-redact-sensitive-info#article",
   url: "https://gofully.app/guides/how-to-auto-redact-sensitive-info",
   headline: "How to Auto-Redact Emails, Card Numbers and API Keys in Screenshots",
-  description: "GoFully's Auto-redact reads your screenshot on your device and covers emails, card numbers, phone numbers, ID numbers, IP addresses and API keys with black boxes you review before export.",
+  description: "Auto-redact reads your screenshot on your device and covers emails, card numbers, phones, IDs, IP addresses and API keys. You review before export.",
   isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-10-18",
   dateModified: "2026-10-18",

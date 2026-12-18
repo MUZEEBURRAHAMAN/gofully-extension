@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-measure-spacing-fonts-and-colors-on-any-website",
   metaTitle: "How to Measure Spacing, Fonts and Colors on Any Website",
-  metaDescription: "Measure element sizes, padding, margin and the gap between two elements on any live website, check fonts and colors, and capture the specs. A free Chrome pixel ruler.",
+  metaDescription: "Measure sizes, padding, margins and gaps on any live website, check fonts and colors, and capture the specs. A free pixel ruler for Chrome.",
   title: "How to Measure Spacing, Fonts and Colors on Any Website (Without DevTools)",
   eyebrow: "Measure",
   lede: "You do not need to open DevTools to see how big something is or how far apart two things are. Hover, click and read the numbers.",

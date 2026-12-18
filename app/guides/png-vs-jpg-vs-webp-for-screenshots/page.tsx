@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "png-vs-jpg-vs-webp-for-screenshots",
   metaTitle: "PNG vs JPG vs WebP for Screenshots: Which Should You Use?",
-  metaDescription: "Which image format is best for screenshots: PNG, JPG, WebP or PDF? A plain guide to quality, file size and where each works, and how to save any of them with GoFully.",
+  metaDescription: "PNG, JPG, WebP or PDF: which format is best for screenshots? Quality, file size and where each works, and how to save any of them with GoFully.",
   title: "PNG vs JPG vs WebP for Screenshots: Which Format Should You Save?",
   eyebrow: "Export",
   lede: "The right format keeps text sharp, keeps files small and opens everywhere. The wrong one makes text fuzzy or a file huge.",

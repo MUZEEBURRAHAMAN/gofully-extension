@@ -13,7 +13,7 @@ const CWS_URL = cwsLink("guide-best-full-page-screenshot-extensions");
 export const metadata: Metadata = {
   title: "Best Full Page Screenshot Chrome Extensions (2026)",
   description:
-    "A fact-checked comparison of the best full page screenshot extensions for Chrome — GoFully, GoFullPage, Awesome Screenshot, FireShot, and Nimbus — by capture modes, OCR, pricing, and privacy.",
+    "The best full page screenshot extensions for Chrome compared: GoFully, GoFullPage, Awesome Screenshot, FireShot and Nimbus, by features, price and privacy.",
   alternates: { canonical: "https://gofully.app/guides/best-full-page-screenshot-extensions" },
   twitter: { card: "summary_large_image", images: ["/og/guide/best-full-page-screenshot-extensions"] },
   openGraph: { images: ["/og/guide/best-full-page-screenshot-extensions"],

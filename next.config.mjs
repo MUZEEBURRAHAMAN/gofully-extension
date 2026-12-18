@@ -1,3 +1,9 @@
+import { createHash } from "crypto";
+import { readFileSync } from "fs";
+
+// Version of the icon sheet (/icons.svg): changes when the icons do, so browsers fetch the new file.
+const iconsVersion = createHash("sha1").update(readFileSync(new URL("./src/ui/ds/icons.ts", import.meta.url))).digest("hex").slice(0, 10);
+
 const isProd = process.env.NODE_ENV === "production";
 
 // Next.js emits inline bootstrap scripts, so 'unsafe-inline' stays until nonces are wired in (see docs/qa-security-review.md).
@@ -32,6 +38,7 @@ export const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: { GF_ICONS_VERSION: iconsVersion },
   reactStrictMode: true,
   images: {
     formats: ["image/avif", "image/webp"],

@@ -36,7 +36,7 @@ export function UseCasePage({ useCase: u }: { useCase: UseCase }) {
   return (
     <div className={s.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }} />
-      <PageJsonLd breadcrumb={false} path={`/use-cases/${u.slug}`} name={`GoFully for ${u.who.toLowerCase()}`} description={u.metaDescription} trail={[{ name: "Use cases", path: "/use-cases" }]} />
+      <PageJsonLd breadcrumb={false} path={`/use-cases/${u.slug}`} name={`GoFully for ${u.who.toLowerCase()}`} description={u.metaDescription} trail={[{ name: "Use cases", path: "/use-cases" }]} images={[{ src: u.hero.img, alt: u.hero.alt }, ...u.jobs.map((j) => ({ src: j.img, alt: j.alt }))]} />
       <SiteNav />
 
       <main id="main">

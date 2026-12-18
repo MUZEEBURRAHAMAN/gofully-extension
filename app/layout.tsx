@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
   applicationName: "GoFully",
   description:
-    "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Everything stays on your device, with no account.",
+    "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Stays on your device, no account.",
   keywords: [
     "full page screenshot",
     "screen recorder",
@@ -98,7 +98,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "GoFully: Free Full Page Screenshot & Screen Recorder for Chrome",
     description:
-      "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Everything stays on your device, with no account.",
+      "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Stays on your device, no account.",
     url: "https://gofully.app",
     siteName: "GoFully",
     images: [
@@ -115,7 +115,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "GoFully: Free Full Page Screenshot & Screen Recorder for Chrome",
-    description: "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Everything stays on your device, with no account.",
+    description: "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Stays on your device, no account.",
     images: ["https://gofully.app/og-image.png"],
   },
 };
@@ -169,7 +169,13 @@ const jsonLd = {
         "The screenshot and screen recording studio for Chrome that stays on your device: full page, element and area capture, screen and camera recording with a video editor, redact before you capture, measure, on-device OCR, markup and PDF export.",
       "url": "https://gofully.app/",
       "image": "https://gofully.app/logo.png",
-      "screenshot": "https://gofully.app/og-image.png",
+      "screenshot": [
+        "https://gofully.app/landing/full-page-2.webp",
+        "https://gofully.app/landing/record-1.webp",
+        "https://gofully.app/landing/record-3.webp",
+        "https://gofully.app/landing/redact-page-3.webp",
+        "https://gofully.app/landing/measure-3.webp",
+      ],
       "softwareVersion": "1.3.0",
       "installUrl": "https://chromewebstore.google.com/detail/gofully-full-page-screens/akfbmhmdlbmljklgajkgoekobofhhofc",
       "author": { "@id": "https://gofully.app/#person" },

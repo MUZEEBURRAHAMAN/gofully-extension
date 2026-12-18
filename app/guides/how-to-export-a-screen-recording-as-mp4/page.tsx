@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-export-a-screen-recording-as-mp4",
   metaTitle: "How to Export a Screen Recording as MP4 (Free, No Watermark)",
-  metaDescription: "Export a Chrome screen recording as an MP4 or WebM at 720p, 1080p or original size, 30 or 60 fps, with no watermark. Made on your device, with a size estimate first.",
+  metaDescription: "Export a Chrome screen recording as MP4 or WebM at 720p, 1080p or original size, 30 or 60 fps, with no watermark. Made on your device.",
   title: "How to Export a Screen Recording as an MP4 (or WebM) in Chrome",
   eyebrow: "Video Studio",
   lede: "Some apps will not open a WebM file. Here is how to get an MP4 and pick the size, frame rate and file name.",

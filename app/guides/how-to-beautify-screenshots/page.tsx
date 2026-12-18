@@ -10,7 +10,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "How to Beautify Screenshots (Free)",
   description:
-    "Turn raw browser screenshots into polished, presentation-ready images with custom backgrounds, browser frames, padding, and shadows — no Photoshop or paid tools needed.",
+    "Turn browser screenshots into polished images with backgrounds, browser frames, padding and shadows, with no Photoshop or paid tools needed.",
   alternates: { canonical: "https://gofully.app/guides/how-to-beautify-screenshots" },
   twitter: { card: "summary_large_image", images: ["/og/guide/how-to-beautify-screenshots"] },
   openGraph: { images: ["/og/guide/how-to-beautify-screenshots"],

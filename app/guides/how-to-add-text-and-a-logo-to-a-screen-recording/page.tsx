@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-add-text-and-a-logo-to-a-screen-recording",
   metaTitle: "How to Add Text, a Logo and Callouts to a Screen Recording",
-  metaDescription: "Add titles, text callouts, your logo and images to a screen recording with a free editor in Chrome. Each gets its own timeline lane. Export an MP4 with no watermark.",
+  metaDescription: "Add titles, text callouts, your logo and images to a screen recording with a free editor in Chrome, each on its own lane. Export an MP4, no watermark.",
   title: "How to Add Text, a Logo and Callouts to a Screen Recording",
   eyebrow: "Video Studio",
   lede: "A title, a label on the right button and your logo turn a raw recording into something you can send to a customer.",

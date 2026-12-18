@@ -1,3 +1,4 @@
+import { shotObjects } from "@/components/site/real-shot";
 import { serializeJsonLd } from "@/components/json-ld";
 
 const SITE = "https://gofully.app";
@@ -13,6 +14,7 @@ export function PageJsonLd({
   type = "WebPage",
   trail,
   breadcrumb = true,
+  images,
 }: {
   path: string;
   name: string;
@@ -22,6 +24,8 @@ export function PageJsonLd({
   trail: { name: string; path: string }[];
   /** False when the page already renders <Breadcrumbs>, which emits its own list. */
   breadcrumb?: boolean;
+  /** Real screenshots that show what the page describes (see components/site/real-shot.ts). */
+  images?: { src: string; alt: string }[];
 }) {
   const url = `${SITE}${path}`;
   const data = {
@@ -37,6 +41,7 @@ export function PageJsonLd({
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@id": `${SITE}/#software` },
         publisher: { "@id": `${SITE}/#organization` },
+        ...(images?.length ? { primaryImageOfPage: shotObjects(images)[0], image: shotObjects(images) } : {}),
         ...(breadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
       },
       ...(breadcrumb ? [{

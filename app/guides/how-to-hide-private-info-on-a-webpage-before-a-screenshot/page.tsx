@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-hide-private-info-on-a-webpage-before-a-screenshot",
   metaTitle: "How to Hide Private Info on a Webpage Before a Screenshot",
-  metaDescription: "Cover emails, card numbers, phone numbers and API keys on a live page before you capture it, including full-page captures. Redact page in GoFully, free, nothing uploaded.",
+  metaDescription: "Cover emails, card numbers, phones and API keys on a live page before you capture it, full page included, with GoFully's Redact page. Nothing uploaded.",
   title: "How to Hide Private Info on a Webpage Before You Take a Screenshot",
   eyebrow: "Privacy",
   lede: "Blurring after the fact works, but it is easy to miss something. Covering the page first means the private parts never reach the image.",

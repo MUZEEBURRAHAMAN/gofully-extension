@@ -10,7 +10,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "Extract Text in Multiple Languages (OCR)",
   description:
-    "Learn how GoFully's on-device multi-language OCR lets you extract Spanish, French, German, Portuguese, and Chinese text from images and locked web apps — 100% locally in Chrome.",
+    "Copy Spanish, French, German, Portuguese and Chinese text out of images and locked web apps with GoFully's OCR, which runs on your device in Chrome.",
   alternates: { canonical: "https://gofully.app/guides/how-to-extract-text-in-multiple-languages-ocr" },
   twitter: { card: "summary_large_image", images: ["/og/guide/how-to-extract-text-in-multiple-languages-ocr"] },
   openGraph: { images: ["/og/guide/how-to-extract-text-in-multiple-languages-ocr"],

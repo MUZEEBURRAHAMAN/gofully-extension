@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-screenshot-a-hover-menu-or-dropdown",
   metaTitle: "How to Screenshot a Hover Menu, Tooltip or Dropdown",
-  metaDescription: "Capture a dropdown, hover menu or tooltip that disappears when you click away. Set a 3, 5 or 10 second delay in GoFully, open the menu, and it takes the shot for you.",
+  metaDescription: "Capture a dropdown, hover menu or tooltip that vanishes when you click away: set a 3, 5 or 10 second delay, open the menu, and GoFully takes the shot.",
   title: "How to Screenshot a Hover Menu, Tooltip or Dropdown That Disappears",
   eyebrow: "Capture tutorial",
   lede: "Click the capture button and the menu closes. A delay gives you time to open it first, and the countdown stays out of the picture.",

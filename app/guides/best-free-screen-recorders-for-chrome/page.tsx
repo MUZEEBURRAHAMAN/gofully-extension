@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "best-free-screen-recorders-for-chrome",
   metaTitle: "Best Free Screen Recorders for Chrome (2026)",
-  metaDescription: "A fair comparison of free screen recorders for Chrome in 2026: GoFully, Loom and Screencastify. Limits, watermarks, accounts, editing and where videos are stored.",
+  metaDescription: "A fair comparison of free screen recorders for Chrome in 2026: GoFully, Loom and Screencastify. Limits, watermarks, accounts, editing and storage.",
   title: "Best Free Screen Recorders for Chrome in 2026 (Limits, Watermarks, Accounts)",
   eyebrow: "Comparison",
   lede: "The right free recorder depends on whether you need to share a link or keep a file. Here is how three popular choices compare, using the limits on their free plans.",

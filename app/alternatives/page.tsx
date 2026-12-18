@@ -9,7 +9,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "Chrome Screenshot & Recorder Alternatives (2026)",
   description:
-    "Compare GoFully with GoFullPage, Awesome Screenshot, FireShot, Nimbus, Loom and Screencastify: screenshots, screen recording and editing, free and on your device.",
+    "Compare GoFully with GoFullPage, Awesome Screenshot, FireShot, Nimbus, Loom and Screencastify: capture, recording and editing, free and on your device.",
   alternates: { canonical: "https://gofully.app/alternatives" },
   openGraph: { images: ["/og-image.png"],
     title: "Best Chrome Screenshot & Screen Recorder Alternatives (2026) — GoFully",

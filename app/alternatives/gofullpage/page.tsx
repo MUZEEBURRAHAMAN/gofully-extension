@@ -9,7 +9,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "GoFully vs GoFullPage (2026)",
   description:
-    "Looking for a GoFullPage alternative? Compare GoFully vs GoFullPage: capture modes, local OCR, annotation, redaction, and export formats — all free, no account, no premium paywall.",
+    "Looking for a GoFullPage alternative? Compare capture modes, local OCR, annotation, redaction and export formats. GoFully is free, with no account.",
   alternates: { canonical: "https://gofully.app/alternatives/gofullpage" },
   openGraph: { images: ["/og-image.png"],
     title: "GoFully vs GoFullPage — Free Full Page Screenshot Comparison",

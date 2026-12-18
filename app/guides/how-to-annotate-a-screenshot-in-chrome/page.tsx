@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-annotate-a-screenshot-in-chrome",
   metaTitle: "How to Annotate a Screenshot in Chrome (Arrows, Text, Blur)",
-  metaDescription: "Annotate a screenshot in Chrome with arrows, callouts, numbered steps, a spotlight, highlighter and blur. Free editor, nothing uploaded. Or draw on the live page first.",
+  metaDescription: "Annotate a screenshot in Chrome with arrows, callouts, numbered steps, a spotlight, highlighter and blur. A free editor, with nothing uploaded.",
   title: "How to Annotate a Screenshot in Chrome (Arrows, Callouts, Numbered Steps and Blur)",
   eyebrow: "Annotate",
   lede: "A screenshot with no markup makes people hunt for the point. A single arrow and a number can save a whole message.",

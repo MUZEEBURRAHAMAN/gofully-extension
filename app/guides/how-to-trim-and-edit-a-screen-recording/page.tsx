@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-trim-and-edit-a-screen-recording",
   metaTitle: "How to Trim and Edit a Screen Recording for Free",
-  metaDescription: "Trim, split, speed up and clean up a screen recording in Chrome with a free video editor. Cut mistakes, add text and blur, fix the sound and export an MP4. No account.",
+  metaDescription: "Trim, split, speed up and clean up a screen recording in Chrome with a free editor: cut mistakes, add text and blur, fix the sound, export an MP4.",
   title: "How to Trim and Edit a Screen Recording (Cut Mistakes, Speed Up, Export)",
   eyebrow: "Video Studio",
   lede: "Nobody records a perfect take. Cut the false start and the long pauses, speed up the slow part and send something short.",

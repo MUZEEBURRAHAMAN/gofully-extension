@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-take-a-high-resolution-screenshot-of-a-webpage",
   metaTitle: "How to Take a High-Resolution Screenshot of a Webpage (4K)",
-  metaDescription: "Capture a sharp, high-resolution screenshot of a webpage in Chrome and export it at native resolution, 1080p or 4K UHD. Tips for crisp text. Free, nothing uploaded.",
+  metaDescription: "Take a sharp, high-resolution screenshot of a webpage in Chrome and export at native size, 1080p or 4K UHD, with tips for crisp text. Free.",
   title: "How to Take a High-Resolution (4K) Screenshot of a Webpage in Chrome",
   eyebrow: "Capture tutorial",
   lede: "A blurry screenshot usually comes from a small window, a zoomed browser or a low export size. A few settings make it sharp.",

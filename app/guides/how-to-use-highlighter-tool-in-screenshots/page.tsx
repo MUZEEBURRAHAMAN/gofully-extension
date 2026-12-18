@@ -10,7 +10,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "Use the Highlighter Tool in Screenshots",
   description:
-    "Learn how GoFully's smart highlighter tool with semi-transparent blending and straight-line snapping lets you emphasize key UI elements cleanly without obscuring text.",
+    "Use GoFully's highlighter, with see-through ink and straight-line snapping, to point out key parts of a screenshot without hiding the text.",
   alternates: { canonical: "https://gofully.app/guides/how-to-use-highlighter-tool-in-screenshots" },
   twitter: { card: "summary_large_image", images: ["/og/guide/how-to-use-highlighter-tool-in-screenshots"] },
   openGraph: { images: ["/og/guide/how-to-use-highlighter-tool-in-screenshots"],

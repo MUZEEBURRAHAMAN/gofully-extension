@@ -9,7 +9,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "GoFully vs Nimbus Capture (2026)",
   description:
-    "Looking for a fast, lightweight alternative to Nimbus Capture? Compare GoFully vs Nimbus: zero workspace bloat, on-device OCR, and free PDF exports with no subscriptions.",
+    "Looking for a lighter Nimbus Capture alternative? Compare GoFully vs Nimbus: no workspace, on-device OCR and free PDF export, with no subscription.",
   alternates: { canonical: "https://gofully.app/alternatives/nimbus" },
   openGraph: { images: ["/og-image.png"],
     title: "GoFully vs Nimbus Capture — Fast, Lightweight Alternative (2026)",

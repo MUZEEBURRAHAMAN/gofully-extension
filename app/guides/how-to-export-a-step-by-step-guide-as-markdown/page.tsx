@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-export-a-step-by-step-guide-as-markdown",
   metaTitle: "How to Export a Step-by-Step Guide as Markdown With Images",
-  metaDescription: "Turn screenshots into a how-to guide and export it as Markdown plus images, or a PDF. A ZIP with guide.md and one JPG per step for GitHub, wikis and docs. Free in Chrome.",
+  metaDescription: "Turn screenshots into a how-to guide and export Markdown plus images, or a PDF: a ZIP with guide.md and one JPG per step, for GitHub, wikis and docs.",
   title: "How to Export a Step-by-Step Guide as Markdown (guide.md and One Image per Step)",
   eyebrow: "Workflow",
   lede: "Documentation teams live in Markdown. Capture the steps once and get a folder you can drop straight into a repository or a wiki.",

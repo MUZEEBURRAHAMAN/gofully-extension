@@ -9,9 +9,9 @@ const URL = "https://gofully.app/alternatives/screencastify";
 
 export const metadata: Metadata = {
   title: "GoFully vs Screencastify (2026)",
-  description: "Looking for a Screencastify alternative? GoFully records your screen and camera with no watermark and no video limit, edits with zooms, text and blur, and exports MP4 on your device.",
+  description: "Looking for a Screencastify alternative? GoFully records screen and camera with no watermark or video limit, edits with zooms and blur, and exports MP4.",
   alternates: { canonical: URL },
-  openGraph: { images: ["/og-image.png"], title: "GoFully vs Screencastify — Free Screen Recorder Alternative (2026) — GoFully", description: "Looking for a Screencastify alternative? GoFully records your screen and camera with no watermark and no video limit, edits with zooms, text and blur, and exports MP4 on your device.", url: URL, siteName: "GoFully" },
+  openGraph: { images: ["/og-image.png"], title: "GoFully vs Screencastify — Free Screen Recorder Alternative (2026) — GoFully", description: "Looking for a Screencastify alternative? GoFully records screen and camera with no watermark or video limit, edits with zooms and blur, and exports MP4.", url: URL, siteName: "GoFully" },
 };
 
 const articleJsonLd = {
@@ -20,7 +20,7 @@ const articleJsonLd = {
   "@id": `${URL}#article`,
   url: URL,
   headline: "GoFully vs Screencastify — Free Screen Recorder Alternative (2026)",
-  description: "Looking for a Screencastify alternative? GoFully records your screen and camera with no watermark and no video limit, edits with zooms, text and blur, and exports MP4 on your device.",
+  description: "Looking for a Screencastify alternative? GoFully records screen and camera with no watermark or video limit, edits with zooms and blur, and exports MP4.",
   isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-12-01",
   dateModified: "2026-12-01",

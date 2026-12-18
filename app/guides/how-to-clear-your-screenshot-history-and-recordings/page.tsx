@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-clear-your-screenshot-history-and-recordings",
   metaTitle: "How to Clear Your Screenshot History and Recordings in GoFully",
-  metaDescription: "Delete GoFully's capture history, the text read from screenshots, saved recordings and pins. What is stored, where, and how to remove it. Everything stays on your device.",
+  metaDescription: "Delete GoFully's capture history, text read from screenshots, saved recordings and pins: what is stored, where, and how to remove it from your device.",
   title: "How to Clear Your Screenshot History and Recordings (and What GoFully Stores)",
   eyebrow: "Privacy",
   lede: "Everything GoFully remembers is on your own device, and you decide when to remove it.",

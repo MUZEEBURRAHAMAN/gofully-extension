@@ -10,7 +10,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "Screenshot Tool for Developers and QA",
   description:
-    "Why GoFully fits developer and QA bug-report workflows: full-page capture for long dashboards, one-click redaction for secrets, OCR for error text, and PDF export straight into your ticket.",
+    "GoFully for developer and QA bug reports: full page capture of long dashboards, redaction of secrets, OCR for error text and PDF export for tickets.",
   alternates: { canonical: "https://gofully.app/guides/screenshot-tool-for-developers-and-qa" },
   twitter: { card: "summary_large_image", images: ["/og/guide/screenshot-tool-for-developers-and-qa"] },
   openGraph: { images: ["/og/guide/screenshot-tool-for-developers-and-qa"],
@@ -29,7 +29,7 @@ const articleJsonLd = {
   url: "https://gofully.app/guides/screenshot-tool-for-developers-and-qa",
   headline: "The Screenshot Workflow Built for Developers & QA",
   description:
-    "Why GoFully fits developer and QA bug-report workflows: full-page capture for long dashboards, one-click redaction for secrets, OCR for error text, and PDF export straight into your ticket.",
+    "GoFully for developer and QA bug reports: full page capture of long dashboards, redaction of secrets, OCR for error text and PDF export for tickets.",
   isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-08",
   dateModified: "2026-09-08",

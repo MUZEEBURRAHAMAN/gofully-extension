@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-scan-a-qr-code-from-a-screenshot",
   metaTitle: "How to Scan a QR Code From a Screenshot or Image",
-  metaDescription: "Read a QR code or barcode from a screenshot or any image on your computer, with no phone. GoFully finds codes in a capture on your device and lists the links. Free.",
+  metaDescription: "Read a QR code or barcode from a screenshot or image on your computer, with no phone. GoFully finds codes on your device and lists the links. Free.",
   title: "How to Scan a QR Code From a Screenshot or Image (No Phone Needed)",
   eyebrow: "Text and codes",
   lede: "A QR code on your computer screen is awkward to scan with a phone. Capture it instead and let the browser read it.",

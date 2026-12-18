@@ -9,12 +9,12 @@ import { serializeJsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
   title: "Draw on a Live Website and Capture It",
-  description: "Use GoFully's Draw on Page to sketch arrows, highlight text and add sticky notes right on a live website, then capture the visible area or the full page with your marks in place.",
+  description: "Draw arrows, highlight text and add sticky notes on a live website with GoFully, then capture the visible area or the full page with your marks.",
   alternates: { canonical: "https://gofully.app/guides/how-to-draw-on-a-live-website" },
   twitter: { card: "summary_large_image", images: ["/og/guide/how-to-draw-on-a-live-website"] },
   openGraph: { images: ["/og/guide/how-to-draw-on-a-live-website"],
     title: "How to Draw on Any Live Website and Capture It with Your Marks \u2014 GoFully",
-    description: "Use GoFully's Draw on Page to sketch arrows, highlight text and add sticky notes right on a live website, then capture the visible area or the full page with your marks in place.",
+    description: "Draw arrows, highlight text and add sticky notes on a live website with GoFully, then capture the visible area or the full page with your marks.",
     url: "https://gofully.app/guides/how-to-draw-on-a-live-website",
     siteName: "GoFully",
   },
@@ -26,7 +26,7 @@ const articleJsonLd = {
   "@id": "https://gofully.app/guides/how-to-draw-on-a-live-website#article",
   url: "https://gofully.app/guides/how-to-draw-on-a-live-website",
   headline: "How to Draw on Any Live Website and Capture It with Your Marks",
-  description: "Use GoFully's Draw on Page to sketch arrows, highlight text and add sticky notes right on a live website, then capture the visible area or the full page with your marks in place.",
+  description: "Draw arrows, highlight text and add sticky notes on a live website with GoFully, then capture the visible area or the full page with your marks.",
   isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-10-18",
   dateModified: "2026-10-18",

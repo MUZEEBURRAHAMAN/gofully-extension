@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 import { readdirSync, statSync } from "fs";
 import { join } from "path";
 import { execFileSync } from "child_process";
+import { FEATURES } from "@/components/features/data";
+import { USE_CASES } from "@/components/use-cases/data";
+import { coverFor } from "@/components/site/guide-covers";
+import { realShot } from "@/components/site/real-shot";
 
 // Built from the pages that exist, so a new guide or comparison is listed the moment it ships.
 // Each URL's date is the last commit that touched its page; when git history isn't available the
@@ -43,12 +47,26 @@ function weight(route: string): { priority: number; changeFrequency: MetadataRou
   return { priority: 0.4, changeFrequency: "yearly" };
 }
 
+// The real screenshot behind each page's drawn scenes (components/site/real-shot.ts), for image search.
+const HOME_SHOTS = ["full-page-2", "record-1", "record-3", "redact-page-3", "measure-3"];
+function images(route: string): string[] {
+  const uniq = (srcs: string[]) => [...new Set(srcs.map(realShot))];
+  if (route === "/") return uniq(HOME_SHOTS);
+  const f = FEATURES.find((x) => route === `/features/${x.slug}`);
+  if (f) return uniq([f.hero.img, ...f.rows.map((r) => r.img)]);
+  const u = USE_CASES.find((x) => route === `/use-cases/${x.slug}`);
+  if (u) return uniq([u.hero.img, ...u.jobs.map((j) => j.img)]);
+  if (route.startsWith("/guides/")) return uniq([coverFor(route.slice("/guides/".length))]);
+  return [];
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes()
     .filter((r) => !HIDDEN.has(r))
     .sort((a, b) => weight(b).priority - weight(a).priority || a.localeCompare(b))
     .map((r) => {
       const modified = lastCommit(r);
-      return { url: r === "/" ? BASE : `${BASE}${r}`, ...(modified ? { lastModified: modified } : {}), ...weight(r) };
+      const shots = images(r);
+      return { url: r === "/" ? BASE : `${BASE}${r}`, ...(modified ? { lastModified: modified } : {}), ...weight(r), ...(shots.length ? { images: shots } : {}) };
     });
 }

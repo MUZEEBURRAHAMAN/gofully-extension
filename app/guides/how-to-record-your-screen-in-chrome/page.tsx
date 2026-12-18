@@ -12,10 +12,10 @@ const URL = "https://gofully.app/guides/how-to-record-your-screen-in-chrome";
 
 export const metadata: Metadata = {
   title: "How to Record Your Screen in Chrome",
-  description: "Record a tab, a window or your whole screen in Chrome with GoFully, add your camera and microphone, then edit and export an MP4. Free, no watermark, no account, nothing uploaded.",
+  description: "Record a tab, a window or your whole screen in Chrome with your camera and mic, then edit and export an MP4. Free, no watermark, no account.",
   alternates: { canonical: URL },
   twitter: { card: "summary_large_image", images: ["/og/guide/how-to-record-your-screen-in-chrome"] },
-  openGraph: { images: ["/og/guide/how-to-record-your-screen-in-chrome"], title: "How to Record Your Screen in Chrome (With Your Camera and Sound) — GoFully", description: "Record a tab, a window or your whole screen in Chrome with GoFully, add your camera and microphone, then edit and export an MP4. Free, no watermark, no account, nothing uploaded.", url: URL, siteName: "GoFully" },
+  openGraph: { images: ["/og/guide/how-to-record-your-screen-in-chrome"], title: "How to Record Your Screen in Chrome (With Your Camera and Sound) — GoFully", description: "Record a tab, a window or your whole screen in Chrome with your camera and mic, then edit and export an MP4. Free, no watermark, no account.", url: URL, siteName: "GoFully" },
 };
 
 const articleJsonLd = {
@@ -24,7 +24,8 @@ const articleJsonLd = {
   "@id": `${URL}#article`,
   url: URL,
   headline: "How to Record Your Screen in Chrome (With Your Camera and Sound)",
-  description: "Record a tab, a window or your whole screen in Chrome with GoFully, add your camera and microphone, then edit and export an MP4. Free, no watermark, no account, nothing uploaded.",
+  image: ["https://gofully.app/landing/record-2.webp", "https://gofully.app/og-image.png"],
+  description: "Record a tab, a window or your whole screen in Chrome with your camera and mic, then edit and export an MP4. Free, no watermark, no account.",
   isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-12-01",
   dateModified: "2026-12-01",

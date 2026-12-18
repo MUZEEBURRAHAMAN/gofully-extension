@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-highlight-text-on-a-webpage-and-capture-it",
   metaTitle: "How to Highlight Text on a Webpage and Capture It",
-  metaDescription: "Select words on any webpage and paint a highlighter over them, then capture the visible area or the full page with the marks in place. Free in Chrome, marks saved per page.",
+  metaDescription: "Highlight words on any webpage, then capture the visible area or the full page with the marks in place. Free in Chrome, with marks saved per page.",
   title: "How to Highlight Text on a Webpage and Capture It With the Highlight",
   eyebrow: "Annotate",
   lede: "Underlining the key sentence in a long article is faster than telling someone where to look.",

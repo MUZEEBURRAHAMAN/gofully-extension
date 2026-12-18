@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-blur-sensitive-info-in-a-screen-recording",
   metaTitle: "How to Blur Sensitive Info in a Screen Recording (Free)",
-  metaDescription: "Hide emails, names, card numbers and keys in a screen recording, before you record and after. Blur on page while recording, and blur boxes in the editor that stay put when you zoom.",
+  metaDescription: "Hide emails, names, card numbers and keys in a screen recording: blur on the page while recording, and blur boxes in the editor that stay put on zoom.",
   title: "How to Blur Sensitive Info in a Screen Recording (Before and After You Record)",
   eyebrow: "Privacy",
   lede: "One visible email address or API key in a video can leak for years. You can cover it before you record, and fix what you missed afterwards.",

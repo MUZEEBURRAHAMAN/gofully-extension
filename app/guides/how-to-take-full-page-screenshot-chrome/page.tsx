@@ -13,7 +13,7 @@ const CWS_URL = cwsLink("guide-how-to-take-full-page-screenshot-chrome");
 export const metadata: Metadata = {
   title: "How to Take a Full Page Screenshot in Chrome",
   description:
-    "Learn how to capture an entire scrolling webpage in Chrome without missing content or broken sticky headers. Compare Chrome DevTools vs the free 1-click GoFully extension.",
+    "Capture an entire scrolling webpage in Chrome without missing content or repeated sticky headers. Chrome DevTools compared with the free GoFully extension.",
   alternates: { canonical: "https://gofully.app/guides/how-to-take-full-page-screenshot-chrome" },
   twitter: { card: "summary_large_image", images: ["/og/guide/how-to-take-full-page-screenshot-chrome"] },
   openGraph: { images: ["/og/guide/how-to-take-full-page-screenshot-chrome"],

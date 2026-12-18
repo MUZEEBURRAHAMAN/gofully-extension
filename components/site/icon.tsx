@@ -1,9 +1,13 @@
 import { ICONS, type IconName } from "@/ui/ds/icons";
+import { SPRITE_URL } from "./icon-sprite-url";
 
 /** Hugeicons (Free) glyph from the GoFully icon set, same set as the extension and Figma. Inherits currentColor. */
 export function Icon({ name, size = 20, className }: { name: IconName; size?: number; className?: string }) {
-  const svg = ICONS[name].replace('width="24" height="24"', `width="${size}" height="${size}" aria-hidden="true" focusable="false"`);
-  return <span className={`gf-ico ${className ?? ""}`} style={{ width: size, height: size }} dangerouslySetInnerHTML={{ __html: svg }} />;
+  return (
+    <span className={`gf-ico ${className ?? ""}`} style={{ width: size, height: size }}>
+      <svg width={size} height={size} aria-hidden="true" focusable="false"><use href={`${SPRITE_URL}#${name}`} /></svg>
+    </span>
+  );
 }
 
 /** Closed shapes of a glyph, filled: the second tone. Glyphs with only open strokes

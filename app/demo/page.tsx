@@ -10,7 +10,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 import s from "@/components/landing/landing.module.css";
 
 const URL = "https://gofully.app/demo";
-const DESC = "Click through GoFully before you install it: screen recording, full page capture, redaction, measuring, text capture and more, shown step by step, the way the extension works.";
+const DESC = "Click through GoFully before you install it: screen recording, full page capture, redaction, measuring, text capture and more, shown step by step.";
 
 export const metadata: Metadata = {
   title: "Interact with GoFully — Live Demo",

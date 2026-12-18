@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-search-for-text-inside-old-screenshots",
   metaTitle: "How to Search for Text Inside Old Screenshots (Free, Private)",
-  metaDescription: "Find an old screenshot by the words in it. GoFully keeps a history of your last 50 captures and searches the text inside each one, on your device, with nothing uploaded.",
+  metaDescription: "Find an old screenshot by the words in it. GoFully keeps your last 50 captures and searches the text inside each one on your device.",
   title: "How to Search for Text Inside Old Screenshots (Find It by the Words in It)",
   eyebrow: "History",
   lede: "You know you took a screenshot of that error message or that invoice number. Scrolling through a folder of Screenshot 2026-11-03 files will not find it.",

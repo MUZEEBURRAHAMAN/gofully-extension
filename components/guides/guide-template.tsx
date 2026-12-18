@@ -1,3 +1,4 @@
+import { realShot } from "@/components/site/real-shot";
 import { ProductShot } from "@/components/site/product-shot";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -67,7 +68,7 @@ export function GuidePage({ g }: { g: GuideData }) {
         dateModified: g.published,
         author: org,
         publisher: { ...org, logo: { "@type": "ImageObject", url: `${SITE}/logo.png` } },
-        image: `${SITE}/og-image.png`,
+        image: [realShot(g.image.src), `${SITE}/og-image.png`],
       },
       {
         "@type": "FAQPage",

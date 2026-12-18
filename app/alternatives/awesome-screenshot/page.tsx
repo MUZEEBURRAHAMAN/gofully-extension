@@ -9,7 +9,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "GoFully vs Awesome Screenshot (2026)",
   description:
-    "Looking for an Awesome Screenshot alternative? GoFully offers 100% free full-page captures, on-device OCR, redaction, and PDF exports without account registration or cloud paywalls.",
+    "Looking for an Awesome Screenshot alternative? GoFully is free: full page captures, on-device OCR, redaction and PDF export, with no account or paywall.",
   alternates: { canonical: "https://gofully.app/alternatives/awesome-screenshot" },
   openGraph: { images: ["/og-image.png"],
     title: "GoFully vs Awesome Screenshot — Best Free Alternative (2026)",

@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-pin-a-screenshot-on-top-of-a-web-page",
   metaTitle: "How to Pin a Screenshot on Top of a Web Page (Floating Reference)",
-  metaDescription: "Keep a screenshot floating over a web page as a reference while you work. Drag, resize and fade it. Up to five pins per page, kept only in memory. Free in Chrome.",
+  metaDescription: "Keep a screenshot floating over a web page as a reference: drag, resize and fade it, up to five pins per page, kept only in memory. Free in Chrome.",
   title: "How to Pin a Screenshot on Top of a Web Page as a Floating Reference",
   eyebrow: "Workflow",
   lede: "Copying numbers from a design, a spec or an earlier page back and forth is slow. Pin it over the page you are working in instead.",

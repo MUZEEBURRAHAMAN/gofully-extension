@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-record-a-chrome-tab-with-audio",
   metaTitle: "How to Record a Chrome Tab With Audio (Free, No Watermark)",
-  metaDescription: "Record a single Chrome tab with its sound, your microphone, or both. Free, no watermark, no account. Steps for the audio options and what Chrome can and cannot share.",
+  metaDescription: "Record a Chrome tab with its sound, your microphone or both. Free, no watermark, no account, with steps for each audio option and Chrome's limits.",
   title: "How to Record a Chrome Tab With Audio (Tab Sound, Microphone or Both)",
   eyebrow: "Screen recording",
   lede: "Recording one tab keeps the rest of your screen out of the video, and it is the way to get the page's own sound. Here is how to set the audio up.",

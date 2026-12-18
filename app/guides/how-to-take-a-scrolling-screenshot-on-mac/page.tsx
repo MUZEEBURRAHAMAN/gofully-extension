@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-take-a-scrolling-screenshot-on-mac",
   metaTitle: "How to Take a Scrolling Screenshot on Mac (Chrome)",
-  metaDescription: "The Mac screenshot shortcuts only capture what is on screen. Here is how to take a scrolling screenshot of a whole webpage on a Mac, in Chrome, in one click and for free.",
+  metaDescription: "Mac screenshot shortcuts only capture the screen. Take a scrolling screenshot of a whole webpage on a Mac in Chrome, in one click and for free.",
   title: "How to Take a Scrolling Screenshot on Mac (the Whole Page in One Image)",
   eyebrow: "Capture tutorial",
   lede: "macOS can screenshot your screen, but not a page that scrolls. Here is how to capture a whole long webpage as one image on a Mac, and the same steps work on Windows.",

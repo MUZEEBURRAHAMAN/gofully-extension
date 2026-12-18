@@ -9,7 +9,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "GoFully vs FireShot: Free Alternative (2026)",
   description:
-    "Looking for a free FireShot Pro alternative? Compare GoFully vs FireShot: paginated PDF exports, local OCR, and CleanShot-grade annotations without paying $39.95.",
+    "Looking for a free FireShot Pro alternative? Compare GoFully vs FireShot: paginated PDF export, local OCR and annotations, without paying $39.95.",
   alternates: { canonical: "https://gofully.app/alternatives/fireshot" },
   openGraph: { images: ["/og-image.png"],
     title: "GoFully vs FireShot — Best Free FireShot Pro Alternative (2026)",

@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-recover-a-screen-recording-after-chrome-crashes",
   metaTitle: "How to Recover a Screen Recording After Chrome Crashes",
-  metaDescription: "Chrome crashed or the window closed in the middle of a screen recording? GoFully saves each second on your device and offers to recover the take. How it works and its limits.",
+  metaDescription: "Chrome crashed mid-recording? GoFully saves each second on your device and offers to recover the take. How recovery works, and its limits.",
   title: "How to Recover a Screen Recording After Chrome Crashes or the Window Closes",
   eyebrow: "Screen recording",
   lede: "There is nothing worse than losing a take you cannot repeat. GoFully writes the recording to your device as it goes, so a crash does not have to mean starting over.",
