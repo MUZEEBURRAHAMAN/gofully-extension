@@ -24,7 +24,7 @@ const SUGGESTED_LINKS = [
   },
   {
     title: "Live demo",
-    desc: "See the real extension at work before you install it.",
+    desc: "See how it works, step by step, before you install it.",
     href: "/demo",
     tag: "Demo",
     icon: "shield" as IconName,

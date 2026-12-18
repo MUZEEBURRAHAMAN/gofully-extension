@@ -1,5 +1,4 @@
 import { NewBadge } from "@/components/site/new-badge";
-import Image from "next/image";
 import Link from "next/link";
 import { AddToChrome } from "@/components/site/chrome-button";
 import { SiteNav } from "@/components/site-nav";
@@ -7,78 +6,36 @@ import { SiteFooterIndustry } from "@/components/site-footer-industry";
 import { CtaBand } from "@/components/site/content";
 import { ProductWindow } from "./product-window";
 import s from "./home.module.css";
-import { closeShot } from "@/components/site/hero-shot";
+import { Icon } from "@/components/site/icon";
+import type { IconName } from "@/ui/ds/icons";
+import { ArticlePage, BillingPage, Browser, DrawLayer, MeasurePage, PopupImage, PopupVideo, RedactBadge, StudioMock } from "./mocks";
 import { CWS_URL } from "@/components/site/chrome-button";
 
 // Home page, 1.3. Plan and wireframe: docs/website-v1.3-content.md and the "GoFully landing wireframe" canvas.
 // One idea per screen, the real product as the picture. Every claim is traced to the extension.
-// Screenshots come from public/landing/win (scripts/landing-shots/crop-windows.mjs): the browser window alone,
-// for the hero; feature rows use the close-ups in public/landing/close.
+// The pictures are the extension redrawn in HTML at its real size (./mocks.tsx), so they stay sharp at every width.
 
-/** A close-up of the real extension on a tinted stage. */
-function Shot({ src, alt, sizes }: { src: string; alt: string; sizes: string }) {
-  return (
-    <div className={s.shot}>
-      <Image src={closeShot(src)} alt={alt} width={1600} height={1000} sizes={sizes} quality={90} className={s.shotWin} />
-    </div>
-  );
-}
+const JOBS: Array<{ id: string; icon: IconName; title: string; body: string }> = [
+  { id: "capture", icon: "full-page", title: "Capture", body: "Full page, an area, an element or a scrolling panel" },
+  { id: "record", icon: "record", title: "Record", body: "A tab, a window or the screen, with camera and mic" },
+  { id: "edit", icon: "scissors", title: "Edit", body: "Trim, zoom on clicks, add text, export MP4" },
+  { id: "redact", icon: "blur", title: "Redact", body: "Cover emails, cards and keys before you share" },
+  { id: "measure", icon: "ruler", title: "Measure", body: "Sizes, gaps and colors on any live page" },
+];
 
-const FEATURES: Array<{ id: string; title: string; body: string; chips: string[]; href: string; img: string; alt: string; more: string }> = [
-  {
-    id: "capture",
-    title: "Capture anything",
-    body: "The whole page, one element, a scrolling panel or a region. GoFully scrolls, stitches and stops sticky headers repeating.",
-    chips: ["Full page", "Visible area", "Region", "Element", "Scrolling panel"],
-    href: "/features/full-page-screenshot",
-    img: "/landing/win/full-page-2.webp", alt: "The GoFully popup listing its capture modes over a long article",
-    more: "See every capture mode",
-  },
-  {
-    id: "record",
-    title: "Record your screen",
-    body: "A tab, a window or the whole screen, with your camera and mic. Saved every second, so a crash doesn’t lose the take.",
-    chips: ["Screen", "Screen + camera", "Camera"],
-    href: "/features/screen-recorder",
-    img: "/landing/win/record-1.webp", alt: "The GoFully popup on its Video tab: record screen, screen and camera, or camera only",
-    more: "See screen recording",
-  },
-  {
-    id: "edit",
-    title: "Edit it into a demo",
-    body: "Trim, speed up, zoom in on your clicks, add text and blur. Then export an MP4 or WebM in seconds.",
-    chips: ["Auto zoom", "Text", "Blur", "Camera layouts", "Backgrounds"],
-    href: "/features/video-editor",
-    img: "/landing/win/record-5.webp", alt: "The Video Studio zoomed in on a click, with the Clicks and keys controls",
-    more: "See the Video Studio",
-  },
-  {
-    id: "annotate",
-    title: "Mark it up",
-    body: "Draw straight on the live page, or open the capture in the editor for arrows, text, shapes and blur.",
-    chips: ["Pen", "Highlighter", "Arrow", "Text", "Shapes"],
-    href: "/features/annotate",
-    img: "/landing/win/draw-3.webp", alt: "A circle, an arrow and a note drawn on a live article",
-    more: "See annotation",
-  },
-  {
-    id: "redact",
-    title: "Hide private details",
-    body: "Cover emails, card numbers and keys on the live page before you capture or record.",
-    chips: ["Redact page", "Auto-redact", "Blur"],
-    href: "/features/redact",
-    img: "/landing/win/redact-page-3.webp", alt: "Private details covered on a live billing page",
-    more: "See redaction",
-  },
-  {
-    id: "measure",
-    title: "Measure any page",
-    body: "Sizes, padding, gaps and colors in CSS pixels, on any site. No dev tools needed.",
-    chips: ["Size", "Gap", "Color", "Grid check"],
-    href: "/features/measure",
-    img: "/landing/win/measure-4.webp", alt: "Elements measured on a live page with their sizes and gaps",
-    more: "See Measure",
-  },
+const ALL: Array<{ icon: IconName; title: string; body: string }> = [
+  { icon: "full-page", title: "Full page", body: "Scrolls and stitches the whole page" },
+  { icon: "region", title: "Selected area", body: "Drag a box around what matters" },
+  { icon: "element", title: "Element", body: "Click one part of the page" },
+  { icon: "scrolling", title: "Scrolling panel", body: "Captures a panel that scrolls on its own" },
+  { icon: "draw", title: "Draw on page", body: "Mark up the live site, then capture" },
+  { icon: "text-ocr", title: "Capture text", body: "Copy words out of any picture" },
+  { icon: "auto-redact", title: "Auto-redact", body: "Finds emails, cards and keys for you" },
+  { icon: "screen-camera", title: "Screen + camera", body: "You in a bubble over the recording" },
+  { icon: "zoom-in", title: "Auto zoom", body: "Zooms in where you clicked" },
+  { icon: "pdf", title: "PDF export", body: "Save a long page as one PDF" },
+  { icon: "ruler", title: "Measure", body: "Sizes, padding and gaps in CSS pixels" },
+  { icon: "lock", title: "On your device", body: "No account, no uploads, no watermark" },
 ];
 
 const STEPS = [
@@ -87,11 +44,11 @@ const STEPS = [
   { n: "3", title: "Edit and save", body: "Mark up, blur or trim, then copy it or save the file.", formats: ["PNG", "JPG", "WebP", "PDF", "MP4", "WebM"] },
 ];
 
-const ROLES: Array<{ who: string; body: string; uses: string[]; href: string; img: string; alt: string }> = [
-  { who: "Designers", body: "Check spacing and colors on the live build, and keep whole-page references.", uses: ["Measure", "Grid check", "Full page"], href: "/use-cases/designers", img: "/landing/win/measure-3.webp", alt: "Two cards measured on a live page" },
-  { who: "Developers and QA", body: "Capture the exact element, record the bug with clicks shown, and point at it.", uses: ["Element", "Record", "Draw"], href: "/use-cases/developers-and-qa", img: "/landing/win/element-2.webp", alt: "One card selected on a page, with its size shown" },
-  { who: "Support", body: "Hide customer details before you share, and send a quick how-to video.", uses: ["Redact page", "Record", "Steps"], href: "/use-cases/support", img: "/landing/win/redact-page-2.webp", alt: "A customer page with private details covered" },
-  { who: "Product and marketing", body: "Turn a walkthrough into a polished demo with zoom, captions and a backdrop.", uses: ["Auto zoom", "Backgrounds", "MP4"], href: "/use-cases/product-and-marketing", img: "/landing/win/record-3.webp", alt: "A demo being edited in the Video Studio" },
+const ROLES: Array<{ who: string; body: string; uses: string[]; href: string; pic: "measure" | "draw" | "redact" | "studio" }> = [
+  { who: "Designers", body: "Check spacing and colors on the live build, and keep whole-page references.", uses: ["Measure", "Grid check", "Full page"], href: "/use-cases/designers", pic: "measure" },
+  { who: "Developers and QA", body: "Capture the exact element, record the bug with clicks shown, and point at it.", uses: ["Element", "Record", "Draw"], href: "/use-cases/developers-and-qa", pic: "draw" },
+  { who: "Support", body: "Hide customer details before you share, and send a quick how-to video.", uses: ["Redact page", "Record", "Steps"], href: "/use-cases/support", pic: "redact" },
+  { who: "Product and marketing", body: "Turn a walkthrough into a polished demo with zoom, captions and a backdrop.", uses: ["Auto zoom", "Backgrounds", "MP4"], href: "/use-cases/product-and-marketing", pic: "studio" },
 ];
 
 const FAQ: Array<[string, string]> = [
@@ -102,6 +59,13 @@ const FAQ: Array<[string, string]> = [
   ["Which browsers does it work in?", "Chrome and browsers built on it: Edge, Brave, Arc and Opera."],
   ["How is it different from GoFullPage or Loom?", "Screenshots and recording in one extension, edited on your device, with no account. See the full comparisons."],
 ];
+
+function RolePic({ pic }: { pic: "measure" | "draw" | "redact" | "studio" }) {
+  if (pic === "studio") return <div aria-hidden="true" className={`${s.rolePic} ${s.tintLilac}`}><StudioMock compact /></div>;
+  if (pic === "redact") return <div aria-hidden="true" className={`${s.rolePic} ${s.tintGreen}`}><Browser host="app.okafor.studio" path="/billing"><BillingPage /></Browser></div>;
+  if (pic === "draw") return <div aria-hidden="true" className={`${s.rolePic} ${s.tintPeach}`}><Browser host="northwind.example" path="/night-skies"><ArticlePage /><DrawLayer /></Browser></div>;
+  return <div aria-hidden="true" className={`${s.rolePic} ${s.tintBlue}`}><Browser host="pricing.example" path="/plans"><MeasurePage /></Browser></div>;
+}
 
 function Keys({ keys }: { keys: string[] }) {
   return (
@@ -140,32 +104,114 @@ export function HomePage() {
           </p>
         </section>
 
-        {/* Statement */}
-        <section className={s.statement} aria-label="What GoFully replaces">
-          <div className={s.wrapNarrow}>
-            <p className={s.big}>Screenshots and demos, without the five-app routine.</p>
-            <p className={s.bigGrey}>
-              <a href="#capture">Capture</a> the page, <a href="#redact">hide</a> what’s private, <a href="#record">record</a> the walkthrough and <a href="#edit">save</a> it, all in your browser.
-            </p>
+        {/* Five jobs */}
+        <section className={s.statement} aria-labelledby="jobs-title">
+          <div className={s.wrap}>
+            <h2 id="jobs-title" className={s.big}>Screenshots and demos,<br />without the five-app routine</h2>
+            <ul className={s.jobs}>
+              {JOBS.map((j) => (
+                <li key={j.id}>
+                  <a href={`#${j.id}`} className={s.job}>
+                    <span className={s.jobIco}><Icon name={j.icon} size={24} /></span>
+                    <b>{j.title}</b>
+                    <span>{j.body}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* Feature rows */}
-        <section id="features" className={s.features} aria-label="Features">
+        {/* Bento */}
+        <section id="features" className={s.bentoSec} aria-labelledby="bento-title">
           <div className={s.wrap}>
-            {FEATURES.map((f, i) => (
-              <article key={f.title} id={f.id} className={`${s.row} ${i % 2 ? s.rowFlip : ""}`}>
-                <Shot src={f.img} alt={f.alt} sizes="(max-width: 900px) 100vw, 720px" />
-                <div className={s.rowText}>
-                  <h2 className={s.h2}><NewBadge href={f.href} above />{f.title}</h2>
-                  <p>{f.body}</p>
-                  <ul className={s.chips} aria-label={`${f.title} options`}>
-                    {f.chips.map((c) => <li key={c} className={s.chipSm}>{c}</li>)}
-                  </ul>
-                  <Link href={f.href} className={s.more}>{f.more} →</Link>
+            <h2 id="bento-title" className={s.h2Lg}>Capture it. Explain it.<br />Keep it on your device.</h2>
+            <div className={s.bento}>
+              <article id="capture" className={`${s.cell} ${s.tintLilac}`}>
+                <div className={s.cellText}>
+                  <h3><NewBadge href="/features/full-page-screenshot" above />Capture anything</h3>
+                  <p>The whole page, one element, a scrolling panel or a region. GoFully scrolls, stitches and stops sticky headers repeating.</p>
+                  <Link href="/features/full-page-screenshot" className={s.more}>See every capture mode →</Link>
+                </div>
+                <div className={s.cellPic} aria-hidden="true"><PopupImage /></div>
+              </article>
+
+              <article id="redact" className={`${s.cell} ${s.tintGreen}`}>
+                <div className={s.cellText}>
+                  <h3><NewBadge href="/features/redact" above />Hide private details</h3>
+                  <p>Cover emails, card numbers and keys on the live page before you capture or record.</p>
+                  <Link href="/features/redact" className={s.more}>See redaction →</Link>
+                </div>
+                <div className={`${s.cellPic} ${s.cellPicWide} ${s.cellTall}`} aria-hidden="true">
+                  <Browser host="app.okafor.studio" path="/billing"><BillingPage /></Browser>
+                  <div className={s.floatBadge}><RedactBadge /></div>
                 </div>
               </article>
-            ))}
+
+              <article id="record" className={`${s.cell} ${s.cellWide} ${s.tintBlue}`}>
+                <div className={s.cellText}>
+                  <h3><NewBadge href="/features/screen-recorder" above />Record your screen</h3>
+                  <p>A tab, a window or the whole screen, with your camera and mic.</p>
+                  <ul className={s.ticks}>
+                    <li><Icon name="check" size={16} />Screen, screen and camera, or camera alone</li>
+                    <li><Icon name="check" size={16} />Microphone and tab audio, with a countdown</li>
+                    <li><Icon name="check" size={16} />Saved every second, so a crash doesn’t lose the take</li>
+                    <li><Icon name="check" size={16} />No time limit set by GoFully</li>
+                  </ul>
+                  <Link href="/features/screen-recorder" className={s.more}>See screen recording →</Link>
+                </div>
+                <div className={s.cellPic} aria-hidden="true"><PopupVideo /></div>
+              </article>
+
+              <article id="edit" className={`${s.cell} ${s.cellWide} ${s.tintPlain}`}>
+                <div className={s.cellText}>
+                  <h3><NewBadge href="/features/video-editor" above />Edit it into a demo</h3>
+                  <p>Trim, speed up, zoom in on your clicks, add text and blur. Then export an MP4 or WebM in seconds.</p>
+                  <ul className={s.chips} aria-label="Video Studio tools">
+                    {["Auto zoom", "Text", "Blur", "Camera layouts", "Backgrounds"].map((c) => <li key={c} className={s.chipSm}>{c}</li>)}
+                  </ul>
+                  <Link href="/features/video-editor" className={s.more}>See the Video Studio →</Link>
+                </div>
+                <div className={`${s.cellPic} ${s.cellPicWide}`} aria-hidden="true"><StudioMock /></div>
+              </article>
+
+              <article id="annotate" className={`${s.cell} ${s.tintPeach}`}>
+                <div className={s.cellText}>
+                  <h3><NewBadge href="/features/annotate" above />Mark it up</h3>
+                  <p>Draw straight on the live page, or open the capture in the editor for arrows, text, shapes and blur.</p>
+                  <Link href="/features/annotate" className={s.more}>See annotation →</Link>
+                </div>
+                <div className={`${s.cellPic} ${s.cellPicWide}`} aria-hidden="true">
+                  <Browser host="northwind.example" path="/night-skies"><ArticlePage /><DrawLayer /></Browser>
+                </div>
+              </article>
+
+              <article id="measure" className={`${s.cell} ${s.tintBlue}`}>
+                <div className={s.cellText}>
+                  <h3><NewBadge href="/features/measure" above />Measure any page</h3>
+                  <p>Sizes, padding, gaps and colors in CSS pixels, on any site. No dev tools needed.</p>
+                  <Link href="/features/measure" className={s.more}>See Measure →</Link>
+                </div>
+                <div className={`${s.cellPic} ${s.cellPicWide}`} aria-hidden="true">
+                  <Browser host="pricing.example" path="/plans"><MeasurePage /></Browser>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* Everything included */}
+        <section className={s.allSec} aria-labelledby="all-title">
+          <div className={s.wrap}>
+            <h2 id="all-title" className={s.h2Lg}>Everything is included.<br />Nothing to unlock.</h2>
+            <ul className={s.pills}>
+              {ALL.map((f) => (
+                <li key={f.title} className={s.pill}>
+                  <span className={s.pillIco}><Icon name={f.icon} size={20} /></span>
+                  <span><b>{f.title}</b><small>{f.body}</small></span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -206,7 +252,7 @@ export function HomePage() {
             <div className={s.roleGrid}>
               {ROLES.map((r) => (
                 <Link key={r.who} href={r.href} className={s.role}>
-                  <Shot src={r.img} alt={r.alt} sizes="(max-width: 900px) 100vw, 580px" />
+                  <RolePic pic={r.pic} />
                   <div className={s.roleText}>
                     <h3>{r.who}</h3>
                     <p>{r.body}</p>

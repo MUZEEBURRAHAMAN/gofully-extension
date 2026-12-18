@@ -1,7 +1,6 @@
-import { closeShot } from "@/components/site/hero-shot";
+import { ProductShot } from "@/components/site/product-shot";
 import { PageJsonLd } from "@/components/page-jsonld";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooterIndustry } from "@/components/site-footer-industry";
@@ -44,7 +43,7 @@ export default function UseCasesIndex() {
                 <li key={u.slug} className={i === 0 ? s.wide : undefined}>
                   <Link href={`/use-cases/${u.slug}`} className={s.card}>
                     <div className={s.shot}>
-                      <Image src={closeShot(u.hero.img)} alt={u.hero.alt} width={1600} height={1000} sizes="(max-width: 900px) 100vw, 580px" quality={90} priority={i < 2} className={s.shotWin} />
+                      <ProductShot src={u.hero.img} alt={u.hero.alt} tone="none" className={s.shotWin} />
                     </div>
                     <h2>{u.who}</h2>
                     <p>{u.title}{u.titleGrey} {u.sub}</p>

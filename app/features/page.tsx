@@ -1,8 +1,7 @@
-import { closeShot } from "@/components/site/hero-shot";
+import { ProductShot } from "@/components/site/product-shot";
 import { PageJsonLd } from "@/components/page-jsonld";
 import { NewBadge } from "@/components/site/new-badge";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooterIndustry } from "@/components/site-footer-industry";
@@ -45,7 +44,7 @@ export default function FeaturesIndex() {
                 <li key={f.slug} className={i === 0 ? s.wide : undefined}>
                   <Link href={`/features/${f.slug}`} className={s.card}>
                     <div className={s.shot}>
-                      <Image src={closeShot(f.hero.img)} alt={f.hero.alt} width={1600} height={1000} sizes="(max-width: 900px) 100vw, 580px" quality={90} priority={i < 2} className={s.shotWin} />
+                      <ProductShot src={f.hero.img} alt={f.hero.alt} tone="none" className={s.shotWin} />
                     </div>
                     <h2><NewBadge href={`/features/${f.slug}`} above />{f.name}</h2>
                     <p>{f.sub}</p>

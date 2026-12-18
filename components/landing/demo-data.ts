@@ -1,5 +1,4 @@
-/** Feature demos: four frames each. The first seven were exported from Figma ("Feature demos · animation storyboards");
- *  Screen recording, Redact page, Measure and Delayed capture are the real extension, shot by scripts/landing-shots/shoot.mjs. */
+/** Feature demos: four steps each. frameSrc names a step; components/site/product-shot.tsx draws it in HTML. */
 export type Demo = {
   id: string;
   icon: "full-page" | "region" | "element" | "text-ocr" | "shield" | "beautify" | "draw" | "auto-redact" | "ruler" | "timer" | "video";

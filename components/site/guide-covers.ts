@@ -1,4 +1,4 @@
-// Guide card covers: real screenshots of the extension, shared by the guides index and Related guides.
+// Guide card covers: the screenshot name for each guide (drawn by ProductShot), shared by the guides index and Related guides.
 
 /** Real product screenshots from the extension, one per guide. */
 export const COVERS: Record<string, string> = {

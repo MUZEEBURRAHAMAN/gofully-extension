@@ -1,6 +1,5 @@
-import { HeroShot, closeShot } from "@/components/site/hero-shot";
+import { ProductShot } from "@/components/site/product-shot";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooterIndustry } from "@/components/site-footer-industry";
@@ -52,7 +51,7 @@ export function UseCasePage({ useCase: u }: { useCase: UseCase }) {
               <Link href="/demo" className={s.ghost}>Try the live demo</Link>
             </div>
             <div className={s.stage}>
-              <HeroShot src={u.hero.img} alt={u.hero.alt} priority className={s.stageWin} />
+              <ProductShot src={u.hero.img} alt={u.hero.alt} tone="none" />
             </div>
           </div>
         </section>
@@ -62,7 +61,7 @@ export function UseCasePage({ useCase: u }: { useCase: UseCase }) {
             {u.jobs.map((j, i) => (
               <article key={j.title} className={`${s.row} ${i % 2 ? s.rowFlip : ""}`}>
                 <div className={s.shot}>
-                  <Image src={closeShot(j.img)} alt={j.alt} width={1600} height={1000} sizes="(max-width: 900px) 100vw, 720px" quality={90} className={s.shotWin} />
+                  <ProductShot src={j.img} alt={j.alt} tone="none" className={s.shotWin} />
                 </div>
                 <div className={s.rowText}>
                   <h2 className={s.h2}>{j.title}</h2>

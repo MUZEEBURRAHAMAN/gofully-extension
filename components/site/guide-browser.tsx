@@ -1,6 +1,6 @@
 "use client";
+import { ProductShot } from "@/components/site/product-shot";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { coverFor } from "./guide-covers";
@@ -37,7 +37,7 @@ export function GuideBrowser({ guides }: { guides: GuideCard[] }) {
         {shown.map((g, i) => (
           <Link key={g.slug} href={`/guides/${g.slug}`} className="gf-card-link">
             <div className="gf-card-cover">
-              <Image src={coverFor(g.slug)} alt="" fill loading={i < 3 ? "eager" : "lazy"} sizes="(min-width: 1000px) 340px, (min-width: 640px) 50vw, 100vw" />
+              <ProductShot src={coverFor(g.slug)} alt="" />
             </div>
             <div className="gf-card-top">
               <span className="gf-badge gf-badge--neutral gf-badge--sm">{g.tag}</span>

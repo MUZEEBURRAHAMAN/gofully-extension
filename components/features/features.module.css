@@ -20,22 +20,22 @@
 .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
 .ghost { display: inline-flex; align-items: center; height: 52px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--gf-border); background: var(--gf-bg-surface); color: var(--gf-text); font-size: 16px; font-weight: 600; text-decoration: none; transition: border-color .15s; }
 .ghost:hover { border-color: var(--gf-border-strong); }
-.stage { position: relative; overflow: hidden; margin-top: 56px; padding: clamp(16px, 4.5vw, 56px) clamp(16px, 5.5vw, 72px) 0; border-radius: 28px; background:
-  radial-gradient(70% 80% at 15% 0%, color-mix(in srgb, var(--gf-accent) 55%, transparent), transparent 70%),
-  radial-gradient(60% 70% at 100% 100%, color-mix(in srgb, var(--gf-link) 60%, transparent), transparent 70%),
-  var(--gf-brand); }
-.stage picture { display: block; margin-bottom: -6%; }
-.stageWin { display: block; width: 100%; height: auto; border-radius: 1.1% / 1.75%; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .45); }
+.stage { position: relative; overflow: hidden; margin-top: 56px; padding: clamp(10px, 2.5vw, 28px); border-radius: 28px; background:
+  radial-gradient(55% 70% at 8% 0%, color-mix(in srgb, var(--gf-sky) 45%, transparent), transparent 70%),
+  radial-gradient(50% 60% at 100% 10%, var(--gf-tint-lilac-bg), transparent 70%),
+  radial-gradient(60% 60% at 70% 100%, var(--gf-tint-peach-bg), transparent 70%),
+  linear-gradient(180deg, var(--gf-tint-blue-bg), var(--gf-accent-tint)); }
 
 /* Rows */
 .rows { padding: 0 0 clamp(72px, 10vw, 120px); }
 .rows .wrap { display: flex; flex-direction: column; gap: clamp(56px, 8vw, 104px); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(28px, 5vw, 72px); }
 .rowFlip { flex-direction: row-reverse; }
-.shot { display: grid; place-items: center; flex: 999 1 560px; min-width: 0; aspect-ratio: 16 / 10; border-radius: 20px; background:
-  radial-gradient(120% 90% at 0% 0%, var(--gf-accent-tint), transparent 60%),
-  linear-gradient(160deg, var(--gf-bg-canvas), var(--gf-bg-sunken)); }
-.shotWin { display: block; width: 92%; height: auto; aspect-ratio: 16 / 10; border-radius: 12px; border: 1px solid var(--gf-border); box-shadow: 0 20px 48px -20px rgb(1 64 115 / .28); }
+.shot { display: grid; place-items: center; flex: 999 1 560px; min-width: 0; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background:
+  radial-gradient(60% 80% at 0% 0%, color-mix(in srgb, var(--gf-sky) 30%, transparent), transparent 70%),
+  radial-gradient(60% 70% at 100% 100%, var(--gf-tint-lilac-bg), transparent 70%),
+  var(--gf-tint-blue-bg); }
+.shotWin { width: 100%; }
 .rowText { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .rowText p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--gf-text-2); }
 .points { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
@@ -97,9 +97,7 @@
 .ghost:focus-visible, .more:focus-visible, .otherGrid a:focus-visible, .card:focus-visible, .faq summary:focus-visible { outline: 2px solid var(--gf-link); outline-offset: 3px; }
 
 @media (max-width: 700px) {
-  .stage { padding: 12px; }
-  .stage picture { margin-bottom: 0; }
-  .stageWin { box-shadow: none; border-radius: 10px; }
+  .stage { padding: 6px; border-radius: 20px; }
 }
 @media (max-width: 900px) {
   .detailGrid, .stepList, .otherGrid, .indexGrid { grid-template-columns: minmax(0, 1fr); }

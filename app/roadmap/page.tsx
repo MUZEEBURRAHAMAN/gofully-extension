@@ -1,5 +1,5 @@
+import { ProductShot } from "@/components/site/product-shot";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooterIndustry } from "@/components/site-footer-industry";
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 type Status = "latest" | "next" | "upcoming" | "later" | "shipped" | "origin";
 type Group = { title?: string; items: React.ReactNode[]; shots?: { src: string; alt: string; w: number; h: number; fit?: "cover" | "contain" }[] };
 type Shot = { src: string; alt: string; w: number; h: number };
-/** A headline change: a heading, a short paragraph and a real screenshot of it (the changelog pattern). */
+/** A headline change: a heading, a short paragraph and a picture of it (the changelog pattern). */
 type Highlight = { title: string; body: string; shot?: Shot };
 type Release = { id: string; tag: string; status: Status; date?: string; title: string; summary: string; highlights?: Highlight[]; groups: Group[]; note?: React.ReactNode };
 
@@ -369,7 +369,7 @@ function ReleaseEntry({ r }: { r: Release }) {
             <p>{h.body}</p>
             {h.shot && (
               <figure className="gf-cl-shot">
-                <Image src={h.shot.src} alt={h.shot.alt} width={h.shot.w} height={h.shot.h} sizes="(max-width: 900px) 100vw, 760px" loading={h.shot.src.includes("record-2") ? "eager" : "lazy"} />
+                <ProductShot src={h.shot.src} alt={h.shot.alt} />
               </figure>
             )}
           </section>
@@ -389,7 +389,7 @@ function ReleaseEntry({ r }: { r: Release }) {
                   <div className={`gf-cl-shots gf-cl-shots--${g.shots.length}`}>
                     {g.shots.map((sh) => (
                       <figure key={sh.src} className="gf-cl-shot">
-                        <Image src={sh.src} alt={sh.alt} width={sh.w} height={sh.h} sizes="(max-width: 900px) 100vw, 760px" loading="lazy" />
+                        <ProductShot src={sh.src} alt={sh.alt} />
                       </figure>
                     ))}
                   </div>

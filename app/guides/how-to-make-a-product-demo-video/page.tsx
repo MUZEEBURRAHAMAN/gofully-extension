@@ -1,5 +1,5 @@
+import { ProductShot } from "@/components/site/product-shot";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooterIndustry } from "@/components/site-footer-industry";
@@ -57,7 +57,7 @@ export default function ProductDemoVideoGuidePage() {
             </div>
 
             <figure style={{ margin: 0 }}>
-              <Image src="/landing/record-5.webp" alt="The GoFully Video Studio zoomed in on a click, with the Clicks and keys controls: click ripples, cursor highlight, shortcut captions and Auto zoom" width={1280} height={840} sizes="(max-width: 900px) 100vw, 720px" style={{ width: "100%", height: "auto", borderRadius: 12 }} />
+              <ProductShot src="/landing/record-5.webp" alt="The GoFully Video Studio zoomed in on a click, with the Clicks and keys controls: click ripples, cursor highlight, shortcut captions and Auto zoom" />
             </figure>
 
             <section className="space-y-4">

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ProductShot } from "@/components/site/product-shot";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DuoIcon } from "@/components/site/icon";
 import { DEMOS, frameSrc } from "./demo-data";
@@ -9,7 +9,7 @@ import s from "./landing.module.css";
 const STEP_MS = 1900;
 const HOLD_MS = 2600; // the finished frame stays a little longer
 
-/** "Interact with GoFully" (/demo): plays the real extension, one feature at a time. Figma: Landing v2 › See it in action. */
+/** "Interact with GoFully" (/demo): plays each feature step by step, drawn in HTML. Figma: Landing v2 › See it in action. */
 export function DemoPlayer() {
   const [active, setActive] = useState(0);
   const [step, setStep] = useState(0);
@@ -93,17 +93,12 @@ export function DemoPlayer() {
       <div className={s.playerStage} id="demo-stage" role="tabpanel" aria-labelledby={`demo-tab-${demo.id}`}>
         <div className={s.playerFrame}>
           {[0, 1, 2, 3].map((n) => (
-            <Image
+            <ProductShot
               key={`${demo.id}-${n}`}
               src={frameSrc(demo.id, n + 1)}
               alt={n === shown ? `${demo.alt}. Step ${n + 1}: ${demo.steps[n]}` : ""}
-              aria-hidden={n !== shown}
-              width={960}
-              height={630}
-              sizes="(max-width: 900px) 100vw, 800px"
-              quality={90}
+              tone="none"
               className={`${s.playerImg} ${n === shown ? s.playerImgOn : ""}`}
-              priority={active === 0 && n < 2}
             />
           ))}
           {!reduced && (

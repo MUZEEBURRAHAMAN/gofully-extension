@@ -1,0 +1,75 @@
+/* A 1040 × 650 scene, scaled to its box in 20px steps (container queries), centred. */
+.fit { container-type: inline-size; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 16px; }
+.sky { background:
+  radial-gradient(55% 70% at 8% 0%, color-mix(in srgb, var(--gf-sky) 45%, transparent), transparent 70%),
+  radial-gradient(50% 60% at 100% 10%, var(--gf-tint-lilac-bg), transparent 70%),
+  radial-gradient(60% 60% at 70% 100%, var(--gf-tint-peach-bg), transparent 70%),
+  linear-gradient(180deg, var(--gf-tint-blue-bg), var(--gf-accent-tint)); }
+.canvas { position: relative; width: 1040px; height: 650px; flex: none; zoom: 0.18; }
+.canvas > * { position: absolute; }
+.win { left: 36px; top: 36px; right: 36px; bottom: 36px; display: flex; flex-direction: column; }
+.fill > * { flex: 1; min-height: 0; }
+.winLeft { left: 36px; top: 36px; right: 300px; bottom: 36px; display: flex; flex-direction: column; }
+.winLeft > * { flex: 1; min-height: 0; }
+.popRight { right: 56px; top: 64px; }
+.topRight { right: 64px; top: 104px; }
+.bottomRight { right: 64px; bottom: 64px; }
+.bottomCenter { left: 50%; bottom: 60px; transform: translateX(-50%); }
+.sideRight { right: 36px; top: 96px; }
+.center { inset: 0; display: grid; place-items: center; }
+.center > * { grid-area: 1 / 1; }
+.dim { position: absolute; inset: 36px; border-radius: 14px; background: color-mix(in srgb, var(--gf-text) 28%, transparent); }
+@container (min-width: 200px) { .canvas { zoom: 0.1923; } }
+@container (min-width: 220px) { .canvas { zoom: 0.2115; } }
+@container (min-width: 240px) { .canvas { zoom: 0.2308; } }
+@container (min-width: 260px) { .canvas { zoom: 0.2500; } }
+@container (min-width: 280px) { .canvas { zoom: 0.2692; } }
+@container (min-width: 300px) { .canvas { zoom: 0.2885; } }
+@container (min-width: 320px) { .canvas { zoom: 0.3077; } }
+@container (min-width: 340px) { .canvas { zoom: 0.3269; } }
+@container (min-width: 360px) { .canvas { zoom: 0.3462; } }
+@container (min-width: 380px) { .canvas { zoom: 0.3654; } }
+@container (min-width: 400px) { .canvas { zoom: 0.3846; } }
+@container (min-width: 420px) { .canvas { zoom: 0.4038; } }
+@container (min-width: 440px) { .canvas { zoom: 0.4231; } }
+@container (min-width: 460px) { .canvas { zoom: 0.4423; } }
+@container (min-width: 480px) { .canvas { zoom: 0.4615; } }
+@container (min-width: 500px) { .canvas { zoom: 0.4808; } }
+@container (min-width: 520px) { .canvas { zoom: 0.5000; } }
+@container (min-width: 540px) { .canvas { zoom: 0.5192; } }
+@container (min-width: 560px) { .canvas { zoom: 0.5385; } }
+@container (min-width: 580px) { .canvas { zoom: 0.5577; } }
+@container (min-width: 600px) { .canvas { zoom: 0.5769; } }
+@container (min-width: 620px) { .canvas { zoom: 0.5962; } }
+@container (min-width: 640px) { .canvas { zoom: 0.6154; } }
+@container (min-width: 660px) { .canvas { zoom: 0.6346; } }
+@container (min-width: 680px) { .canvas { zoom: 0.6538; } }
+@container (min-width: 700px) { .canvas { zoom: 0.6731; } }
+@container (min-width: 720px) { .canvas { zoom: 0.6923; } }
+@container (min-width: 740px) { .canvas { zoom: 0.7115; } }
+@container (min-width: 760px) { .canvas { zoom: 0.7308; } }
+@container (min-width: 780px) { .canvas { zoom: 0.7500; } }
+@container (min-width: 800px) { .canvas { zoom: 0.7692; } }
+@container (min-width: 820px) { .canvas { zoom: 0.7885; } }
+@container (min-width: 840px) { .canvas { zoom: 0.8077; } }
+@container (min-width: 860px) { .canvas { zoom: 0.8269; } }
+@container (min-width: 880px) { .canvas { zoom: 0.8462; } }
+@container (min-width: 900px) { .canvas { zoom: 0.8654; } }
+@container (min-width: 920px) { .canvas { zoom: 0.8846; } }
+@container (min-width: 940px) { .canvas { zoom: 0.9038; } }
+@container (min-width: 960px) { .canvas { zoom: 0.9231; } }
+@container (min-width: 980px) { .canvas { zoom: 0.9423; } }
+@container (min-width: 1000px) { .canvas { zoom: 0.9615; } }
+@container (min-width: 1020px) { .canvas { zoom: 0.9808; } }
+@container (min-width: 1040px) { .canvas { zoom: 1.0000; } }
+@container (min-width: 1060px) { .canvas { zoom: 1.0192; } }
+@container (min-width: 1080px) { .canvas { zoom: 1.0385; } }
+@container (min-width: 1100px) { .canvas { zoom: 1.0577; } }
+@container (min-width: 1120px) { .canvas { zoom: 1.0769; } }
+@container (min-width: 1140px) { .canvas { zoom: 1.0962; } }
+@container (min-width: 1160px) { .canvas { zoom: 1.1154; } }
+@container (min-width: 1180px) { .canvas { zoom: 1.1346; } }
+@container (min-width: 1200px) { .canvas { zoom: 1.1538; } }
+@container (min-width: 1220px) { .canvas { zoom: 1.1731; } }
+@container (min-width: 1240px) { .canvas { zoom: 1.1923; } }
+.center > :not(.dim) { position: relative; z-index: 1; }

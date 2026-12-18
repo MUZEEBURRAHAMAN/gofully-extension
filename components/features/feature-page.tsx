@@ -1,7 +1,6 @@
-import { HeroShot, closeShot } from "@/components/site/hero-shot";
+import { ProductShot } from "@/components/site/product-shot";
 import { NewBadge } from "@/components/site/new-badge";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooterIndustry } from "@/components/site-footer-industry";
@@ -54,7 +53,7 @@ export function FeaturePage({ feature: f }: { feature: Feature }) {
               <Link href={f.demo} className={s.ghost}>Try it in the live demo</Link>
             </div>
             <div className={s.stage}>
-              <HeroShot src={f.hero.img} alt={f.hero.alt} priority className={s.stageWin} />
+              <ProductShot src={f.hero.img} alt={f.hero.alt} tone="none" />
             </div>
           </div>
         </section>
@@ -65,7 +64,7 @@ export function FeaturePage({ feature: f }: { feature: Feature }) {
             {f.rows.map((r, i) => (
               <article key={r.title} className={`${s.row} ${i % 2 ? s.rowFlip : ""}`}>
                 <div className={s.shot}>
-                  <Image src={closeShot(r.img)} alt={r.alt} width={1600} height={1000} sizes="(max-width: 900px) 100vw, 720px" quality={90} className={s.shotWin} />
+                  <ProductShot src={r.img} alt={r.alt} tone="none" className={s.shotWin} />
                 </div>
                 <div className={s.rowText}>
                   <h2 className={s.h2}>{r.title}</h2>

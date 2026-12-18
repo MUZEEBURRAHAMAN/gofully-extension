@@ -1,5 +1,5 @@
+import { ProductShot } from "@/components/site/product-shot";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooterIndustry } from "@/components/site-footer-industry";
@@ -100,7 +100,7 @@ export function GuidePage({ g }: { g: GuideData }) {
               </div>
 
               <figure style={{ margin: 0 }}>
-                <Image src={g.image.src} alt={g.image.alt} width={1280} height={840} sizes="(max-width: 900px) 100vw, 720px" style={{ width: "100%", height: "auto", borderRadius: 12 }} />
+                <ProductShot src={g.image.src} alt={g.image.alt} />
               </figure>
 
               <section className="space-y-4">

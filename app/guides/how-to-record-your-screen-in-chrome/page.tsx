@@ -1,5 +1,5 @@
+import { ProductShot } from "@/components/site/product-shot";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooterIndustry } from "@/components/site-footer-industry";
@@ -57,7 +57,7 @@ export default function RecordYourScreenGuidePage() {
             </div>
 
             <figure style={{ margin: 0 }}>
-              <Image src="/landing/record-2.webp" alt="The GoFully New recording window: Screen, Screen + camera or Camera, microphone, mic cleanup, sound and countdown" width={1280} height={840} sizes="(max-width: 900px) 100vw, 720px" style={{ width: "100%", height: "auto", borderRadius: 12 }} />
+              <ProductShot src="/landing/record-2.webp" alt="The GoFully New recording window: Screen, Screen + camera or Camera, microphone, mic cleanup, sound and countdown" />
             </figure>
 
             <section className="space-y-4">

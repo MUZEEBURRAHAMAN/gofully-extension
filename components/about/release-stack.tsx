@@ -1,6 +1,6 @@
 "use client";
+import { ProductShot } from "@/components/site/product-shot";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import s from "./about.module.css";
@@ -32,7 +32,7 @@ export function ReleaseStack() {
           <span className={s.under1} aria-hidden="true" />
           <figure className={s.print} key={r.tag}>
             <div className={s.printImg}>
-              <Image src={r.img} alt={r.alt} width={2399} height={1518} sizes="(max-width: 700px) 80vw, 460px" />
+              <ProductShot src={r.img} alt={r.alt} />
             </div>
             <figcaption>
               <span className={s.printTag}>{r.tag}</span>

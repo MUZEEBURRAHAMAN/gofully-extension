@@ -1,19 +1,34 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { HeroShot } from "@/components/site/hero-shot";
+import { ArticlePage, BillingPage, Browser, MeasurePage, PopupImage, PopupVideo, RedactBadge, StudioMock } from "./mocks";
 import { Icon } from "@/components/site/icon";
 import s from "./home.module.css";
 
-/** The hero showcase: the real extension, one tab per job. It moves on by itself until the visitor pauses it or
+/** The hero showcase: the extension redrawn at its real size (./mocks), one tab per job. It moves on by itself until the visitor pauses it or
  *  picks a tab, and waits while the pointer or keyboard is on it (WCAG 2.2.2). */
 const TABS = [
-  { id: "full-page", icon: "full-page" as const, label: "Full page", src: "/landing/win/full-page-2.webp", alt: "The GoFully popup open over a long article, listing its capture modes", caption: "Scrolls and stitches the whole page into one image." },
-  { id: "record", icon: "record" as const, label: "Record", src: "/landing/win/record-2.webp", alt: "The New recording window: screen, camera, microphone and countdown", caption: "Record a tab, a window or your screen, with camera and mic." },
-  { id: "edit-video", icon: "scissors" as const, label: "Edit video", src: "/landing/win/record-3.webp", alt: "The Video Studio with a zoom on a click and a text callout on the timeline", caption: "Zoom in on clicks, add text and blur, export an MP4." },
-  { id: "redact", icon: "blur" as const, label: "Redact", src: "/landing/win/redact-page-2.webp", alt: "A billing page with the email, card number and API key covered", caption: "Cover emails, card numbers and keys before you capture." },
-  { id: "measure", icon: "ruler" as const, label: "Measure", src: "/landing/win/measure-3.webp", alt: "Two cards measured on a live page, with the gap between them", caption: "Sizes, gaps and colors in CSS pixels, on any site." },
+  { id: "full-page", icon: "full-page" as const, label: "Full page", alt: "The GoFully popup open over a long article, listing its capture modes", caption: "Scrolls and stitches the whole page into one image." },
+  { id: "record", icon: "record" as const, label: "Record", alt: "The GoFully popup on its Video tab: record the screen, screen and camera, or camera only", caption: "Record a tab, a window or your screen, with camera and mic." },
+  { id: "edit-video", icon: "scissors" as const, label: "Edit video", alt: "The Video Studio with a zoom on a click and a text callout on the timeline", caption: "Zoom in on clicks, add text and blur, export an MP4." },
+  { id: "redact", icon: "blur" as const, label: "Redact", alt: "A billing page with the email, phone, card number and API key covered", caption: "Cover emails, card numbers and keys before you capture." },
+  { id: "measure", icon: "ruler" as const, label: "Measure", alt: "Two cards measured on a live page, with their size, the gap between them and a color", caption: "Sizes, gaps and colors in CSS pixels, on any site." },
 ];
+
+function Scene({ id }: { id: string }) {
+  switch (id) {
+    case "full-page":
+      return (<><Browser host="northwind.example" path="/night-skies" className={s.sceneWin}><ArticlePage /></Browser><PopupImage className={s.scenePop} /></>);
+    case "record":
+      return (<><Browser host="app.okafor.studio" path="/billing" className={s.sceneWin}><BillingPage covered={false} /></Browser><PopupVideo className={s.scenePop} /></>);
+    case "edit-video":
+      return <StudioMock />;
+    case "redact":
+      return (<><Browser host="app.okafor.studio" path="/billing" className={s.sceneWin}><BillingPage /></Browser><div className={s.sceneBadge}><RedactBadge /></div></>);
+    default:
+      return <Browser host="pricing.example" path="/plans" className={s.sceneWin}><MeasurePage /></Browser>;
+  }
+}
 const STEP_MS = 5000;
 
 export function ProductWindow() {
@@ -79,18 +94,11 @@ export function ProductWindow() {
           </div>
         </div>
         <div className={s.stage} id="pw-panel" role="tabpanel" aria-labelledby={`pw-tab-${tab.id}`} onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
-          <div className={s.stageWin}>
-            {TABS.map((t, n) => (
-              <HeroShot
-                key={t.id}
-                src={t.src}
-                alt={n === i ? t.alt : ""}
-                hidden={n !== i}
-                priority={n === 0}
-                className={`${s.winImg} ${n === i ? s.winOn : ""}`}
-              />
-            ))}
-          </div>
+          {TABS.map((t, n) => (
+            <div key={t.id} role="img" aria-label={t.alt} aria-hidden={n !== i} className={`${s.scene} ${n === i ? s.sceneOn : ""}`} data-scene={t.id}>
+              <Scene id={t.id} />
+            </div>
+          ))}
         </div>
       </div>
       <div className={s.captionRow}>
