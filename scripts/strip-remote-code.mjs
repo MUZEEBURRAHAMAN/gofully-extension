@@ -14,6 +14,8 @@ const REPLACEMENTS = [
   [/`https:\/\/cdn\.jsdelivr\.net\/npm\/tesseract\.js@v\$\{[^}]+\}\/dist\/worker\.min\.js`/g, '""'],
   // tesseract.js default traineddata location
   [/"https:\/\/tessdata\.projectnaptha\.com\/[0-9.]+"/g, '""'],
+  // ...and tesseract.js 5+ default traineddata location (only used when no langPath is given)
+  [/"https:\/\/cdn\.jsdelivr\.net\/npm\/@tesseract\.js-data\/"\.concat\([^)]*\)/g, '""'],
   // tesseract worker: default tesseract-core URL, only used when no corePath is given
   [/"https:\/\/cdn\.jsdelivr\.net\/npm\/tesseract\.js-core@v"\.concat\([^)]*\)\)/g, '""'],
   // mediabunny: transparent (alpha) video builds its helper workers from function source text.
