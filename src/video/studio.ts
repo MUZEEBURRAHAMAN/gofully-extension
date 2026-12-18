@@ -455,7 +455,7 @@ function renderTimeline(): void {
       el.style.backgroundSize = `${(duration * k) / sp}px 100%`;
       el.style.backgroundPosition = `${(-c.start * k) / sp}px 0`;
     }
-    el.innerHTML = `<span class="name"></span>${sp !== 1 ? `<span class="speed">${sp}×</span>` : ""}<span class="handle l"></span><span class="handle r"></span>`;
+    el.innerHTML = `<span class="name"></span>${sp !== 1 ? `<span class="speed">${Number(sp)}×</span>` : ""}<span class="handle l"></span><span class="handle r"></span>`;
     // The sound of this clip, on its own lane right under it.
     if (rec.hasAudio) {
       const a = document.createElement("div");
@@ -512,7 +512,7 @@ function renderTimeline(): void {
     el.style.left = `${a * k}px`;
     el.style.width = `${Math.max(24, (b - a) * k - 2)}px`;
     el.style.opacity = project.zoomEnabled ? "" : ".45";
-    el.innerHTML = `<span class="handle l"></span><span>${(b - a) * k > 44 ? `${z.scale.toFixed(1)}×` : ""}</span><span class="handle r"></span>`;
+    el.innerHTML = `<span class="handle l"></span><span>${(b - a) * k > 44 ? `${Number(z.scale).toFixed(1)}×` : ""}</span><span class="handle r"></span>`;
     el.addEventListener("pointerdown", (e) => {
       if (e.button !== 0 || (e.target as HTMLElement).classList.contains("handle")) return;
       selZoom = z.id; selClip = -1;

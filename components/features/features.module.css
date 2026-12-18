@@ -1,5 +1,5 @@
 /* Feature pages (/features and /features/*). Titles Geist, text Inter, tokens only.
-   Screenshots are the browser window alone, framed on stages (same treatment as the home page). */
+   Product pictures are HTML scenes (components/site/product-shot.tsx) on soft sky stages, as on the home page. */
 .page { background: var(--gf-bg-surface); color: var(--gf-text); font-family: var(--gf-font-sans); overflow-x: clip; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 .narrow { max-width: 820px; margin: 0 auto; padding: 0 24px; }

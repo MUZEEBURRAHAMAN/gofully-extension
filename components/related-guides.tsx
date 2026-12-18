@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProductShot } from "@/components/site/product-shot";
 import Link from "next/link";
 import { coverFor } from "@/components/site/guide-covers";
 
@@ -585,7 +585,7 @@ export function RelatedGuides({ currentSlug }: { currentSlug: string }) {
           {related.map((guide) => (
             <Link key={guide.slug} href={`/guides/${guide.slug}`} className="gf-card-link">
               <div className="gf-card-cover">
-                <Image src={coverFor(guide.slug)} alt="" fill sizes="(min-width: 1000px) 340px, (min-width: 640px) 50vw, 100vw" />
+                <ProductShot src={coverFor(guide.slug)} alt="" />
               </div>
               <div className="gf-card-top">
                 <span className="gf-badge gf-badge--neutral gf-badge--sm">{guide.tag}</span>
