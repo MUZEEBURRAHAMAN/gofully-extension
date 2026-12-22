@@ -55,6 +55,9 @@ document.getElementById("zoom-out-btn")!.addEventListener("click", () => {
   applyZoom();
 });
 
+const openedAt = Date.now();
+let shownCapture: Record<string, unknown> = {};
+
 async function loadCapture(): Promise<void> {
   try {
     const [blobResp, lastResp] = await Promise.all([
@@ -62,6 +65,7 @@ async function loadCapture(): Promise<void> {
       chrome.runtime.sendMessage({ type: "GET_LAST_CAPTURE" }),
     ]);
 
+    shownCapture = lastResp?.result ?? {};
     const dataUrl: string | null = blobResp?.url ?? null;
     if (!dataUrl || !dataUrl.startsWith("data:image/")) {
       emptyState.style.display = "block";
@@ -114,6 +118,8 @@ function downloadBlob(blob: Blob, filename: string): void {
   const a = Object.assign(document.createElement("a"), { href: url, download: filename });
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
+  // Draw on page and Redact page on the captured tab start fresh next time.
+  chrome.runtime.sendMessage({ type: "CAPTURE_DOWNLOADED" }).catch(() => {});
 }
 
 const copyBtn = document.getElementById("copy-btn")!;
@@ -127,7 +133,7 @@ copyBtn.addEventListener("click", async () => {
     label.textContent = "Copied";
     copyBtn.style.opacity = "0.75";
     setTimeout(() => { label.textContent = orig; copyBtn.style.opacity = ""; }, 2000);
-    showToast("Copied to clipboard");
+    showToast("Copied successfully");
   } catch {
     showToast("Copy failed");
   }
@@ -169,6 +175,13 @@ document.getElementById("save-webp-btn")!.addEventListener("click", async () => 
     const bitmap = await createImageBitmap(pngBlob);
     const oc = new OffscreenCanvas(bitmap.width, bitmap.height);
     oc.getContext("2d")!.drawImage(bitmap, 0, 0);
+    if (bitmap.width > 16383 || bitmap.height > 16383) {
+      // WebP cannot hold this size; Chrome would shrink it and blur the text.
+      downloadBlob(pngBlob, getExportFilename("png"));
+      showToast("Too large for WebP, saved as PNG");
+      exportDropMenu.classList.remove("show");
+      return;
+    }
     const quality = getExportQuality();
     const webpBlob = await oc.convertToBlob({ type: "image/webp", quality });
     downloadBlob(webpBlob, getExportFilename("webp"));
@@ -218,7 +231,8 @@ document.addEventListener("click", () => exportDropMenu.classList.remove("show")
 
 // ─── Edit / Close ─────────────────────────────────────────────────────────────
 document.getElementById("edit-btn")!.addEventListener("click", () => {
-  chrome.runtime.sendMessage({ type: "OPEN_EDITOR" });
+  // Edit the capture shown here, even if another one has been taken since.
+  chrome.runtime.sendMessage({ type: "OPEN_EDITOR", payload: currentDataUrl ? { captureId: `review_${openedAt}`, snapshot: { ...shownCapture, dataUrl: currentDataUrl } } : undefined });
 });
 document.getElementById("close-btn")!.addEventListener("click", () => window.close());
 

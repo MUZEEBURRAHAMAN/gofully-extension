@@ -442,7 +442,7 @@ async function processOCR(region: CaptureRegion): Promise<void> {
     playShutterSound();
     try {
       await navigator.clipboard.writeText(text);
-      showToast("Copied to clipboard");
+      showToast("Copied successfully");
     } catch {
       // ignore
     }
@@ -480,7 +480,7 @@ async function processOCR(region: CaptureRegion): Promise<void> {
     resultModal.querySelector("#ocr-copy-btn")?.addEventListener("click", async () => {
       if (textarea) {
         await navigator.clipboard.writeText(textarea.value);
-        showToast("Copied to clipboard");
+        showToast("Copied successfully");
       }
     });
     resultModal.querySelector("#ocr-copy-json-btn")?.addEventListener("click", async () => {

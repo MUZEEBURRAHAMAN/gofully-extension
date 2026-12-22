@@ -115,6 +115,7 @@ let cssZoom = 1;
 let cropperInstance: Cropper | null = null;
 let isBeautified = false;
 let isCropped = false;
+let openedCaptureUrl: string | null = null;
 let capturedPageUrl = "";
 
 // ─── Keyboard shortcut map ──────────────────────────────────────────────────
@@ -207,6 +208,7 @@ async function init(): Promise<void> {
     const resp = await chrome.runtime.sendMessage({ type: "GET_CAPTURE_BLOB_URL" });
     const url: string | null = resp?.url ?? null;
     if (url && url.startsWith("data:image/")) {
+      openedCaptureUrl = url;
       await loadScreenshot(url);
     } else {
       showToast("No image yet. Capture one first.");
@@ -662,7 +664,8 @@ async function loadScreenshot(url: string, resetAnnotations = false): Promise<vo
     const avH = window.innerHeight - 48 - 28 - 80;
     fitScale = Math.max(0.05, Math.min(1, avW / nw, avH / nh));
     cssZoom  = 1;
-    dispW    = Math.round(nw * fitScale);
+    dispW    = Math.max(1, Math.round(nw * fitScale));
+    fitScale = dispW / nw; // exact, so exporting at nw / dispW draws the image pixel for pixel
     dispH    = Math.round(nh * fitScale);
 
     canvas.setDimensions({ width: dispW, height: dispH });
@@ -706,6 +709,13 @@ async function loadScreenshot(url: string, resetAnnotations = false): Promise<vo
     console.error("Failed to load screenshot:", e);
     showToast("Failed to load image");
   }
+}
+
+/** The canvas as a PNG at the image's own pixel size (or scaled up by `multiplier`). Call with zoom at 1. */
+function canvasPng(multiplier = imgNativeW / dispW): string {
+  // Height comes from the image, not the rounded display height, or tall pages gain or lose rows.
+  const height = imgNativeH * fitScale + 0.25 / multiplier;
+  return canvas.toDataURL({ format: "png", quality: 1, multiplier, width: dispW, height, imageSmoothingEnabled: true, imageSmoothingQuality: "high" } as any);
 }
 
 function applyContainerZoom(z: number): void {
@@ -1468,10 +1478,9 @@ function openCropModal(): void {
   const sizeEl   = document.getElementById("cropSizeDisplay")!;
   const posEl    = document.getElementById("cropPosDisplay")!;
 
-  const multiplier = Math.max(1, 1 / fitScale);
   const savedCropZ = cssZoom;
   if (savedCropZ !== 1) applyContainerZoom(1);
-  const dataUrl = canvas.toDataURL({ format: "png", quality: 1, multiplier });
+  const dataUrl = canvasPng();
   if (savedCropZ !== 1) applyContainerZoom(savedCropZ);
 
   document.querySelectorAll(".tool-btn[data-tool]").forEach((b) => b.classList.remove("active"));
@@ -1584,6 +1593,8 @@ function applyCropModal(): void {
     }
     canvas.renderAll();
     isCropped = true;
+    isBeautified = false;
+    originalScreenshotUrl = null;
     setTool("select");
     saveState();
     showToast(annotations.length ? "Cropped — annotations kept" : "Cropped");
@@ -1854,8 +1865,8 @@ async function exportToBlob(): Promise<Blob> {
   // bypass Fabric entirely — pristine original capture quality, zero memory/zoom issues
   if (!isImageModified && (clean || !hasAnnotations)) {
     try {
-      const resp = await chrome.runtime.sendMessage({ type: "GET_CAPTURE_BLOB_URL" });
-      const dataUrl: string | null = resp?.url ?? null;
+      // The capture this tab opened: a newer capture elsewhere must not change what Save writes.
+      const dataUrl = openedCaptureUrl;
       if (dataUrl) {
         let blob = await dataUrlToBlob(dataUrl);
         if (dims) {
@@ -1889,13 +1900,7 @@ async function exportToBlob(): Promise<Blob> {
       canvas.renderAll();
     }
 
-    const dataUrl = canvas.toDataURL({
-      format: "png",
-      quality: 1,
-      multiplier,
-      imageSmoothingEnabled: true,
-      imageSmoothingQuality: "high",
-    } as any);
+    const dataUrl = canvasPng(multiplier);
 
     let blob = await dataUrlToBlob(dataUrl);
 
@@ -1975,7 +1980,7 @@ function setupExportButtons(): void {
     try {
       const blob = await exportToBlob();
       await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-      showToast("Copied to clipboard");
+      showToast("Copied successfully", true);
     } catch { showToast("Copy failed. Try Save PNG."); }
   });
 
@@ -1987,6 +1992,7 @@ function setupExportButtons(): void {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
     editorDirty = false;
+    reportDownload();
     showToast("PNG saved");
   });
 
@@ -2000,6 +2006,7 @@ function setupExportButtons(): void {
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       editorDirty = false;
+      reportDownload();
       showToast("PDF saved");
     } catch { showToast("PDF failed"); }
   });
@@ -2051,7 +2058,7 @@ function setupExportButtons(): void {
       tmpCanvas.toBlob(async (blob) => {
         if (!blob) return;
         await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-        showToast("Object copied");
+        showToast("Object copied successfully", true);
       }, "image/png");
     } catch { showToast("Copy failed"); }
   });
@@ -2072,12 +2079,23 @@ function setupExportButtons(): void {
     const oc = new OffscreenCanvas(ow, oh);
     oc.getContext("2d")!.drawImage(bitmap, 0, 0, ow, oh);
     const quality = getExportQuality();
+    if (ow > WEBP_MAX_SIDE || oh > WEBP_MAX_SIDE) {
+      // WebP cannot hold this size; Chrome would shrink it and blur the text.
+      const url = URL.createObjectURL(await oc.convertToBlob({ type: "image/png" }));
+      Object.assign(document.createElement("a"), { href: url, download: getExportFilename("png") }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      editorDirty = false;
+      reportDownload();
+      showToast("Too large for WebP, so it was saved as a full-quality PNG");
+      return;
+    }
     const webpBlob = await oc.convertToBlob({ type: "image/webp", quality });
     const url = URL.createObjectURL(webpBlob);
     const a = Object.assign(document.createElement("a"), { href: url, download: getExportFilename("webp") });
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
     editorDirty = false;
+    reportDownload();
     showToast(`WebP saved (${Math.round(quality * 100)}%)`);
   });
 
@@ -2097,6 +2115,7 @@ function setupExportButtons(): void {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
     editorDirty = false;
+    reportDownload();
     showToast(`JPG saved (${Math.round(quality * 100)}%)`);
   });
 
@@ -2491,10 +2510,19 @@ function setupKeyboardShortcuts(): void {
 
 // ─── Toast / utils ────────────────────────────────────────────────────────────
 
-function showToast(message: string): void {
+let toastTimer: number | undefined;
+function showToast(message: string, success = false): void {
   toast.textContent = message;
+  if (success) toast.insertAdjacentHTML("afterbegin", icon("success", 20));
+  toast.classList.toggle("toast--success", success);
   toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 3000);
+  clearTimeout(toastTimer); // an earlier message must not hide this one early
+  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 3000);
+}
+
+/** A file was saved: Draw on page and Redact page on the captured tab start fresh next time. */
+function reportDownload(): void {
+  chrome.runtime.sendMessage({ type: "CAPTURE_DOWNLOADED" }).catch(() => {});
 }
 
 function blobToDataUrl(blob: Blob): Promise<string> {
@@ -2519,6 +2547,7 @@ function dataUrlToBlob(dataUrl: string): Blob {
 
 let beautifyActive = false;
 let originalScreenshotUrl: string | null = null;
+let beautifyShotAt = { x: 0, y: 0, k: 1 }; // where the screenshot sits inside the beautified picture
 let collageImages: string[] = [];
 let collageLayout: "row" | "column" = "row";
 let customBgImg: HTMLImageElement | null = null;
@@ -2805,13 +2834,6 @@ function setupBeautifier(): void {
     btn.classList.toggle("active", beautifyActive);
     if (beautifyActive) {
       toolNameEl.textContent = "Screenshot Beautifier";
-      if (!originalScreenshotUrl && backgroundImage) {
-        const multiplier = imgNativeW > 0 ? imgNativeW / dispW : Math.max(1, 1 / fitScale);
-        const savedZ = cssZoom;
-        if (savedZ !== 1) applyContainerZoom(1);
-        originalScreenshotUrl = canvas.toDataURL({ format: "png", quality: 1, multiplier } as any);
-        if (savedZ !== 1) applyContainerZoom(savedZ);
-      }
     }
   });
 
@@ -2894,7 +2916,7 @@ function setupBeautifier(): void {
     if (sl && vl) {
       sl.addEventListener("input", () => {
         vl.textContent = sl.value + suffix;
-        if (originalScreenshotUrl) {
+        if (backgroundImage) {
           clearTimeout(beautifySliderDebounce);
           beautifySliderDebounce = setTimeout(() => {
             applyBeautify(false);
@@ -2908,7 +2930,7 @@ function setupBeautifier(): void {
   for (const id of ["bf-border-color", "bf-wm-text", "bf-wm-color", "bf-wm-pos", "bf-pb-mode", "bf-pb-dir", "bf-pb-scope"]) {
     const el = document.getElementById(id);
     el?.addEventListener("input", () => {
-      if (!originalScreenshotUrl) return;
+      if (!backgroundImage) return;
       clearTimeout(beautifySliderDebounce);
       beautifySliderDebounce = setTimeout(() => applyBeautify(false), 200);
     });
@@ -2930,7 +2952,7 @@ function setupBeautifier(): void {
       set("bf-zoom", "bf-zoom-val", 100, "%");
       set("bf-panx", "bf-panx-val", 0, "%");
       set("bf-pany", "bf-pany-val", 0, "%");
-      if (originalScreenshotUrl) applyBeautify(false);
+      if (backgroundImage) applyBeautify(false);
     });
   });
 
@@ -2940,7 +2962,7 @@ function setupBeautifier(): void {
       panel.querySelectorAll(".bf-align-btn").forEach((x) => x.classList.remove("active"));
       b.classList.add("active");
       bfAlign = [parseFloat(b.dataset.ax || "0.5"), parseFloat(b.dataset.ay || "0.5")];
-      if (originalScreenshotUrl) applyBeautify(false);
+      if (backgroundImage) applyBeautify(false);
     });
   });
 
@@ -2978,7 +3000,7 @@ function setupBeautifier(): void {
     sw.style.background = `center / cover url("${url}")`;
     panel.querySelectorAll(".bf-bg-swatch").forEach((x) => x.classList.remove("active"));
     sw.classList.add("active");
-    if (originalScreenshotUrl || backgroundImage) applyBeautify(false);
+    if (backgroundImage) applyBeautify(false);
   });
 
   // Apply
@@ -2995,6 +3017,12 @@ function loadImageElement(src: string): Promise<HTMLImageElement> {
   img.src = src;
   return new Promise((resolve) => { img.onload = () => resolve(img); });
 }
+
+// Chrome's practical canvas limits, and WebP's own.
+const CANVAS_MAX_SIDE = 32767;
+const CANVAS_MAX_AREA = 120_000_000;
+const WEBP_MAX_SIDE = 16383;
+const COLLAGE_MAX_UPSCALE = 2;
 
 // Lays additional images out alongside the main screenshot (same height for
 // a row, same width for a column) and flattens them into one canvas, which
@@ -3016,30 +3044,32 @@ async function buildCollageComposite(
   if (layout === "row") {
     const targetH = mainImg.naturalHeight;
     tileSizes = allImgs.map((img) => {
-      const scale = targetH / img.naturalHeight;
-      return { w: Math.round(img.naturalWidth * scale), h: targetH };
+      const scale = Math.min(COLLAGE_MAX_UPSCALE, targetH / img.naturalHeight);
+      return { w: Math.round(img.naturalWidth * scale), h: Math.round(img.naturalHeight * scale) };
     });
     totalW = tileSizes.reduce((sum, t) => sum + t.w, 0) + gap * (allImgs.length - 1);
     totalH = targetH;
   } else {
     const targetW = mainImg.naturalWidth;
     tileSizes = allImgs.map((img) => {
-      const scale = targetW / img.naturalWidth;
-      return { w: targetW, h: Math.round(img.naturalHeight * scale) };
+      const scale = Math.min(COLLAGE_MAX_UPSCALE, targetW / img.naturalWidth);
+      return { w: Math.round(img.naturalWidth * scale), h: Math.round(img.naturalHeight * scale) };
     });
     totalW = targetW;
     totalH = tileSizes.reduce((sum, t) => sum + t.h, 0) + gap * (allImgs.length - 1);
   }
 
+  const fit = Math.min(1, CANVAS_MAX_SIDE / totalW, CANVAS_MAX_SIDE / totalH, Math.sqrt(CANVAS_MAX_AREA / (totalW * totalH)));
   const canvas = document.createElement("canvas");
-  canvas.width = totalW;
-  canvas.height = totalH;
+  canvas.width = Math.floor(totalW * fit);
+  canvas.height = Math.floor(totalH * fit);
   const ctx = canvas.getContext("2d")!;
+  ctx.scale(fit, fit);
 
   let cursor = 0;
   allImgs.forEach((img, i) => {
     const { w, h } = tileSizes[i];
-    const x = layout === "row" ? cursor : 0;
+    const x = layout === "row" ? cursor : Math.round((totalW - w) / 2); // smaller images sit top (row) or centred (column)
     const y = layout === "row" ? 0 : cursor;
     ctx.save();
     if (radius > 0) {
@@ -3051,7 +3081,7 @@ async function buildCollageComposite(
     cursor += (layout === "row" ? w : h) + gap;
   });
 
-  return { canvas, w: totalW, h: totalH };
+  return { canvas, w: canvas.width, h: canvas.height };
 }
 
 function renderCollageThumbs(): void {
@@ -3073,7 +3103,7 @@ function renderCollageThumbs(): void {
     removeBtn.addEventListener("click", () => {
       collageImages.splice(i, 1);
       renderCollageThumbs();
-      if (originalScreenshotUrl) applyBeautify(false);
+      if (backgroundImage) applyBeautify(false);
     });
 
     thumb.appendChild(img);
@@ -3110,7 +3140,7 @@ function setupCollage(): void {
     );
     collageImages.push(...dataUrls);
     renderCollageThumbs();
-    if (originalScreenshotUrl) applyBeautify(false);
+    if (backgroundImage) applyBeautify(false);
   });
 
   document.querySelectorAll<HTMLElement>(".bf-collage-layout-btn").forEach((b) => {
@@ -3118,7 +3148,7 @@ function setupCollage(): void {
       document.querySelectorAll(".bf-collage-layout-btn").forEach((x) => x.classList.remove("active"));
       b.classList.add("active");
       collageLayout = b.dataset.collageLayout as "row" | "column";
-      if (originalScreenshotUrl) applyBeautify(false);
+      if (backgroundImage) applyBeautify(false);
     });
   });
 }
@@ -3383,12 +3413,12 @@ function setupBeautifyPresets(): void {
 async function applyBeautify(showToastMsg = true): Promise<void> {
   if (!backgroundImage) { showToast("No image to beautify"); return; }
 
-  // Save original if not saved yet
-  if (!originalScreenshotUrl) {
-    const multiplier = imgNativeW > 0 ? imgNativeW / dispW : Math.max(1, 1 / fitScale);
+  // Not beautified yet: the source is the picture as it is now, marks and crop included.
+  // Once beautified, keep that source so padding and backgrounds never stack.
+  if (!isBeautified || !originalScreenshotUrl) {
     const savedZ = cssZoom;
     if (savedZ !== 1) applyContainerZoom(1);
-    originalScreenshotUrl = canvas.toDataURL({ format: "png", quality: 1, multiplier } as any);
+    originalScreenshotUrl = canvasPng();
     if (savedZ !== 1) applyContainerZoom(savedZ);
   }
 
@@ -3465,11 +3495,14 @@ async function applyBeautify(showToastMsg = true): Promise<void> {
     }
   }
 
-  // Build result on offscreen canvas
+  // Build result on offscreen canvas. Chrome cannot encode a canvas past these limits (it returns an
+  // empty "data:,"), which a wide ratio or a collage on a long page easily reaches, so scale to fit.
+  const fit = Math.min(1, CANVAS_MAX_SIDE / outW, CANVAS_MAX_SIDE / outH, Math.sqrt(CANVAS_MAX_AREA / (outW * outH)));
   const oc = document.createElement("canvas");
-  oc.width = outW;
-  oc.height = outH;
+  oc.width = Math.floor(outW * fit);
+  oc.height = Math.floor(outH * fit);
   const ctx = oc.getContext("2d")!;
+  ctx.scale(fit, fit); // everything below draws in full-size coordinates
 
   // Draw background
   if (bgValue === "none") {
@@ -3518,7 +3551,7 @@ async function applyBeautify(showToastMsg = true): Promise<void> {
 
   // Add noise texture
   if (noiseAmount > 0) {
-    const imageData = ctx.getImageData(0, 0, outW, outH);
+    const imageData = ctx.getImageData(0, 0, oc.width, oc.height);
     const data = imageData.data;
     const intensity = noiseAmount * 2.55;
     for (let i = 0; i < data.length; i += 4) {
@@ -3597,7 +3630,10 @@ async function applyBeautify(showToastMsg = true): Promise<void> {
       ctx.shadowColor = `rgba(0,0,0,${shadowOpacity / 100})`;
       ctx.shadowBlur = shadowBlur;
       ctx.shadowOffsetY = Math.round(shadowBlur * 0.3);
-      if (radius > 0) {
+      if (collageImages.length > 0) {
+        // Cast from the pictures themselves: a solid block would show black in the gaps between them.
+        ctx.drawImage(srcImg, imgX, imgY, srcW, srcH);
+      } else if (radius > 0) {
         roundedRect(ctx, imgX, imgY, srcW, srcH, radius);
         ctx.fillStyle = "rgba(0,0,0,1)";
         ctx.fill();
@@ -3610,16 +3646,39 @@ async function applyBeautify(showToastMsg = true): Promise<void> {
     drawShot(ctx, imgX, imgY);
   }
 
-  applyProgressiveBlur(oc, pb, blurBounds);
+  const b = blurBounds;
+  applyProgressiveBlur(oc, pb, { x: b.x * fit, y: b.y * fit, w: b.w * fit, h: b.h * fit, r: b.r * fit });
 
   paintWatermark(ctx, outW, outH, wm);
 
   // Load result into editor
   const resultUrl = oc.toDataURL("image/png");
+  if (!resultUrl.startsWith("data:image/")) {
+    showToast("That image is too large to render. Try less padding or remove a collage image.");
+    return;
+  }
+
+  // Marks drawn since the last apply stay on the picture, moved along with the screenshot.
+  const marks = isBeautified ? canvas.getObjects().filter((o) => o !== backgroundImage) : [];
+  const before = { scale: fitScale, ...beautifyShotAt };
   await loadScreenshot(resultUrl, true);
+  beautifyShotAt = { x: imgX * fit, y: imgY * fit, k: fit };
+  for (const mark of marks) {
+    const k = beautifyShotAt.k / before.k;
+    const place = (v: number, from: number, to: number) => ((v / before.scale - from) * k + to) * fitScale;
+    mark.set({
+      left: place(mark.left, before.x, beautifyShotAt.x),
+      top: place(mark.top, before.y, beautifyShotAt.y),
+      scaleX: mark.scaleX * k * (fitScale / before.scale),
+      scaleY: mark.scaleY * k * (fitScale / before.scale),
+    });
+    mark.setCoords();
+    canvas.add(mark);
+  }
   isBeautified = true;
   saveState();
-  if (showToastMsg) showToast("Beautify applied");
+  if (fit < 1) showToast(`Scaled to ${Math.round(fit * 100)}% to stay within Chrome's size limit`);
+  else if (showToastMsg) showToast("Beautify applied");
 }
 
 function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {

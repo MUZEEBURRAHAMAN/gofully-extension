@@ -6,8 +6,8 @@
  * exactly as marked up. Marks live in document coordinates inside a single
  * absolutely-positioned layer, so they scroll with the page and are picked up
  * by the normal visible-area / full-page capture pipeline without any extra
- * compositing. Everything runs on-device; marks are saved per page in
- * chrome.storage.local only.
+ * compositing. Everything runs on-device; marks live only as long as the
+ * drawing session.
  */
 
 import { T, FONT_FAMILY, applyOverlayTheme, alpha, SQUIRCLE_CSS } from "../ui/overlay-kit";
@@ -54,37 +54,22 @@ let width = WIDTHS[1];
 let items: Item[] = [];
 let redoStack: Item[] = [];
 let drawing: { item: Item; el: SVGElement; sx: number; sy: number } | null = null;
-let saveTimer: number | undefined;
 let resizeObs: ResizeObserver | null = null;
 
 const uid = () => Math.random().toString(36).slice(2, 10);
-const storageKey = () => STORAGE_PREFIX + location.origin + location.pathname + location.search;
 
 function docPoint(e: PointerEvent | MouseEvent): [number, number] {
   return [e.clientX + window.scrollX, e.clientY + window.scrollY];
 }
 
-// ── Persistence ──────────────────────────────────────────────────────────────
-function scheduleSave(): void {
-  window.clearTimeout(saveTimer);
-  saveTimer = window.setTimeout(() => {
-    const data = items.filter((i) => !(i.k === "text" || i.k === "note") || i.t.trim());
-    try {
-      if (data.length) chrome.storage.local.set({ [storageKey()]: data });
-      else chrome.storage.local.remove(storageKey());
-    } catch {
-      // extension context invalidated (extension reloaded) — nothing to save to
-    }
-  }, 250);
-}
-
-async function loadSaved(): Promise<Item[]> {
+// ── Sessions ─────────────────────────────────────────────────────────────────
+/** Every session starts on a clean page. Drops the marks earlier versions kept per address. */
+async function forgetSavedMarks(): Promise<void> {
   try {
-    const got = await chrome.storage.local.get(storageKey());
-    const v = got[storageKey()];
-    return Array.isArray(v) ? (v as Item[]) : [];
+    const keys = Object.keys(await chrome.storage.local.get(null)).filter((k) => k.startsWith(STORAGE_PREFIX));
+    if (keys.length) await chrome.storage.local.remove(keys);
   } catch {
-    return [];
+    // extension context invalidated
   }
 }
 
@@ -174,7 +159,6 @@ function removeFromDom(id: string): void {
 function addItem(it: Item, fromUser = true): void {
   items.push(it);
   if (fromUser) redoStack = [];
-  scheduleSave();
   updateButtons();
 }
 
@@ -183,7 +167,6 @@ function undo(): void {
   if (!it) return;
   removeFromDom(it.id);
   redoStack.push(it);
-  scheduleSave();
   updateButtons();
 }
 
@@ -192,7 +175,6 @@ function redo(): void {
   if (!it) return;
   items.push(it);
   mount(it);
-  scheduleSave();
   updateButtons();
 }
 
@@ -201,7 +183,6 @@ function clearAll(): void {
   for (const it of items) removeFromDom(it.id);
   items = [];
   redoStack = [];
-  scheduleSave();
   updateButtons();
   flashHint("All marks cleared on this page");
 }
@@ -311,7 +292,6 @@ function eraseById(id: string): void {
   items.splice(idx, 1);
   removeFromDom(id);
   redoStack = [];
-  scheduleSave();
   updateButtons();
 }
 
@@ -326,7 +306,7 @@ function createTextBox(kind: "text" | "note", x: number, y: number): void {
 }
 
 function wireTextBox(el: HTMLElement, it: Extract<Item, { k: "text" | "note" }>): void {
-  el.addEventListener("input", () => { it.t = el.innerText; scheduleSave(); });
+  el.addEventListener("input", () => { it.t = el.innerText; });
   el.addEventListener("blur", () => {
     it.t = el.innerText;
     if (!it.t.trim()) {
@@ -334,7 +314,6 @@ function wireTextBox(el: HTMLElement, it: Extract<Item, { k: "text" | "note" }>)
       if (i >= 0) items.splice(i, 1);
       el.remove();
     }
-    scheduleSave();
     updateButtons();
   });
   el.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { ev.stopPropagation(); el.blur(); } });
@@ -578,17 +557,12 @@ async function start(): Promise<void> {
   active = true;
   await applyOverlayTheme();
   buildUi();
-  items = await loadSaved();
-  for (const it of items) {
-    mount(it);
-    if (it.k === "text" || it.k === "note") {
-      const el = htmlLayer!.querySelector<HTMLElement>(`[data-id="${it.id}"]`);
-      if (el) wireTextBox(el, it);
-    }
-  }
+  items = [];
+  redoStack = [];
+  void forgetSavedMarks();
   setTool("pen");
   updateButtons();
-  flashHint(items.length ? `Restored ${items.length} mark${items.length === 1 ? "" : "s"} on this page` : "Draw on the page. Press Esc to finish.");
+  flashHint("Draw on the page. Press Esc to finish.");
   window.addEventListener("keydown", onKeyDown, true);
   document.addEventListener("mouseup", onSelectionEnd, true);
   window.addEventListener("resize", sizeLayer);
@@ -617,6 +591,10 @@ if (!window.__gofully_annotate_registered) {
       else void start();
       sendResponse({ started: active });
       return true;
+    }
+    if (message.type === "GF_SESSION_RESET") {
+      stop();
+      return false;
     }
     if (message.type === "STOP_ANNOTATE_MODE") {
       stop();

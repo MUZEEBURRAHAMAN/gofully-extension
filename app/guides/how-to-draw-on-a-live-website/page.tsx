@@ -135,7 +135,7 @@ export default function DrawOnALiveWebsiteGuidePage() {
                 </div>
                 <div className="gf-step">
                   <h3 className="gf-h3">Finish</h3>
-                  <p className="gf-small">Press Esc to leave Draw on Page. Your marks stay saved for that page address.</p>
+                  <p className="gf-small">Press Esc to leave Draw on Page. Your marks are cleared, so capture first.</p>
                 </div>
               </div>
             </section>
@@ -146,8 +146,8 @@ export default function DrawOnALiveWebsiteGuidePage() {
               </h2>
               <div className="space-y-3 pt-2">
                 <div className="gf-tcard">
-                  <h3 className="gf-h3">Marks are saved per page</h3>
-                  <p className="gf-small">They live in your browser, keyed to the page address, and return when you reopen Draw on Page there. The trash button clears them.</p>
+                  <h3 className="gf-h3">Every session starts clean</h3>
+                  <p className="gf-small">Marks are cleared when you leave Draw on Page or download the capture. The trash button clears them sooner.</p>
                 </div>
                 <div className="gf-tcard">
                   <h3 className="gf-h3">Marks stay where you put them</h3>

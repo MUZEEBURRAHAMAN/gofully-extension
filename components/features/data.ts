@@ -220,7 +220,7 @@ export const FEATURES: Feature[] = [
     rows: [
       {
         title: "Draw on the live page",
-        body: "Pen, highlighter, arrows, shapes, text and sticky notes, straight on a website. Your marks are saved for each page on your device.",
+        body: "Pen, highlighter, arrows, shapes, text and sticky notes, straight on a website. Capture the page with your marks in place.",
         points: ["Pen and highlighter", "Arrows, shapes and text", "Sticky notes"],
         img: "/landing/win/draw-1.webp", alt: "The Draw on page toolbar over a live article",
       },
@@ -231,7 +231,7 @@ export const FEATURES: Feature[] = [
       { title: "Step-by-step guides", body: "Gather up to 30 captures, write a line under each, export PDF or Markdown." },
       { title: "Pin it", body: "Pin a capture over any page as a reference." },
       { title: "Zoom in close", body: "The editor zooms to 1000% and scrolls the whole of a tall page." },
-      { title: "Saved per page", body: "Marks on a page come back when you return to it." },
+      { title: "Starts clean", body: "Marks are cleared when you leave the mode or download the capture." },
     ],
     steps: [
       { title: "Open Draw on page", body: "Pick Draw on page in the popup." },
@@ -240,7 +240,7 @@ export const FEATURES: Feature[] = [
     ],
     faq: [
       ["Can I draw on a website without taking a screenshot first?", "Yes. Draw on page puts a toolbar on the live page; capture it when you’re done."],
-      ["Are my drawings saved?", "Yes, for each page address, on your device."],
+      ["Are my drawings saved?", "In the captures you take. The marks on the live page are cleared when you leave the mode."],
       ["Can I make a step-by-step guide?", "Yes. Gather up to 30 captures, add a line under each and export a PDF or a Markdown ZIP."],
       ["Can I add a background to a screenshot?", "Yes. Beautify adds a background, frame, mockup or watermark."],
     ],

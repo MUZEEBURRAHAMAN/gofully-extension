@@ -277,6 +277,20 @@ function fromExtensionPage(sender: chrome.runtime.MessageSender): boolean {
 const RECENT_LIMIT = 5;
 const recentCaptures = new Map<string, { result: CaptureResult; blob: Blob; dataUrl: string }>();
 
+// The tab the newest capture came from, so saving it can end that tab's Draw on page / Redact page session.
+let lastCaptureTabId: number | undefined;
+
+function rememberCaptureTab(tabId: number | undefined): void {
+  lastCaptureTabId = tabId;
+  if (tabId) chrome.storage.session.set({ lastCaptureTabId: tabId }).catch(() => {});
+}
+
+/** After a download: drawings and covers on the source page are cleared, so the next session starts fresh. */
+async function resetPageSession(tabId?: number): Promise<void> {
+  const target = tabId ?? lastCaptureTabId ?? ((await chrome.storage.session.get("lastCaptureTabId")) as { lastCaptureTabId?: number }).lastCaptureTabId;
+  if (target) chrome.tabs.sendMessage(target, { type: "GF_SESSION_RESET" }).catch(() => {});
+}
+
 /** Stamps, caches and records a finished capture, makes it the current one, and returns its id. */
 async function storeCapture(result: CaptureResult): Promise<{ captureId: string; dataUrl: string }> {
   lastCaptureBlob = await maybeStampCapture(result);
@@ -402,6 +416,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     handleCapture(mode, region, speed, targetTabId, showInPageProgress)
       .then(async (result) => {
+        rememberCaptureTab(targetTabId);
         const { captureId, dataUrl } = await storeCapture(result);
 
         const payload = {
@@ -450,13 +465,19 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
+  if (message.type === "CAPTURE_DOWNLOADED") {
+    if (fromExtensionPage(sender)) resetPageSession().catch(() => {});
+    return false;
+  }
+
   if (message.type === "EXPORT_CAPTURE") {
     const { format } = message.payload as { format: string };
     if (!useCapture(message.payload?.captureId, message.payload?.snapshot)) { sendResponse({ success: false, error: CAPTURE_GONE }); return false; }
     if (lastCaptureBlob) {
-      handleExport(lastCaptureBlob, lastCaptureResult!, format).then(
-        (result) => sendResponse(result)
-      );
+      handleExport(lastCaptureBlob, lastCaptureResult!, format).then((result) => {
+        sendResponse(result);
+        if (result.success && format !== "clipboard") resetPageSession(sender.tab?.id).catch(() => {});
+      });
     } else {
       sendResponse({ error: "No capture available" });
     }
@@ -655,6 +676,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     })
       .finally(() => unsuppressProgressInTab(tabId))
       .then(async (result) => {
+        rememberCaptureTab(tabId);
         await storeCapture(result);
         // Tell scrolling-area-ui to clean up before opening the review tab
         chrome.tabs.sendMessage(tabId, { type: "SCROLLING_CAPTURE_DONE" }).catch(() => {});
@@ -713,6 +735,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     activeCapturer = null;
     capturer.finish().finally(() => unsuppressProgressInTab(tabId)).then(async (result) => {
       if (!result) { sendResponse({ success: false }); return; }
+      rememberCaptureTab(tabId);
       await storeCapture(result);
       await openReviewTab(tabId);
       sendResponse({ success: true });
@@ -962,6 +985,7 @@ async function pinOnTab(tabId: number, dataUrl: string, width?: number, height?:
 async function captureWithoutPopup(mode: "visible-area" | "full-page", tabId: number): Promise<void> {
   try {
     const result = await handleCapture(mode, undefined, undefined, tabId);
+    rememberCaptureTab(tabId);
     const { captureId, dataUrl } = await storeCapture(result);
     if (mode === "full-page") {
       await openReviewTab(tabId);
@@ -1356,6 +1380,8 @@ async function handleExport(
         const domain = getDomain(result.url);
         const filename = generateFilename(domain, "webp");
         const bitmap = await createImageBitmap(blob);
+        // WebP stops at 16383 px a side; a longer page is saved as PNG rather than shrunk and blurred.
+        if (bitmap.width > 16383 || bitmap.height > 16383) return handleExport(blob, result, "png");
         const oc = new OffscreenCanvas(bitmap.width, bitmap.height);
         oc.getContext("2d")!.drawImage(bitmap, 0, 0);
         const webpBlob = await oc.convertToBlob({ type: "image/webp", quality: 0.92 });

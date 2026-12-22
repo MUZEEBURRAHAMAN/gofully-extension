@@ -27,7 +27,7 @@ const g: GuideData = {
         { title: "Settings", body: "Your tool preferences such as default export format and annotation colors, in the extension's local storage." },
         { title: "History", body: "Thumbnails, page titles and addresses of your last 50 captures, and the text read from each if Search inside screenshots is on." },
         { title: "Recent full images", body: "Only if you switch on Keep recent captures: the last 10 images, in your browser's own database." },
-        { title: "Marks on pages", body: "Draw on page marks, saved per page address on your device." },
+        { title: "Marks on pages", body: "Not stored. Draw on page marks are cleared when you leave the mode." },
         { title: "Recordings", body: "In the extension's storage on your device until you delete them." },
         { title: "Pins", body: "Held only in memory in that tab, and gone on reload." },
       ],

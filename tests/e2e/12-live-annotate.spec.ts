@@ -65,7 +65,7 @@ test.describe("12 - Draw on live pages", () => {
     await page.close();
   });
 
-  test("TC-ANNOT-003: Marks are saved per page and come back after a reload", async ({
+  test("TC-ANNOT-003: Every session starts on a clean page, after Escape or a reload", async ({
     context,
     extensionId,
   }) => {
@@ -81,14 +81,16 @@ test.describe("12 - Draw on live pages", () => {
     await page.mouse.move(360, 300, { steps: 5 });
     await page.mouse.up();
     await expect(page.locator("#svg-layer rect")).toHaveCount(1);
-    await page.waitForTimeout(500); // debounce before the save lands
+
+    await page.keyboard.press("Escape");
+    await startAnnotate(context, extensionId);
+    await expect(page.locator("#bar")).toBeVisible({ timeout: 8000 });
+    await expect(page.locator("#svg-layer rect")).toHaveCount(0);
 
     await page.reload();
     await page.waitForLoadState("domcontentloaded");
     await startAnnotate(context, extensionId);
-    await expect(page.locator("#svg-layer rect")).toHaveCount(1, { timeout: 8000 });
-
-    await page.locator('[data-act="clear"]').click();
+    await expect(page.locator("#bar")).toBeVisible({ timeout: 8000 });
     await expect(page.locator("#svg-layer rect")).toHaveCount(0);
     await page.close();
   });

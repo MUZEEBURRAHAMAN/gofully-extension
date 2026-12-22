@@ -55,28 +55,6 @@ async function convertToPng(blob: Blob): Promise<Blob> {
   return new Promise((res) => canvas.toBlob((b) => res(b!), "image/png"));
 }
 
-// Match the editor/popup's default export quality: upscale only when the
-// capture is smaller than 4K UHD, so an already-large capture is untouched.
-const UHD_W = 3840, UHD_H = 2160;
-async function upscaleToUHD(blob: Blob): Promise<Blob> {
-  try {
-    const bitmap = await createImageBitmap(blob);
-    const { width: w, height: h } = bitmap;
-    if (w >= UHD_W || h >= UHD_H) return blob;
-    const scale = Math.max(UHD_W / w, UHD_H / h);
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(w * scale);
-    canvas.height = Math.round(h * scale);
-    const ctx = canvas.getContext("2d")!;
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    return await new Promise((res) => canvas.toBlob((b) => res(b!), "image/png"));
-  } catch {
-    return blob;
-  }
-}
-
 // ─── Capture stack ───────────────────────────────────────────────────────────
 // Quick captures (visible area, selected area, element, delayed) land here, top right, newest on top.
 // The newest is open with every action; earlier ones fold into rows you can reopen, copy or drag out.
@@ -433,8 +411,9 @@ async function runCardAction(act: string, btn: HTMLButtonElement, item: StackIte
     try {
       const blob = await (await fetch(item.payload.dataUrl)).blob();
       const png = blob.type === "image/png" ? blob : await convertToPng(blob);
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": await upscaleToUHD(png) })]);
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
       flash(btn, "Copied!");
+      showInlineNotice("Copied successfully", "info");
     } catch {
       flash(btn, "Failed");
     }
@@ -641,7 +620,7 @@ async function showQuickCaptureToast(dataUrl: string): Promise<void> {
   }
 
   quickToastEl.innerHTML = copied
-    ? `<span style="display:inline-flex;color:${T.focus}">${icon("success", 16)}</span><span>Copied to clipboard</span>`
+    ? `<span style="display:inline-flex;color:${T.focus}">${icon("success", 16)}</span><span>Copied successfully</span>`
     : `<span>Screenshot captured</span>`;
   quickToastEl.style.opacity = "1";
 

@@ -52,7 +52,7 @@ Select any area containing text, including photos, scanned PDFs, diagrams and vi
 Hover over the page and a blue outline follows the element under your pointer. Press the arrow keys to pick its parent or child, then click. Cards, tables and chat messages come out cropped to the pixel.
 
 7. DRAW ON PAGE
-Mark up a live website before you capture it. Pen, highlighter, text highlight, arrow, rectangle, ellipse, text and sticky notes, with undo and redo. Capture the visible area or the full page with your marks in place. GoFully saves your marks per page address on your device, and they come back when you reopen Draw on Page there.
+Mark up a live website before you capture it. Pen, highlighter, text highlight, arrow, rectangle, ellipse, text and sticky notes, with undo and redo. Capture the visible area or the full page with your marks in place. Every session starts on a clean page.
 
 8. REDACT PAGE
 Hide private details on the live page, then capture it. GoFully covers emails, card numbers, phone numbers, ID numbers, IBANs, IP addresses and API keys in the page text and in form fields, and keeps covering text that loads later, so long full-page captures stay covered. Click any text or element to hide it too. Choose black boxes or blur. Done puts the page back exactly as it was. The matching runs on the page itself, and nothing is sent anywhere.

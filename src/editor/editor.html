@@ -254,6 +254,8 @@
     /* ── Toast ── */
     .toast { position: fixed; left: 50%; bottom: 24px; z-index: 3000; transform: translateX(-50%) translateY(8px); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
     .toast.show { opacity: 1; transform: translateX(-50%); }
+    .toast--success { top: 64px; bottom: auto; padding: var(--gf-s-4) var(--gf-s-6); border-color: var(--gf-success); font-size: 16px; }
+    .toast--success svg { color: var(--gf-success); }
 
     /* ── Crop mode (Figma: Editor / Crop) ── */
     #cropModal { position: fixed; inset: 0; z-index: 2000; display: none; flex-direction: column; align-items: stretch; background: var(--gf-bg-sunken); }
@@ -359,9 +361,9 @@
           <div class="export-row">
             <span class="export-row-label">Resolution</span>
             <select class="gf-select" id="exportQuality" title="Export resolution">
-              <option value="native">Native</option>
+              <option value="native" selected>Native (sharpest)</option>
               <option value="hd">1080p HD</option>
-              <option value="4k" selected>4K UHD</option>
+              <option value="4k">4K UHD</option>
             </select>
           </div>
           <div class="export-row">

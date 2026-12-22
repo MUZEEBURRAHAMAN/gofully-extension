@@ -425,6 +425,10 @@ function stop(): void {
 if (!window.__gofully_live_redact_registered) {
   window.__gofully_live_redact_registered = true;
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message.type === "GF_SESSION_RESET") {
+      stop(); // uncovers the page and ends the session
+      return false;
+    }
     if (message.type === "START_LIVE_REDACT") {
       void start();
       sendResponse({ started: true });

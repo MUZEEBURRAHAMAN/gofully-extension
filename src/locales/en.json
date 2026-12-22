@@ -61,7 +61,7 @@
 
   "footer.offline": "Runs on your device",
 
-  "toast.copied": "Copied",
+  "toast.copied": "Copied successfully",
   "toast.copy_failed": "Copy failed. Try Save PNG.",
   "toast.saved_png": "Saved as PNG",
   "toast.save_failed": "Couldn’t save the file",

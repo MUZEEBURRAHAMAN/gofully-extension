@@ -61,7 +61,7 @@
 
   "footer.offline": "100 % sin conexión",
 
-  "toast.copied": "¡Copiado!",
+  "toast.copied": "Copiado correctamente",
   "toast.copy_failed": "Error al copiar. Prueba a guardar como PNG.",
   "toast.saved_png": "¡Guardado como PNG!",
   "toast.saved_jpg": "¡Guardado como JPG!",

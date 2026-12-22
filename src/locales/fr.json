@@ -61,7 +61,7 @@
 
   "footer.offline": "100 % hors ligne",
 
-  "toast.copied": "Copié !",
+  "toast.copied": "Copié avec succès",
   "toast.copy_failed": "Échec de la copie. Essayez d'enregistrer en PNG.",
   "toast.saved_png": "Enregistré en PNG !",
   "toast.save_failed": "Échec de l'enregistrement",

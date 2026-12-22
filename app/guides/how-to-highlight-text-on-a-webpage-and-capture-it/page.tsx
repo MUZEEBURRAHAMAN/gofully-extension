@@ -3,7 +3,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 const g: GuideData = {
   slug: "how-to-highlight-text-on-a-webpage-and-capture-it",
   metaTitle: "How to Highlight Text on a Webpage and Capture It",
-  metaDescription: "Highlight words on any webpage, then capture the visible area or the full page with the marks in place. Free in Chrome, with marks saved per page.",
+  metaDescription: "Highlight words on any webpage, then capture the visible area or the full page with the marks in place. Free in Chrome, and nothing is uploaded.",
   title: "How to Highlight Text on a Webpage and Capture It With the Highlight",
   eyebrow: "Annotate",
   lede: "Underlining the key sentence in a long article is faster than telling someone where to look.",
@@ -18,7 +18,7 @@ const g: GuideData = {
     { title: "Select the words", body: "Select text on the page as you normally would. GoFully paints a marker over the selection." },
     { title: "Pick a color", body: "Choose the marker color from the bar. Use one color consistently for what matters." },
     { title: "Capture", body: "Click Visible or Full page in the bar. GoFully hides the toolbar first, so it never appears in the image." },
-    { title: "Finish", body: "Press Esc. Your marks are saved for that page address, and return when you open Draw on page there again." },
+    { title: "Finish", body: "Capture first, then press Esc. Leaving Draw on page clears the marks, so the next session starts clean." },
   ],
   sections: [
     {
@@ -33,14 +33,14 @@ const g: GuideData = {
       title: "Good to know",
       cards: [
         { title: "Marks sit at fixed positions", body: "They do not follow content that scrolls inside its own box, which some web apps use." },
-        { title: "Marks are saved on your device", body: "Nothing is sent anywhere." },
+        { title: "Marks stay on your device", body: "Nothing is sent anywhere." },
       ],
     },
   ],
   faq: [
     ["How do I highlight text on a webpage in Chrome?", "Use GoFully's Draw on page with the Highlight text tool, select the words, and a marker is painted over them."],
     ["Can I take a screenshot with the highlight on it?", "Yes. Click Visible or Full page in the toolbar to capture with your marks in place."],
-    ["Are my highlights saved?", "Yes, for that page address on your device. Open Draw on page there again and they return."],
+    ["Are my highlights saved?", "No. They last until you leave Draw on page or download the capture. Capture the page to keep them."],
     ["What is the shortcut for Draw on page?", "Cmd/Ctrl+Shift+H. You can assign a Chrome-wide key at chrome://extensions/shortcuts."],
     ["Does the highlight change the real website?", "No. It is a layer on your own screen, and it is not visible to anyone else."],
   ],
