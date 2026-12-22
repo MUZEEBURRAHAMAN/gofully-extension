@@ -237,3 +237,9 @@ export function makeText(
 
 /** 100% corner smoothing for every radius inside a shadow root; circles set corner-shape: round. */
 export const SQUIRCLE_CSS = "*, *::before, *::after { corner-shape: squircle; }\n";
+
+/** GoFully's own floating pieces (capture cards, rate prompt, pins). Page tools that intercept clicks must let these through. */
+const OWN_FLOATING = "#gofully-result-card-host, #gofully-rate-nudge-host, [data-gofully-pin]";
+export function onGoFullyCard(e: Event): boolean {
+  return e.composedPath().some((n) => n instanceof Element && n.matches(OWN_FLOATING));
+}

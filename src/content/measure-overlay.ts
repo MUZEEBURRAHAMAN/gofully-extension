@@ -13,7 +13,7 @@
  * The measurement boxes stay visible in a capture (a redline); the toolbar is left out.
  */
 
-import { T, FONT_FAMILY, applyOverlayTheme, alpha, SQUIRCLE_CSS } from "../ui/overlay-kit";
+import { T, FONT_FAMILY, applyOverlayTheme, alpha, SQUIRCLE_CSS, onGoFullyCard } from "../ui/overlay-kit";
 import { icon } from "../ui/ds/icons";
 
 const FONT_STACK = FONT_FAMILY;
@@ -391,7 +391,7 @@ function schedule(): void {
 
 function ours(e: Event): boolean {
   const path = e.composedPath();
-  return (!!barHost && path.includes(barHost));
+  return onGoFullyCard(e) || ((!!barHost && path.includes(barHost)));
 }
 
 function elementAt(x: number, y: number): Element | null {

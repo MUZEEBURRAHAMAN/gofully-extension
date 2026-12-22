@@ -6,7 +6,7 @@
 
 import type { CaptureRegion } from "../types";
 
-import { T, FONT_FAMILY, applyOverlayTheme, alpha, SQUIRCLE_CSS } from "../ui/overlay-kit";
+import { T, FONT_FAMILY, applyOverlayTheme, alpha, SQUIRCLE_CSS, onGoFullyCard } from "../ui/overlay-kit";
 const FONT_STACK = FONT_FAMILY;
 
 declare global {
@@ -69,7 +69,10 @@ function stop(): void {
   chain = [];
 }
 
-function swallow(e: Event): void { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
+function swallow(e: Event): void {
+  if (onGoFullyCard(e)) return; // our own cards stay clickable while picking
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+}
 
 function onScroll(): void { paint(current); }
 
@@ -91,6 +94,7 @@ function onKey(e: KeyboardEvent): void {
 }
 
 function onClick(e: MouseEvent): void {
+  if (onGoFullyCard(e)) return;
   swallow(e);
   const el = current || pick(e.clientX, e.clientY);
   if (el) void capture(el);

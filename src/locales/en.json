@@ -52,6 +52,8 @@
   "status.view": "View",
 
   "action.copy": "Copy",
+
+  "action.copied": "Copied",
   "action.png": "PNG",
   "action.jpg": "JPG",
   "action.webp": "WebP",

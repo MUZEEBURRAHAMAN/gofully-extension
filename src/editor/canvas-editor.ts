@@ -1981,6 +1981,12 @@ function setupExportButtons(): void {
       const blob = await exportToBlob();
       await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
       showToast("Copied successfully", true);
+      const btn = document.getElementById("copy-btn")!;
+      const label = [...btn.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
+      if (label && label.textContent !== "Copied") {
+        label.textContent = "Copied";
+        setTimeout(() => { label.textContent = "Copy"; }, 2000);
+      }
     } catch { showToast("Copy failed. Try Save PNG."); }
   });
 

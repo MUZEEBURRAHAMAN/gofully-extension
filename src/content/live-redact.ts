@@ -9,7 +9,7 @@
  * Done puts the page back exactly as it was.
  */
 
-import { T, FONT_FAMILY, applyOverlayTheme, alpha, SQUIRCLE_CSS } from "../ui/overlay-kit";
+import { T, FONT_FAMILY, applyOverlayTheme, alpha, SQUIRCLE_CSS, onGoFullyCard } from "../ui/overlay-kit";
 import { LIGHT } from "../ui/ds/tokens";
 import { icon } from "../ui/ds/icons";
 import { findSensitiveRanges, type SensitiveKind } from "../utils/sensitive";
@@ -76,7 +76,7 @@ function renderCount(): void {
 
 function ownNode(n: Node): boolean {
   const el = n.nodeType === Node.ELEMENT_NODE ? (n as Element) : n.parentElement;
-  return !!el && (el === barHost || !!el.closest?.("#gofully-live-redact, [id^='gofully-'], [id^='snapforge-']"));
+  return !!el && (el === barHost || !!el.closest?.("#gofully-live-redact, [id^='gofully-'], [id^='snapforge-'], [data-gofully-pin]"));
 }
 
 /** Wraps sensitive runs inside one text node. */
@@ -239,7 +239,7 @@ function toggleAt(target: Element): void {
 
 // ─── Pointer and keys ────────────────────────────────────────────────────────
 function ours(e: Event): boolean {
-  return !!barHost && e.composedPath().includes(barHost);
+  return (!!barHost && e.composedPath().includes(barHost)) || onGoFullyCard(e);
 }
 
 function paintOutline(): void {

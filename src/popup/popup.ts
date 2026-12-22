@@ -295,10 +295,9 @@ copyBtn.addEventListener("click", async () => {
     const pngBlob = blob.type === "image/png" ? blob : await convertToPng(blob);
     await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
     const label = copyBtn.querySelector("span") ?? copyBtn;
-    const orig = label.textContent ?? t("action.copy");
-    label.textContent = t("toast.copied");
-    copyBtn.style.opacity = "0.75";
-    setTimeout(() => { label.textContent = orig; copyBtn.style.opacity = ""; }, 2000);
+    label.textContent = t("action.copied");
+    copyBtn.classList.replace("gf-btn--primary", "gf-btn--secondary"); // filled → outline while it says Copied
+    setTimeout(() => { label.textContent = t("action.copy"); copyBtn.classList.replace("gf-btn--secondary", "gf-btn--primary"); }, 2000);
     showToast(t("toast.copied"));
   } catch {
     showToast(t("toast.copy_failed"));

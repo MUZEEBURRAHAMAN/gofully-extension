@@ -156,6 +156,7 @@ function stackStyles(): string {
     .res-btn:focus-visible, .icon-btn:focus-visible, .row:focus-visible, .peek:focus-visible, .code-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--gf-focus); }
     .res-btn.prim { grid-column: 1 / -1; height: 36px; font-size: 14px; background: var(--gf-brand); border-color: var(--gf-brand); color: var(--gf-on-brand); }
     .res-btn.prim:hover { background: var(--gf-brand-hover); }
+    .res-btn.prim.done, .res-btn.prim.done:hover { background: transparent; color: var(--gf-brand); }
     .codes { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 8px; background: var(--gf-bg-sunken); border: 1px solid var(--gf-border); }
     .code { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .code-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -262,6 +263,15 @@ function flash(btn: HTMLElement, text: string): void {
   label.textContent = text;
   btn.style.opacity = "0.75";
   setTimeout(() => { label.textContent = orig; btn.style.opacity = ""; }, 1800);
+}
+
+/** The filled Copy button turns into an outlined "Copied" for a moment. */
+function showCopied(btn: HTMLElement): void {
+  if (btn.classList.contains("done")) return;
+  const before = btn.innerHTML;
+  btn.classList.add("done");
+  btn.innerHTML = `${icon("check", 16)}<span>Copied</span>`;
+  setTimeout(() => { btn.classList.remove("done"); btn.innerHTML = before; }, 2000);
 }
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
@@ -412,8 +422,7 @@ async function runCardAction(act: string, btn: HTMLButtonElement, item: StackIte
       const blob = await (await fetch(item.payload.dataUrl)).blob();
       const png = blob.type === "image/png" ? blob : await convertToPng(blob);
       await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
-      flash(btn, "Copied!");
-      showInlineNotice("Copied successfully", "info");
+      showCopied(btn);
     } catch {
       flash(btn, "Failed");
     }
