@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-make-a-3d-mockup-from-a-screenshot",
-  metaTitle: "How to Make a 3D Mockup From a Screenshot (Free, in Chrome)",
+  metaTitle: "How to Make a 3D Mockup From a Screenshot",
   metaDescription: "Tilt a screenshot in 3D with GoFully: Tilt X, Tilt Y, Rotate, Zoom and Pan, six presets from Flat to Hero, plus a background and frame. Free.",
   title: "How to Make a 3D Mockup From a Screenshot in Chrome (Tilt, Rotate and Presets)",
   eyebrow: "Beautify",

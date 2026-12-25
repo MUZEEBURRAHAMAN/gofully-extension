@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-save-and-share-beautify-presets",
-  metaTitle: "How to Save and Share Beautify Presets With Your Team",
+  metaTitle: "How to Save and Share Beautify Presets",
   metaDescription: "Save your screenshot style as a preset and share it as a .gofullypreset file so everyone's screenshots look the same. Import and export in GoFully. Free.",
   title: "How to Save and Share Beautify Presets So Every Screenshot Matches",
   eyebrow: "Beautify",

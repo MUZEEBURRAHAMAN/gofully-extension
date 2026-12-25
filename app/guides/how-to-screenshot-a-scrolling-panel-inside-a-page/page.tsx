@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-screenshot-a-scrolling-panel-inside-a-page",
-  metaTitle: "How to Screenshot a Scrolling Panel Inside a Page (Chat, Feed, Sidebar)",
+  metaTitle: "Screenshot a Scrolling Panel Inside a Page",
   metaDescription: "Full page capture misses content that scrolls in its own box. Capture a chat, feed or table as one tall image with GoFully's Scrolling area. Free.",
   title: "How to Screenshot a Scrolling Panel Inside a Page (Chat, Feed or Sidebar)",
   eyebrow: "Capture tutorial",

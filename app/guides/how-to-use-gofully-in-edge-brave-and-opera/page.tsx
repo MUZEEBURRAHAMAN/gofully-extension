@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-use-gofully-in-edge-brave-and-opera",
-  metaTitle: "Does GoFully Work in Edge, Brave and Opera? How to Install It",
+  metaTitle: "Use GoFully in Edge, Brave and Opera",
   metaDescription: "GoFully is a Chrome extension that also runs in Microsoft Edge, Brave and Opera. How to install it from the Chrome Web Store in each Chromium browser.",
   title: "How to Use GoFully in Microsoft Edge, Brave and Opera",
   eyebrow: "Install",

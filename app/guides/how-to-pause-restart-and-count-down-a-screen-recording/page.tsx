@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-pause-restart-and-count-down-a-screen-recording",
-  metaTitle: "How to Pause, Restart and Count Down a Screen Recording in Chrome",
+  metaTitle: "Pause or Restart a Screen Recording in Chrome",
   metaDescription: "Use a countdown before you record, pause when you need a break, restart a bad take or discard it, all from slim controls. Free screen recording in Chrome.",
   title: "How to Pause, Restart and Count Down a Screen Recording in Chrome",
   eyebrow: "Screen recording",

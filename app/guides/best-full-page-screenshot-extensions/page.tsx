@@ -201,7 +201,7 @@ export default function BestFullPageScreenshotExtensionsPage() {
             name="Nimbus Capture"
             tagline="Now part of the broader FuseBase workspace platform — capture is one piece of a much larger (and pricier) collaboration suite."
             pros={["Capture, video recording, and docs in one tool", "Good for teams already using FuseBase"]}
-            cons={["Pushes account creation immediately", "No OCR", "Pricing now tied to FuseBase's team plans, from ~$5/mo"]}
+            cons={["Cloud features need a FuseBase account", "Free recordings are limited to about 5 minutes", "Longer recording and some tools need a paid plan"]}
             link="/alternatives/nimbus"
             linkLabel="Read the full GoFully vs Nimbus comparison"
           />
@@ -210,7 +210,7 @@ export default function BestFullPageScreenshotExtensionsPage() {
             name="FireShot"
             tagline="One of the oldest full page capture extensions still active. Reliable core capture, but PDF export, editing, and redaction are all locked behind a one-time Pro purchase."
             pros={["Long track record, 5M+ users", "Batch capture and API for automation"]}
-            cons={["No OCR", "PDF export and annotation require FireShot Pro ($39.95)", "Older, less modern editing UI"]}
+            cons={["No OCR", "Multi-page PDF and the full editor need FireShot Pro ($39.95 a year)"]}
             link="/alternatives/fireshot"
             linkLabel="Read the full GoFully vs FireShot comparison"
           />

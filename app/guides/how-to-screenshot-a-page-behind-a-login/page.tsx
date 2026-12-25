@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-screenshot-a-page-behind-a-login",
-  metaTitle: "How to Screenshot a Page Behind a Login (Dashboards, Admin, Intranets)",
+  metaTitle: "How to Screenshot a Page Behind a Login",
   metaDescription: "Online screenshot tools can't see pages behind a sign-in. A browser extension captures dashboards and intranets as you see them, sending nothing.",
   title: "How to Screenshot a Page Behind a Login (Dashboards, Admin Panels and Intranets)",
   eyebrow: "Capture tutorial",

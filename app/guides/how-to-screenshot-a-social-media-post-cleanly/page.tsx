@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-screenshot-a-social-media-post-cleanly",
-  metaTitle: "How to Screenshot a Social Media Post Cleanly (No Sidebars)",
+  metaTitle: "Screenshot a Social Media Post Cleanly",
   metaDescription: "Capture one post, tweet or comment cropped to its edges, with no sidebars or menus, using Element capture in Chrome. Plus tips on privacy.",
   title: "How to Screenshot a Social Media Post Cleanly, Without Sidebars or Menus",
   eyebrow: "Capture tutorial",

@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-pick-a-color-from-a-webpage",
-  metaTitle: "How to Pick a Color From a Webpage (Hex Code, Free)",
+  metaTitle: "How to Pick a Color From a Webpage",
   metaDescription: "Pick any color from any webpage or image in Chrome and copy it as a hex code in one click. No DevTools, no account. Free color picker built into GoFully.",
   title: "How to Pick a Color From Any Webpage and Copy the Hex Code",
   eyebrow: "Measure",

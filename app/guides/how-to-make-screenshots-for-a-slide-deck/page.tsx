@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-make-screenshots-for-a-slide-deck",
-  metaTitle: "How to Make Clean Screenshots for a Slide Deck or Presentation",
+  metaTitle: "How to Make Screenshots for a Slide Deck",
   metaDescription: "Capture, crop to 16:9, hide private data and frame screenshots so they look consistent in PowerPoint, Keynote or Google Slides. Free workflow in Chrome.",
   title: "How to Make Clean, Consistent Screenshots for a Slide Deck",
   eyebrow: "Workflow",

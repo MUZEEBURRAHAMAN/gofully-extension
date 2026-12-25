@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-take-a-scrolling-screenshot-on-windows",
-  metaTitle: "How to Take a Scrolling Screenshot on Windows (Chrome)",
+  metaTitle: "How to Take a Scrolling Screenshot on Windows",
   metaDescription: "Windows screenshot tools only capture what is on screen. Here is how to take a scrolling screenshot of a whole webpage on Windows 10 or 11, in Chrome, for free.",
   title: "How to Take a Scrolling Screenshot on Windows 10 and 11 (Whole Page, One Image)",
   eyebrow: "Capture tutorial",

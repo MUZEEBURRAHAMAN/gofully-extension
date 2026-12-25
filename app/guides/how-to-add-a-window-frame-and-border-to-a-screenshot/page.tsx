@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-add-a-window-frame-and-border-to-a-screenshot",
-  metaTitle: "How to Add a Window Frame and Border to a Screenshot",
+  metaTitle: "Add a Window Frame and Border to a Screenshot",
   metaDescription: "Give a screenshot padding, rounded corners, a shadow, a window frame and a colored border so it stands out on a white page. Free Beautify in GoFully, Chrome.",
   title: "How to Add a Window Frame, Border and Rounded Corners to a Screenshot",
   eyebrow: "Beautify",

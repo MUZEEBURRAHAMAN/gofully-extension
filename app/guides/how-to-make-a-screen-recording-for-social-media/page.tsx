@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-make-a-screen-recording-for-social-media",
-  metaTitle: "How to Make a Screen Recording for Social Media (Vertical or Square)",
+  metaTitle: "Screen Recordings for Social Media",
   metaDescription: "Turn a screen recording into a vertical, square or 4:5 video for LinkedIn, Instagram, TikTok or X, with a background and rounded corners. No watermark.",
   title: "How to Make a Screen Recording for Social Media (Vertical, Square and 4:5)",
   eyebrow: "Video Studio",

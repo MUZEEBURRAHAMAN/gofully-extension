@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-add-a-watermark-to-a-screenshot",
-  metaTitle: "How to Add a Watermark to a Screenshot (Handle or Site Name)",
+  metaTitle: "How to Add a Watermark to a Screenshot",
   metaDescription: "Add your handle or website to a screenshot as a watermark, with size, opacity, color and position you control. Free, in Chrome, nothing uploaded.",
   title: "How to Add a Watermark to a Screenshot (Your Handle, Site or Brand)",
   eyebrow: "Beautify",

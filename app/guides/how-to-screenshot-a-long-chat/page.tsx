@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-screenshot-a-long-chat",
-  metaTitle: "How to Screenshot a Long Chat (ChatGPT, Slack, WhatsApp Web)",
+  metaTitle: "How to Screenshot a Long Chat",
   metaDescription: "Capture a long chat as one image in Chrome: ChatGPT, Slack, WhatsApp Web and more. Scroll-capture the chat panel and hide private details first.",
   title: "How to Screenshot a Long Chat (ChatGPT, Slack, WhatsApp Web) as One Image",
   eyebrow: "Capture tutorial",

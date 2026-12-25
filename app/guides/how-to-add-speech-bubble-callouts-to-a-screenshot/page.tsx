@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-add-speech-bubble-callouts-to-a-screenshot",
-  metaTitle: "How to Add Speech Bubble Callouts to a Screenshot in Chrome",
+  metaTitle: "Add Speech Bubble Callouts to a Screenshot",
   metaDescription: "Point at part of a screenshot with an editable speech bubble callout, plus arrows and highlights. Free annotation in GoFully's editor, nothing uploaded.",
   title: "How to Add Speech Bubble Callouts to a Screenshot in Chrome",
   eyebrow: "Annotate",

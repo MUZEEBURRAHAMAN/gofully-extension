@@ -8,7 +8,7 @@ import { serializeJsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   metadataBase: new URL("https://gofully.app"),
   title: {
-    default: "GoFully: Free Full Page Screenshot & Screen Recorder for Chrome",
+    default: "GoFully: Full Page Screenshot & Screen Recorder",
     template: "%s | GoFully",
   },
   applicationName: "GoFully",
@@ -96,7 +96,7 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   openGraph: {
-    title: "GoFully: Free Full Page Screenshot & Screen Recorder for Chrome",
+    title: "GoFully: Full Page Screenshot & Screen Recorder",
     description:
       "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Stays on your device, no account.",
     url: "https://gofully.app",
@@ -114,7 +114,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "GoFully: Free Full Page Screenshot & Screen Recorder for Chrome",
+    title: "GoFully: Full Page Screenshot & Screen Recorder",
     description: "Free Chrome extension for full page screenshots and screen recording, with a video editor, redaction, OCR and markup. Stays on your device, no account.",
     images: ["https://gofully.app/og-image.png"],
   },
@@ -157,13 +157,6 @@ const jsonLd = {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD",
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "9",
-        "bestRating": "5",
-        "worstRating": "1"
       },
       "description":
         "The screenshot and screen recording studio for Chrome that stays on your device: full page, element and area capture, screen and camera recording with a video editor, redact before you capture, measure, on-device OCR, markup and PDF export.",

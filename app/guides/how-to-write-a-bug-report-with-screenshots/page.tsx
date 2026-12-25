@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-write-a-bug-report-with-screenshots",
-  metaTitle: "How to Write a Bug Report With Screenshots and Annotations",
+  metaTitle: "How to Write a Bug Report With Screenshots",
   metaDescription: "Write a bug report developers can act on: a clear title, steps, expected and actual results, and annotated screenshots with private data hidden.",
   title: "How to Write a Bug Report With Screenshots and Annotations (a Template Developers Like)",
   eyebrow: "QA and support",

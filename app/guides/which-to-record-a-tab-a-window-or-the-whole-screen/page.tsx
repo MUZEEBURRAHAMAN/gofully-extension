@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "which-to-record-a-tab-a-window-or-the-whole-screen",
-  metaTitle: "Record a Tab, a Window or the Whole Screen? How to Choose",
+  metaTitle: "Record a Tab, Window or Whole Screen?",
   metaDescription: "Should you record a browser tab, one window or your entire screen? What each option captures, which gets click effects and Auto zoom, and when to pick each.",
   title: "Record a Tab, a Window or the Whole Screen? How to Choose in Chrome",
   eyebrow: "Screen recording",

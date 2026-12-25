@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-fix-a-full-page-screenshot-that-is-cut-off-or-blank",
-  metaTitle: "Full Page Screenshot Cut Off, Blank or Repeating? How to Fix It",
+  metaTitle: "Fix a Cut-Off or Blank Full Page Screenshot",
   metaDescription: "Fix a full page screenshot with a repeated header, blank images, missing sections or a cut-off page: causes and fixes in Chrome, lazy loading included.",
   title: "Full Page Screenshot Cut Off, Blank or Repeating a Header? Here Is How to Fix It",
   eyebrow: "Troubleshooting",

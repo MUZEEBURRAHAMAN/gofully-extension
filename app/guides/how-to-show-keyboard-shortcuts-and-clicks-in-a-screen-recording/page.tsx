@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-show-keyboard-shortcuts-and-clicks-in-a-screen-recording",
-  metaTitle: "How to Show Keyboard Shortcuts and Clicks in a Screen Recording",
+  metaTitle: "Show Clicks and Keys in a Screen Recording",
   metaDescription: "Add click ripples, a cursor highlight and shortcut captions like Cmd+K to a Chrome screen recording. Free, and it never records what you type.",
   title: "How to Show Keyboard Shortcuts and Clicks in a Screen Recording",
   eyebrow: "Video Studio",

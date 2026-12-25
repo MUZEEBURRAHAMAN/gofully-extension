@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "does-gofully-work-offline",
-  metaTitle: "Does GoFully Work Offline? Capture and Record Without Internet",
+  metaTitle: "Does GoFully Work Offline?",
   metaDescription: "Yes. GoFully captures, reads text, redacts and records on your device, so most of it works offline. What needs a connection and what does not.",
   title: "Does GoFully Work Offline? What Runs on Your Device and What Does Not",
   eyebrow: "Privacy",

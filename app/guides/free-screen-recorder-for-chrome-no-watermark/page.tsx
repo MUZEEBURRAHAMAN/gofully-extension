@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "free-screen-recorder-for-chrome-no-watermark",
-  metaTitle: "Free Screen Recorder for Chrome: No Watermark, No Limit",
+  metaTitle: "Free Chrome Screen Recorder, No Watermark",
   metaDescription: "A free Chrome screen recorder with no watermark, time limit or account. Record a tab, window or screen with camera and mic, edit it, and export an MP4.",
   title: "Free Screen Recorder for Chrome With No Watermark and No Time Limit",
   eyebrow: "Screen recording",

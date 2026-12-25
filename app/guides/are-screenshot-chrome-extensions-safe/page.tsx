@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "are-screenshot-chrome-extensions-safe",
-  metaTitle: "Are Screenshot Chrome Extensions Safe? Permissions Explained",
+  metaTitle: "Are Screenshot Extensions Safe to Install?",
   metaDescription: "Are screenshot and screen recorder Chrome extensions safe? What each permission means, what to check before you install, and what GoFully asks for and why.",
   title: "Are Screenshot and Screen Recorder Chrome Extensions Safe? What the Permissions Mean",
   eyebrow: "Privacy and security",

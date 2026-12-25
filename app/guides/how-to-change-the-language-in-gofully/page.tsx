@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-change-the-language-in-gofully",
-  metaTitle: "How to Change the Language in GoFully (Interface and OCR)",
+  metaTitle: "How to Change the Language in GoFully",
   metaDescription: "Change GoFully's interface language and choose the language it reads text in. English, German, Spanish, French and Brazilian Portuguese; OCR in six languages.",
   title: "How to Change the Language in GoFully (Interface Language and OCR Language)",
   eyebrow: "Settings",

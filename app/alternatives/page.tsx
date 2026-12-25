@@ -40,9 +40,9 @@ const ALTERNATIVES = [
   {
     slug: "fireshot",
     name: "FireShot",
-    tagline: "Legacy webpage capture extension",
+    tagline: "Long-standing full page capture extension",
     pros: "Full page capture, multi-browser support, direct email export.",
-    cons: "Dated Windows-XP style UI, core features (PDF pagination, editor, text export) locked behind paid FireShot Pro license.",
+    cons: "Multi-page PDF, searchable text, scrolling panels and the full editor need the paid FireShot Pro license.",
     verdict: "GoFully provides a modern CleanShot-grade design studio, native paginated PDF export, and on-device OCR completely free.",
   },
   {
@@ -50,7 +50,7 @@ const ALTERNATIVES = [
     name: "Nimbus Capture",
     tagline: "Workspace & documentation screenshot tool",
     pros: "Scroll capture, video recording, note taking.",
-    cons: "Bloated all-in-one suite, slow capture engine, forced cloud sync, premium subscriptions for basic features.",
+    cons: "Now part of the FuseBase workspace: free recordings are limited, and sharing and team features need an account.",
     verdict: "GoFully stays focused on being a razor-sharp, lightweight capture and annotation tool that executes 100% on your machine in milliseconds.",
   },
   {
@@ -80,15 +80,15 @@ const MATRIX = [
   { feature: "Visible area capture", gofully: "Yes", gofullpage: "No", awesome: "Yes", fireshot: "Yes", nimbus: "Yes" },
   { feature: "Selected region capture", gofully: "Yes", gofullpage: "No", awesome: "Yes", fireshot: "Yes", nimbus: "Yes" },
   { feature: "Local WebAssembly OCR", gofully: "Yes, 6 langs", gofullpage: "No", awesome: "No (Cloud/Paid)", fireshot: "No", nimbus: "No" },
-  { feature: "Annotation & markup tools", gofully: "Free", gofullpage: "Paid ($12/yr)", awesome: "Limited Free", fireshot: "Paid ($39.95)", nimbus: "Limited Free" },
+  { feature: "Annotation & markup tools", gofully: "Free", gofullpage: "Paid ($12/yr)", awesome: "Limited Free", fireshot: "Paid (Pro)", nimbus: "Limited Free" },
   { feature: "CleanShot-style highlighter", gofully: "Free", gofullpage: "No", awesome: "No", fireshot: "No", nimbus: "No" },
-  { feature: "Privacy blur & redaction", gofully: "Free", gofullpage: "No", awesome: "Limited", fireshot: "Paid Pro", nimbus: "Paid Pro" },
+  { feature: "Privacy blur & redaction", gofully: "Free", gofullpage: "Paid", awesome: "Limited", fireshot: "Paid (Pro)", nimbus: "Paid" },
   { feature: "Beautify & mockup frames", gofully: "Free", gofullpage: "No", awesome: "No", fireshot: "No", nimbus: "No" },
   { feature: "Video auto-pause on capture", gofully: "Yes", gofullpage: "No", awesome: "No", fireshot: "No", nimbus: "No" },
-  { feature: "PNG, JPG, WebP & PDF export", gofully: "Free", gofullpage: "PNG/JPG/PDF", awesome: "Paid", fireshot: "Paid Pro", nimbus: "Paid" },
+  { feature: "PNG, JPG, WebP & PDF export", gofully: "Free", gofullpage: "PNG/JPG/PDF", awesome: "Paid", fireshot: "Free (multi-page PDF is Pro)", nimbus: "Paid" },
   { feature: "Account required", gofully: "No", gofullpage: "No (Yes for Pro)", awesome: "Yes", fireshot: "No", nimbus: "Yes" },
   { feature: "Cloud uploads / Tracking", gofully: "Zero (100% Local)", gofullpage: "Minimal", awesome: "Heavy Cloud", fireshot: "Local", nimbus: "Cloud Sync" },
-  { feature: "Price", gofully: "100% Free", gofullpage: "Freemium", awesome: "Freemium ($6/mo)", fireshot: "Freemium ($39.95)", nimbus: "Freemium ($7/mo)" },
+  { feature: "Price", gofully: "100% Free", gofullpage: "Freemium", awesome: "Freemium ($6/mo)", fireshot: "Freemium ($39.95/yr)", nimbus: "Freemium" },
 ];
 
 function Check({ text, invert = false }: { text: string; invert?: boolean }) {

@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-add-sticky-notes-to-a-web-page",
-  metaTitle: "How to Add Sticky Notes to a Web Page and Capture Them",
+  metaTitle: "How to Add Sticky Notes to a Web Page",
   metaDescription: "Leave sticky notes on any live website, point with arrows, then capture the page with your notes in place. Free, and nothing is uploaded.",
   title: "How to Add Sticky Notes to a Web Page (and Capture Them in a Screenshot)",
   eyebrow: "Annotate",

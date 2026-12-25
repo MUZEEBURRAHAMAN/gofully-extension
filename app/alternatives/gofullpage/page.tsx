@@ -5,6 +5,7 @@ import { SiteFooterIndustry } from "@/components/site-footer-industry";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
+import { CompareGuidance } from "@/components/site/compare-guidance";
 
 export const metadata: Metadata = {
   title: "GoFully vs GoFullPage (2026)",
@@ -30,7 +31,7 @@ const articleJsonLd = {
     "A feature-by-feature comparison of GoFully and GoFullPage for full page screenshots, OCR, annotation, and export.",
   isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-07",
-  dateModified: "2026-09-20",
+  dateModified: "2026-12-25",
   author: {
     "@type": "Organization",
     name: "GoFully",
@@ -49,16 +50,15 @@ const articleJsonLd = {
 
 const ROWS: { feature: string; gofully: string; gofullpage: string; gofullyYes: boolean; gofullpageYes: boolean }[] = [
   { feature: "Full page scrolling capture", gofully: "Yes", gofullpage: "Yes", gofullyYes: true, gofullpageYes: true },
-  { feature: "Visible area capture", gofully: "Yes", gofullpage: "No", gofullyYes: true, gofullpageYes: false },
-  { feature: "Selected region capture", gofully: "Yes", gofullpage: "No", gofullyYes: true, gofullpageYes: false },
-  { feature: "Local OCR text extraction", gofully: "Yes, 6 langs (offline)", gofullpage: "Not offered", gofullyYes: true, gofullpageYes: false },
-  { feature: "Annotation & markup tools", gofully: "Free (6 shapes)", gofullpage: "Requires Premium", gofullyYes: true, gofullpageYes: false },
-  { feature: "CleanShot-style highlighter", gofully: "Free", gofullpage: "Not offered", gofullyYes: true, gofullpageYes: false },
-  { feature: "Redaction (blur / pixelate)", gofully: "Free", gofullpage: "Not offered", gofullyYes: true, gofullpageYes: false },
-  { feature: "Beautify / mockup backgrounds", gofully: "Free", gofullpage: "Not offered", gofullyYes: true, gofullpageYes: false },
-  { feature: "Export formats", gofully: "PNG, JPG, WebP, 4K, PDF", gofullpage: "PNG, JPG, PDF", gofullyYes: true, gofullpageYes: true },
-  { feature: "Account required", gofully: "No", gofullpage: "No for capture, yes for Premium", gofullyYes: true, gofullpageYes: false },
-  { feature: "Price", gofully: "Free, all features", gofullpage: "Free capture / paid editing", gofullyYes: true, gofullpageYes: false },
+  { feature: "Visible area and selected region", gofully: "Yes", gofullpage: "Full page is the focus", gofullyYes: true, gofullpageYes: false },
+  { feature: "Screen recording and video editing", gofully: "Free", gofullpage: "Not offered", gofullyYes: true, gofullpageYes: false },
+  { feature: "Text recognition (OCR)", gofully: "Yes, on-device, 6 languages", gofullpage: "Not offered", gofullyYes: true, gofullpageYes: false },
+  { feature: "Crop and annotate", gofully: "Free", gofullpage: "In the Premium editor", gofullyYes: true, gofullpageYes: false },
+  { feature: "Redact private details", gofully: "Free, on the page or in the editor", gofullpage: "Blur in the Premium editor", gofullyYes: true, gofullpageYes: false },
+  { feature: "Backgrounds and mockups", gofully: "Free", gofullpage: "Not offered", gofullyYes: true, gofullpageYes: false },
+  { feature: "Export formats", gofully: "PNG, JPG, WebP, PDF", gofullpage: "PNG, JPG, PDF", gofullyYes: true, gofullpageYes: true },
+  { feature: "Account", gofully: "Not needed", gofullpage: "Not needed for capture", gofullyYes: true, gofullpageYes: true },
+  { feature: "Price", gofully: "Free, all features", gofullpage: "Free capture, paid editing", gofullyYes: true, gofullpageYes: false },
 ];
 
 function Check({ yes }: { yes: boolean }) {
@@ -98,23 +98,6 @@ export default function GoFullPageAlternativePage() {
         lede="Both capture full-length webpage screenshots in one click. The difference is what happens after the capture — GoFully adds local OCR, annotation, redaction, and beautify tools free, with no premium tier and no account."
       />
 
-      {/* Timely context — factual and cited */}
-      <div className="gf-sec-plain">
-        <div className="gf-callout gf-callout--neutral gf-narrow">
-          <p>
-            <strong>Note:</strong> GoFullPage&apos;s Chrome Web Store listing was temporarily removed on{" "}
-            <a href="https://blog.gofullpage.com/2026/08/11/gofullpage-chrome-update/" target="_blank" rel="noopener noreferrer">
-              August 11, 2026
-            </a>
-            {" "}over a copyright dispute involving one design element — the developers were explicit that it was{" "}
-            <a href="https://blog.gofullpage.com/2026/08/14/gofullpage-chrome-update-a-progress-report/" target="_blank" rel="noopener noreferrer">
-              not a security issue
-            </a>
-            . It was restored by late August 2026, though GoFullPage&apos;s own homepage still noted a beta-build workaround as of early September. GoFully has always shipped as a single, directly-installable Chrome Web Store listing with no removal history.
-          </p>
-        </div>
-      </div>
-
       {/* Comparison table */}
       <div className="gf-sec gf-sec--sunken">
         <div className="gf-sec-head">
@@ -147,9 +130,29 @@ export default function GoFullPageAlternativePage() {
           </table>
         </div>
         <p className="gf-footnote">
-          Comparison based on GoFullPage&apos;s public website and Chrome Web Store listing as of September 2026. GoFullPage is a product of Full Page, LLC and is not affiliated with GoFully.
+          Comparison based on GoFullPage&apos;s public website and Chrome Web Store listing as of December 2026. Blur in its Premium editor is as described in third-party reviews. GoFullPage is a product of Full Page, LLC and is not affiliated with GoFully.
         </p>
       </div>
+
+      <CompareGuidance
+        them="GoFullPage"
+        pickThem={[
+          "You only need full page capture and want the tool that millions already use.",
+          "You want its choice of PDF paper sizes, or add emojis in its Premium editor.",
+          "You use it on a work computer where it is already approved.",
+        ]}
+        pickUs={[
+          "You mark up, crop or redact captures and don’t want to pay for that.",
+          "You also need text from images, or to measure spacing and colors on a page.",
+          "You want to record your screen and edit the video in the same extension.",
+        ]}
+        faqs={[
+          { q: "Is GoFully the same as GoFullPage?", a: "No. They are separate extensions from separate developers, with similar names." },
+          { q: "Can I install both?", a: "Yes. They work independently. If both use the same keyboard shortcut, change one at chrome://extensions/shortcuts." },
+          { q: "Do my screenshots get uploaded?", a: "GoFully captures, edits and reads text on your device and uploads nothing. For GoFullPage, check its own privacy policy." },
+          { q: "What does GoFully cost?", a: "Nothing. Every feature is free and there is no account or paid plan." },
+        ]}
+      />
 
       {/* CTA */}
       </main>

@@ -5,16 +5,17 @@ import { SiteFooterIndustry } from "@/components/site-footer-industry";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
+import { CompareGuidance } from "@/components/site/compare-guidance";
 
 export const metadata: Metadata = {
   title: "GoFully vs Nimbus Capture (2026)",
   description:
-    "Looking for a lighter Nimbus Capture alternative? Compare GoFully vs Nimbus: no workspace, on-device OCR and free PDF export, with no subscription.",
+    "Looking for a Nimbus Capture alternative after the move to FuseBase? Compare recording limits, sharing, accounts and price with GoFully.",
   alternates: { canonical: "https://gofully.app/alternatives/nimbus" },
   openGraph: { images: ["/og-image.png"],
-    title: "GoFully vs Nimbus Capture — Fast, Lightweight Alternative (2026)",
+    title: "GoFully vs Nimbus Capture (FuseBase)",
     description:
-      "Compare GoFully and Nimbus Capture: lightweight performance, on-device OCR, and free annotation without cloud lock-in.",
+      "Compare GoFully and Nimbus Capture: recording limits, sharing, accounts and price.",
     url: "https://gofully.app/alternatives/nimbus",
     siteName: "GoFully",
   },
@@ -25,12 +26,12 @@ const articleJsonLd = {
   "@type": "Article",
   "@id": "https://gofully.app/alternatives/nimbus#article",
   url: "https://gofully.app/alternatives/nimbus",
-  headline: "GoFully vs Nimbus Capture — Fast, Lightweight Alternative",
+  headline: "GoFully vs Nimbus Capture (FuseBase)",
   description:
-    "Compare GoFully and Nimbus Capture: lightweight performance, on-device OCR, and free annotation without cloud lock-in.",
+    "Compare GoFully and Nimbus Capture: recording limits, sharing, accounts and price.",
   isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-07",
-  dateModified: "2026-12-01",
+  dateModified: "2026-12-25",
   author: {
     "@type": "Organization",
     name: "GoFully",
@@ -48,16 +49,14 @@ const articleJsonLd = {
 };
 
 const ROWS = [
-  { feature: "Full page scrolling capture", gofully: "Yes, fast & free", nimbus: "Yes", gofullyYes: true, nimbusYes: true },
-  { feature: "Screen recording", gofully: "Free, no length limit", nimbus: "Yes; longer recordings need a paid plan", gofullyYes: true, nimbusYes: false },
-  { feature: "Video editing", gofully: "Zooms, text, blur, camera layouts", nimbus: "Basic trimming", gofullyYes: true, nimbusYes: false },
-  { feature: "Local OCR text extraction", gofully: "Yes, on-device", nimbus: "Requires Premium Plan", gofullyYes: true, nimbusYes: false },
-  { feature: "Redaction & privacy blur", gofully: "Included free", nimbus: "Requires Pro tier", gofullyYes: true, nimbusYes: false },
-  { feature: "Paginated PDF export", gofully: "Free & Instant", nimbus: "Paid subscription", gofullyYes: true, nimbusYes: false },
-  { feature: "Screenshot beautifier & mockups", gofully: "Included free", nimbus: "Not offered", gofullyYes: true, nimbusYes: false },
-  { feature: "Lightweight performance", gofully: "Minimal memory footprint", nimbus: "Heavy suite / slow capture", gofullyYes: true, nimbusYes: false },
-  { feature: "Mandatory cloud workspace", gofully: "No — 100% on-device", nimbus: "Pushes FuseBase cloud", gofullyYes: true, nimbusYes: false },
-  { feature: "Pricing", gofully: "100% Free forever", nimbus: "Freemium ($7/mo)", gofullyYes: true, nimbusYes: false },
+  { feature: "Full page capture", gofully: "Free", nimbus: "Yes", gofullyYes: true, nimbusYes: true },
+  { feature: "Screen recording", gofully: "Free, no length limit", nimbus: "Free plan is limited to about 5 minutes", gofullyYes: true, nimbusYes: false },
+  { feature: "Video editing", gofully: "Zooms, text, blur, camera layouts", nimbus: "Basic editing; some tools are paid", gofullyYes: true, nimbusYes: false },
+  { feature: "Cloud sharing by link", gofully: "Not offered", nimbus: "Yes, through FuseBase", gofullyYes: false, nimbusYes: true },
+  { feature: "Team workspace", gofully: "Not offered", nimbus: "Yes, through FuseBase", gofullyYes: false, nimbusYes: true },
+  { feature: "Where captures are kept", gofully: "On your device", nimbus: "On your device or in FuseBase", gofullyYes: true, nimbusYes: true },
+  { feature: "Account", gofully: "Not needed", nimbus: "Needed for cloud features", gofullyYes: true, nimbusYes: false },
+  { feature: "Price", gofully: "Free", nimbus: "Free tier and paid plans", gofullyYes: true, nimbusYes: false },
 ];
 
 function Check({ yes }: { yes: boolean }) {
@@ -94,34 +93,8 @@ export default function NimbusAlternativePage() {
       {/* Hero */}
       <PageHeader
         title="GoFully vs Nimbus Capture"
-        lede="Nimbus Capture transitioned from a nimble screenshot utility into a complex workspace and note-taking platform (FuseBase) with monthly subscriptions and heavy memory usage. GoFully stays laser-focused on fast, private, CleanShot-grade screen capture."
+        lede="Nimbus Capture is now part of FuseBase, a workspace platform with cloud sharing and paid plans. GoFully does capture and recording on your device, with no account."
       />
-
-      {/* Highlights */}
-      <div className="gf-sec-plain">
-        <div className="gf-feature-grid">
-          <div className="gf-feature">
-            <h2>Zero Workspace Bloat</h2>
-            <p className="gf-small">
-              You do not need a whole project management platform just to capture and crop a screenshot. GoFully opens in milliseconds with no external baggage or heavy memory overhead.
-            </p>
-          </div>
-
-          <div className="gf-feature">
-            <h2>Private On-Device OCR</h2>
-            <p className="gf-small">
-              Need text from an image or chart? GoFully’s local WebAssembly OCR model runs straight on your CPU, extracting text in milliseconds with zero cloud transmission.
-            </p>
-          </div>
-
-          <div className="gf-feature">
-            <h2>No Account Required</h2>
-            <p className="gf-small">
-              Nimbus continuously pushes users toward cloud workspace accounts and sync services. GoFully works completely offline with no account and no data collection.
-            </p>
-          </div>
-        </div>
-      </div>
 
       {/* Comparison Table */}
       <div className="gf-sec gf-sec--sunken">
@@ -155,16 +128,36 @@ export default function NimbusAlternativePage() {
           </table>
         </div>
         <p className="gf-footnote">
-          Comparison based on Nimbus Capture / FuseBase&apos;s public website and Chrome Web Store listing as of September 2026. Nimbus is a trademark of its respective owner.
+          Comparison based on Nimbus Capture / FuseBase&apos;s public website and Chrome Web Store listing as of December 2026. Recording limits are as described in third-party reviews. Nimbus is a trademark of its respective owner.
         </p>
       </div>
+
+      <CompareGuidance
+        them="Nimbus / FuseBase"
+        pickThem={[
+          "You want to send a link to a capture instead of a file.",
+          "Your team already keeps documents and clients in FuseBase.",
+          "You need one shared place for everyone’s recordings.",
+        ]}
+        pickUs={[
+          "Captures must not leave your computer.",
+          "You record for longer than a few minutes and don’t want a paid plan.",
+          "You would rather not create an account to take a screenshot.",
+        ]}
+        faqs={[
+          { q: "What happened to Nimbus Screenshot?", a: "Nimbus renamed its products to FuseBase. Its capture tool is now offered under that name." },
+          { q: "Can I move my Nimbus captures to GoFully?", a: "There is no importer. You can open a saved image in the GoFully editor, for example as part of a collage." },
+          { q: "Does GoFully have share links?", a: "No. You copy the image or save the file and send it yourself, which is why nothing is uploaded." },
+          { q: "How long can GoFully record?", a: "GoFully sets no limit. Free space on your device is the only one." },
+        ]}
+      />
 
       {/* CTA */}
       </main>
 
       <CtaBand from="alternatives-nimbus"
-        title="Experience fast, clean screen capture"
-        sub="100% free, 100% on-device, and built for speed."
+        title="Capture and record without an account"
+        sub="Free, and everything stays on your device."
       />
 
       <SiteFooterIndustry activeHref="/alternatives" />

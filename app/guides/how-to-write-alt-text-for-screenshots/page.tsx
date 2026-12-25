@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-write-alt-text-for-screenshots",
-  metaTitle: "How to Write Good Alt Text for Screenshots (With Examples)",
+  metaTitle: "How to Write Alt Text for Screenshots",
   metaDescription: "Write alt text for screenshots that helps screen reader users and search: what to describe, how long to make it, and when to repeat the text in it.",
   title: "How to Write Good Alt Text for Screenshots (With Examples)",
   eyebrow: "Accessibility",

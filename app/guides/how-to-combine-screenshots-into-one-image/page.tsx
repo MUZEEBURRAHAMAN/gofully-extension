@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-combine-screenshots-into-one-image",
-  metaTitle: "How to Combine Multiple Screenshots Into One Image (Collage)",
+  metaTitle: "How to Combine Screenshots Into One Image",
   metaDescription: "Put several screenshots side by side or stacked in one image with GoFully's Beautify collage. Add a background and frame, then export. Free, in Chrome.",
   title: "How to Combine Multiple Screenshots Into One Image (Side by Side or Stacked)",
   eyebrow: "Beautify",

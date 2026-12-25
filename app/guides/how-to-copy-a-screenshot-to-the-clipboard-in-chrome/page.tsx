@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-copy-a-screenshot-to-the-clipboard-in-chrome",
-  metaTitle: "How to Copy a Screenshot to the Clipboard in Chrome (and Paste It)",
+  metaTitle: "Copy a Screenshot to the Clipboard in Chrome",
   metaDescription: "Copy a screenshot straight to your clipboard in Chrome and paste it into Slack, email, Jira, Figma or Notion. No file saved, no extra steps. Free with GoFully.",
   title: "How to Copy a Screenshot to the Clipboard in Chrome (and Paste It Anywhere)",
   eyebrow: "Capture tutorial",

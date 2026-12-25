@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-take-a-scrolling-screenshot-on-linux",
-  metaTitle: "How to Take a Scrolling Screenshot on Linux (Chrome)",
+  metaTitle: "How to Take a Scrolling Screenshot on Linux",
   metaDescription: "Desktop screenshot tools on Linux capture only the screen. Here is how to capture a whole scrolling webpage as one image in Chrome or a Chromium browser, free.",
   title: "How to Take a Scrolling (Full Page) Screenshot on Linux in Chrome",
   eyebrow: "Capture tutorial",

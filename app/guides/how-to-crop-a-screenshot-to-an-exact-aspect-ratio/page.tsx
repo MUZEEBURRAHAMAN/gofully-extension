@@ -2,7 +2,7 @@ import { GuidePage, guideMetadata, type GuideData } from "@/components/guides/gu
 
 const g: GuideData = {
   slug: "how-to-crop-a-screenshot-to-an-exact-aspect-ratio",
-  metaTitle: "How to Crop a Screenshot to an Exact Aspect Ratio (16:9, 1:1, 9:16)",
+  metaTitle: "Crop a Screenshot to 16:9, 1:1 or 9:16",
   metaDescription: "Crop a screenshot to 1:1, 4:3, 3:2, 16:9 or 9:16 in Chrome, nudge it with the arrow keys and keep annotations editable. Free, nothing uploaded.",
   title: "How to Crop a Screenshot to an Exact Aspect Ratio (1:1, 16:9, 9:16 and More)",
   eyebrow: "Editor",

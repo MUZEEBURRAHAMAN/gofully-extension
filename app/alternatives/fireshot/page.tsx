@@ -5,16 +5,17 @@ import { SiteFooterIndustry } from "@/components/site-footer-industry";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
+import { CompareGuidance } from "@/components/site/compare-guidance";
 
 export const metadata: Metadata = {
   title: "GoFully vs FireShot: Free Alternative (2026)",
   description:
-    "Looking for a free FireShot Pro alternative? Compare GoFully vs FireShot: paginated PDF export, local OCR and annotations, without paying $39.95.",
+    "Looking for a free FireShot alternative? Compare multi-page PDF, on-device OCR, annotation and price for GoFully and FireShot, including FireShot Pro.",
   alternates: { canonical: "https://gofully.app/alternatives/fireshot" },
   openGraph: { images: ["/og-image.png"],
     title: "GoFully vs FireShot — Best Free FireShot Pro Alternative (2026)",
     description:
-      "Compare GoFully and FireShot: full page capture, PDF export, and local OCR without a paid license.",
+      "Compare GoFully and FireShot: full page capture, PDF export, on-device OCR and price.",
     url: "https://gofully.app/alternatives/fireshot",
     siteName: "GoFully",
   },
@@ -27,10 +28,10 @@ const articleJsonLd = {
   url: "https://gofully.app/alternatives/fireshot",
   headline: "GoFully vs FireShot — Best Free FireShot Pro Alternative",
   description:
-    "Compare GoFully and FireShot: full page capture, PDF export, and local OCR without a paid license.",
+    "Compare GoFully and FireShot: full page capture, PDF export, on-device OCR and price.",
   isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-07",
-  dateModified: "2026-09-08",
+  dateModified: "2026-12-25",
   author: {
     "@type": "Organization",
     name: "GoFully",
@@ -48,14 +49,15 @@ const articleJsonLd = {
 };
 
 const ROWS = [
-  { feature: "Full page scrolling capture", gofully: "Yes, fast & free", fireshot: "Yes", gofullyYes: true, fireshotYes: true },
-  { feature: "Multi-page PDF export", gofully: "Included free", fireshot: "Requires FireShot Pro ($39.95)", gofullyYes: true, fireshotYes: false },
-  { feature: "Local OCR text extraction", gofully: "Yes, on-device", fireshot: "Requires FireShot Pro", gofullyYes: true, fireshotYes: false },
-  { feature: "Annotation & markup tools", gofully: "Full editor free", fireshot: "Requires FireShot Pro", gofullyYes: true, fireshotYes: false },
-  { feature: "Blur & sensitive info redaction", gofully: "Included free", fireshot: "Requires FireShot Pro", gofullyYes: true, fireshotYes: false },
-  { feature: "Mockup & beautifier backgrounds", gofully: "Included free", fireshot: "Not offered", gofullyYes: true, fireshotYes: false },
-  { feature: "Modern web UI & Dark mode", gofully: "Modern CleanShot-grade", fireshot: "Legacy early-2010s UI", gofullyYes: true, fireshotYes: false },
-  { feature: "One-time cost / License fee", gofully: "100% Free forever", fireshot: "$39.95 one-time license", gofullyYes: true, fireshotYes: false },
+  { feature: "Full page, visible area and selection", gofully: "Free", fireshot: "Free", gofullyYes: true, fireshotYes: true },
+  { feature: "Single-page PDF", gofully: "Free", fireshot: "Free", gofullyYes: true, fireshotYes: true },
+  { feature: "Multi-page PDF", gofully: "Free", fireshot: "Pro", gofullyYes: true, fireshotYes: false },
+  { feature: "Text from your captures", gofully: "On-device OCR, free", fireshot: "Searchable PDF text is Pro", gofullyYes: true, fireshotYes: false },
+  { feature: "Scrolling panels and page elements", gofully: "Free", fireshot: "Pro", gofullyYes: true, fireshotYes: false },
+  { feature: "Editor and annotations", gofully: "Free", fireshot: "Full editor is Pro (Windows)", gofullyYes: true, fireshotYes: false },
+  { feature: "All open tabs to one PDF", gofully: "Not offered", fireshot: "Pro", gofullyYes: false, fireshotYes: true },
+  { feature: "Screen recording and video editing", gofully: "Free", fireshot: "Not listed", gofullyYes: true, fireshotYes: false },
+  { feature: "Price", gofully: "Free", fireshot: "Free Lite; Pro $39.95 a year or $99.95 lifetime", gofullyYes: true, fireshotYes: false },
 ];
 
 function Check({ yes }: { yes: boolean }) {
@@ -92,34 +94,8 @@ export default function FireShotAlternativePage() {
       {/* Hero */}
       <PageHeader
         title="GoFully vs FireShot"
-        lede="FireShot is a long-standing browser extension, but its best features — like multi-page PDF generation, editing, and annotations — are locked behind a $39.95 FireShot Pro license. See how GoFully delivers these features free with a modern UI."
+        lede="FireShot is a long-standing browser extension, but its Pro plan adds multi-page PDF, scrolling panels and its full editor, at $39.95 a year or $99.95 for a lifetime license. GoFully includes those for free."
       />
-
-      {/* Key Advantages */}
-      <div className="gf-sec-plain">
-        <div className="gf-feature-grid">
-          <div className="gf-feature">
-            <h2>Modern Clean UI</h2>
-            <p className="gf-small">
-              FireShot still uses an interface reminiscent of early 2010s software. GoFully features a sleek, dark-mode ready editor built with modern typography and fluid controls.
-            </p>
-          </div>
-
-          <div className="gf-feature">
-            <h2>Free Multi-Page PDF</h2>
-            <p className="gf-small">
-              Need to save a long article or documentation as a clean, paginated PDF? FireShot reserves paginated PDF exports for paid Pro users. GoFully gives it to you free.
-            </p>
-          </div>
-
-          <div className="gf-feature">
-            <h2>On-Device Local OCR</h2>
-            <p className="gf-small">
-              FireShot cannot extract text from captured images. GoFully has a built-in WebAssembly OCR engine that instantly pulls text and code snippets from any area without cloud uploads.
-            </p>
-          </div>
-        </div>
-      </div>
 
       {/* Comparison Table */}
       <div className="gf-sec gf-sec--sunken">
@@ -153,16 +129,36 @@ export default function FireShotAlternativePage() {
           </table>
         </div>
         <p className="gf-footnote">
-          Comparison based on FireShot&apos;s public website and Chrome Web Store listing as of September 2026. FireShot is a trademark of its respective owner.
+          Comparison based on FireShot&apos;s purchase page, comparison table and Chrome Web Store listing as of December 2026. FireShot is a trademark of its respective owner.
         </p>
       </div>
+
+      <CompareGuidance
+        them="FireShot"
+        pickThem={[
+          "You need to capture every open tab, or a list of web addresses, into one PDF.",
+          "You want clickable links and headers or footers in the PDF, with Pro.",
+          "You upload captures to FTP or your own server from the tool.",
+        ]}
+        pickUs={[
+          "You want multi-page PDF, scrolling panels and an editor without paying.",
+          "You need text out of images, not only out of web pages.",
+          "You redact private details, or record and edit your screen.",
+        ]}
+        faqs={[
+          { q: "Is FireShot free?", a: "FireShot Lite is free. FireShot Pro is $39.95 a year or $99.95 for a lifetime license, according to its purchase page in December 2026." },
+          { q: "Is there a free way to make a multi-page PDF of a web page?", a: "Yes. GoFully exports a capture as a paginated A4 or Letter PDF for free." },
+          { q: "Does GoFully work on Mac?", a: "Yes. It is a Chrome extension, so the same features, including the editor, work on Mac, Windows, Linux and ChromeOS." },
+          { q: "Can GoFully capture all my tabs at once?", a: "No, not today. If you need that, FireShot Pro offers it." },
+        ]}
+      />
 
       {/* CTA */}
       </main>
 
       <CtaBand from="alternatives-fireshot"
         title="Upgrade your screenshot workflow with GoFully"
-        sub="No license keys, no $39.95 upgrades. Full page scrolling, OCR, and annotation free."
+        sub="No license keys and no paid plan. Full page scrolling, OCR and annotation are free."
       />
 
       <SiteFooterIndustry activeHref="/alternatives" />
