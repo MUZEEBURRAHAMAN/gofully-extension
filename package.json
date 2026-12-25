@@ -44,7 +44,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "clsx": "^2.1.1",
-    "cropperjs": "^1.6.2",
+    "cropperjs": "^1.7.0",
     "fabric": "^7.4.0",
     "jspdf": "^4.2.1",
     "jsqr": "1.4.0",
