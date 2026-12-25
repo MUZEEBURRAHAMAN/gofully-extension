@@ -91,11 +91,7 @@ export default function CustomShortcutsGuidePage() {
                 Native Keyboard Shortcuts Available Now
               </h2>
               <p className="text-[14px] leading-relaxed text-emerald-800/90">
-                GoFully supports native Chrome shortcut commands out of the box (<kbd>Alt+S</kbd> to open popup, <kbd>Ctrl+Shift+F</kbd> for Full Page, <kbd>Ctrl+Shift+V</kbd> for Visible Area, and <kbd>Ctrl+Shift+A</kbd> for Selected Area). You can customize or rebind any of these commands anytime via Chrome&apos;s native shortcut manager. Check out our{" "}
-                <Link href="/roadmap" className="underline font-semibold hover:text-emerald-950">
-                  roadmap timeline
-                </Link>{" "}
-                for in-editor tool shortcuts coming in v1.2.0.
+                GoFully supports native Chrome shortcut commands out of the box (<kbd>Alt+S</kbd> to open popup, <kbd>Ctrl+Shift+F</kbd> for Full Page, <kbd>Ctrl+Shift+V</kbd> for Visible Area, and <kbd>Ctrl+Shift+A</kbd> for Selected Area). You can customize or rebind any of these commands anytime via Chrome&apos;s native shortcut manager. The single-key shortcuts for the editor tools can be changed too, in GoFully&apos;s Settings under Editor tools.
               </p>
             </div>
 

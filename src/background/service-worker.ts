@@ -23,7 +23,7 @@ import { generateThumbnail, addHistoryEntry, setHistoryText, saveFullImage, getF
 // Uninstall feedback URL configuration pointing to live Vercel deployment
 chrome.runtime.onInstalled.addListener(async (details) => {
   if (chrome.runtime.setUninstallURL) {
-    chrome.runtime.setUninstallURL("https://gofully-extension.vercel.app/uninstall-feedback");
+    chrome.runtime.setUninstallURL("https://gofully.app/uninstall-feedback");
   }
   if (details.reason === "install") {
     chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });

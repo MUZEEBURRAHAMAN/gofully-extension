@@ -660,8 +660,11 @@ async function loadScreenshot(url: string, resetAnnotations = false): Promise<vo
     if (!nw || !nh) { console.error("Zero-size image"); return; }
     imgNativeW = nw; imgNativeH = nh;
 
-    const avW = window.innerWidth  - 80;
-    const avH = window.innerHeight - 48 - 28 - 80;
+    // Measure the space left between the tool rail and the side panel, inside the area's padding.
+    const wrap = document.getElementById("canvasContainer")!;
+    const pad = getComputedStyle(wrap);
+    const avW = Math.max(1, wrap.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight));
+    const avH = Math.max(1, wrap.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom));
     fitScale = Math.max(0.05, Math.min(1, avW / nw, avH / nh));
     cssZoom  = 1;
     dispW    = Math.max(1, Math.round(nw * fitScale));

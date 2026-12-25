@@ -2,6 +2,12 @@
 
 The full notes, with pictures, are on the [roadmap page](https://gofully.app/roadmap) (source: `app/roadmap/page.tsx`).
 
+## 1.3.1 — December 2026
+- Sharper exports by default; Beautify and Collage work on very tall captures.
+- The editor fits a capture to the space beside the side panel.
+- The capture card's buttons work while page tools are open; Copy buttons show Copied.
+- Draw on page starts clean each session.
+
 ## 1.3.0 — December 2026
 - Screen recording (screen, camera or both) and the Video Studio, with MP4 and WebM export.
 - Measure rebuilt.

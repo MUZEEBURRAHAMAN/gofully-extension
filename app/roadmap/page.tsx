@@ -42,17 +42,6 @@ const STATUS: Record<Status, { label: string; tone: string }> = {
 
 const RELEASES: Release[] = [
   {
-    id: "v1-2-0",
-    tag: "v1.2.0",
-    status: "upcoming",
-    title: "A more personal editor",
-    summary: "Next, in planning.",
-    groups: [
-      { title: "Editor tools", items: ["Upgraded text tool with color, font and size controls.", "Custom keyboard shortcuts for editor tools."] },
-      { title: "Export & workflow", items: ["Export a capture with its OCR’d text as Markdown."] },
-    ],
-  },
-  {
     id: "later",
     tag: "Later",
     status: "later",
@@ -63,6 +52,7 @@ const RELEASES: Release[] = [
         items: [
           <><strong>Multi-tab batch capture</strong> — capture several open tabs in one action, export as one file.</>,
           <><strong>Structured table extraction</strong> — detect tables in a capture and export as CSV, not just flat text.</>,
+          <><strong>Capture and text in one file</strong> — export a capture together with its OCR’d text as Markdown.</>,
         ],
       },
     ],
@@ -73,9 +63,35 @@ const RELEASES: Release[] = [
     ),
   },
   {
+    id: "v1-3-1",
+    tag: "v1.3.1",
+    status: "latest",
+    date: "December 2026",
+    title: "Sharper exports and fixes",
+    summary: "A round of fixes for exporting, Beautify and the tools that work on the page. No new permissions.",
+    groups: [
+      {
+        title: "Export and editor",
+        items: [
+          "Exports keep the picture’s own resolution by default, so they stay sharp.",
+          "Beautify and Collage work on very tall full-page captures.",
+          "The editor opens with the whole width of a capture in view.",
+          "Copy buttons show Copied once the picture is on your clipboard.",
+        ],
+      },
+      {
+        title: "On the page",
+        items: [
+          "The capture card’s buttons work while Redact page, Measure or Capture element is open.",
+          "Draw on page starts clean each time, and saving a capture ends Draw on page and Redact page. Drawings saved by earlier versions are removed.",
+        ],
+      },
+    ],
+  },
+  {
     id: "v1-3-0",
     tag: "v1.3.0",
-    status: "latest",
+    status: "shipped",
     date: "December 2026",
     title: "Screen recording and the Video Studio",
     summary: "Record your screen, your camera or both, then edit the recording into a polished video and export an MP4, all on your device. No account, no watermark, no length limit and no new permissions.",
