@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^6.0.0",
-    "@hugeicons/core-free-icons": "^4.3.5",
+    "@hugeicons/core-free-icons": "^4.5.1",
     "@lucasmarkes/hairline": "^0.5.1",
     "@phosphor-icons/core": "^2.1.1",
     "@tailwindcss/postcss": "^4.3.5",
