@@ -45,9 +45,9 @@
   --color-green-600: #17744A;
   --color-red-500: #B3261E;
 
-  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: "Geist Variable", "Inter Variable", sans-serif;
-  --font-display: "Inter Variable", "Inter", sans-serif;
+  --font-sans: "Instrument Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Instrument Sans Variable", sans-serif;
+  --font-display: "Instrument Sans Variable", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -61,11 +61,10 @@
   --gf-color-accent-700: var(--gf-brand-hover);
   --gf-color-accent-900: var(--gf-brand-hover);
   --gf-color-divider: var(--gf-border);
-  /* Titles: Geist, set regular and tight (website only; the extension keeps its own fonts). */
-  --gf-font-display: "Geist Variable", "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Instrument Sans for everything on the website; titles are set medium and tight. The extension keeps Inter. */
+  --gf-font-sans: "Instrument Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --gf-font-display: "Instrument Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --gf-font-heading: var(--gf-font-display);
-  /* Long-form letters (About page). Loaded only where used: import "@fontsource-variable/source-serif-4". */
-  --gf-font-serif-text: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
   --gf-font-body: var(--gf-font-sans);
   --navy: var(--gf-brand);
   --navy-hover: var(--gf-brand-hover);
@@ -92,7 +91,7 @@ body {
 ::selection { background: var(--gf-accent-tint); color: var(--gf-text); }
 :focus-visible { outline: none; box-shadow: var(--gf-ring); border-radius: 6px; }
 
-h1, h2 { font-family: var(--gf-font-display); font-weight: 500; letter-spacing: -0.03em; }
+h1, h2 { font-family: var(--gf-font-display); font-weight: 520; letter-spacing: -0.035em; }
 h3, h4, h5, h6 { font-family: var(--gf-font-sans); font-weight: 600; letter-spacing: -0.005em; }
 button, input, textarea, select { font-family: inherit; }
 a { color: inherit; }
@@ -207,33 +206,36 @@ a { color: inherit; }
 
 /* ── Footer (after conversion.ai: quiet columns, oversized mark cropped at the bottom) ── */
 /* Footer (components/site-footer-industry.tsx): Ask AI, link columns, badges, legal line, wordmark. */
-.gf-foot { position: relative; overflow: hidden; background: var(--gf-bg-canvas); border-top: 1px solid var(--gf-border); }
+.gf-foot { position: relative; overflow: hidden; background: var(--gf-bg-canvas); }
 .gf-foot-in { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-direction: column; }
-.gf-foot-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-bottom: 40px; border-bottom: 1px solid var(--gf-border); }
+.gf-foot-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-bottom: 28px; }
 .gf-foot-ask > span { font-size: 14px; color: var(--gf-text-2); }
 .gf-foot-ask > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .gf-foot-ask a { display: inline-flex; align-items: center; height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--gf-border); background: var(--gf-bg-surface); color: var(--gf-text); font-size: 13.5px; font-weight: 500; text-decoration: none; transition: border-color .15s; }
 .gf-foot-ask a:hover { border-color: var(--gf-border-strong); }
 .gf-foot-cols { position: relative; display: grid; gap: 36px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 44px 0 48px; }
 @media (min-width: 640px) { .gf-foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .gf-foot-cols { grid-template-columns: repeat(5, minmax(0, 1fr)) 22px; } }
+@media (min-width: 1000px) { .gf-foot-cols { grid-template-columns: 1.7fr repeat(5, minmax(0, 1fr)); } }
+.gf-foot-brand { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+@media (min-width: 1000px) { .gf-foot-brand { grid-column: auto; padding-right: 24px; } }
+.gf-foot-brand a { display: inline-flex; align-items: center; gap: 10px; font-family: var(--gf-font-display); font-size: 24px; font-weight: 500; letter-spacing: -.02em; color: var(--gf-text); text-decoration: none; }
+.gf-foot-brand p { margin: 0; max-width: 30ch; font-size: 15px; line-height: 1.6; color: var(--gf-text-2); }
 .gf-foot-cols nav { display: flex; flex-direction: column; gap: 11px; }
 .gf-foot-cols h2 { margin: 0 0 4px; font-family: var(--gf-font-sans); letter-spacing: 0; font-size: 14px; font-weight: 600; color: var(--gf-text); }
 .gf-foot-cols nav a { width: fit-content; font-size: 14px; color: var(--gf-text-2); text-decoration: none; transition: color .15s; }
 .gf-foot-cols nav a:hover, .gf-foot-cols nav a.is-active { color: var(--gf-text); }
-.gf-foot-glyph { display: none; }
-@media (min-width: 1000px) { .gf-foot-glyph { display: block; opacity: .9; } }
-.gf-foot-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 28px 0; border-top: 1px solid var(--gf-border); }
+.gf-foot-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding-bottom: 36px; }
 .gf-foot-badges > span { font-size: 12.5px; color: var(--gf-text-3); }
 .gf-foot-badges a { opacity: .75; transition: opacity .15s; } .gf-foot-badges a:hover { opacity: 1; }
-.gf-foot-bottom { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--gf-border); font-size: 12.5px; color: var(--gf-text-3); }
-.gf-foot-legal { display: flex; flex-direction: column; gap: 6px; max-width: 720px; line-height: 1.5; }
+.gf-foot-bottom { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; font-size: 12.5px; color: var(--gf-text-3); }
+.gf-foot-legal { display: flex; flex-direction: column; gap: 6px; max-width: 360px; line-height: 1.5; }
 .gf-foot-end { display: flex; align-items: center; gap: 16px; }
 .gf-foot-social { display: grid; place-items: center; color: var(--gf-text-3); transition: color .15s; }
 .gf-foot-social:hover { color: var(--gf-text); }
-.gf-foot-word { position: relative; height: clamp(80px, 13vw, 190px); overflow: hidden; pointer-events: none; user-select: none; }
-.gf-foot-word span { position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-family: var(--gf-font-display); font-weight: 600; font-size: clamp(130px, 22vw, 330px); line-height: .9; letter-spacing: -0.06em; white-space: nowrap;
-  color: transparent; background: linear-gradient(to bottom, color-mix(in srgb, var(--gf-text) 9%, var(--gf-bg-canvas)), var(--gf-bg-canvas) 85%); -webkit-background-clip: text; background-clip: text; }
+/* The artwork's paper is pure white, so multiply turns it into exactly the page colour: no edge. Phones crop to the middle, where the page is. */
+.gf-foot-art { display: block; width: 100%; height: max(230px, 33.0vw); object-fit: cover; object-position: center bottom; mix-blend-mode: multiply; }
+/* On wide screens the summit rises between the legal line and the badges at the right. */
+@media (min-width: 1000px) { .gf-foot-art { margin-top: calc(-5vw - 16px); } }
 
 /* ── Route transitions (React <ViewTransition default="gf-page">) ── */
 .gf-nav { view-transition-name: site-nav; }

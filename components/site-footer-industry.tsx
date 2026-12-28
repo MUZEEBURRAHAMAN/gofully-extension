@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-// Same on every page. Layout: "Ask AI about GoFully",
-// the link columns, the directory badges (they are backlinks: keep them), the legal line,
-// and the wordmark at the foot of the page.
+// Same on every page. Layout: the brand and link columns, "Ask AI about GoFully",
+// the directory badges (they are backlinks: keep them), the legal line,
+// and the artwork: one long page winding down a mountain.
 
 const DMCA_ID = "77c114b5-c41b-44ac-9991-85a94ab2a971";
 const REPO_URL = "https://github.com/MUZEEBURRAHAMAN/gofully-extension";
@@ -78,16 +78,14 @@ export function SiteFooterIndustry({ activeHref }: { activeHref?: string; showRo
   return (
     <footer className="gf-foot">
       <div className="gf-foot-in">
-        <div className="gf-foot-ask">
-          <span>Ask AI about GoFully</span>
-          <div>
-            {ASSISTANTS.map((a) => (
-              <a key={a.label} href={a.href} target="_blank" rel="noopener noreferrer">{a.label}</a>
-            ))}
-          </div>
-        </div>
-
         <div className="gf-foot-cols">
+          <div className="gf-foot-brand">
+            <Link href="/" aria-label="GoFully home">
+              <Image src="/brand/gofully-symbol.png" alt="" width={28} height={28} />
+              <span>GoFully</span>
+            </Link>
+            <p>Full page screenshots and screen recording for Chrome. Free, and your captures stay on your device.</p>
+          </div>
           {COLUMNS.map((c) => (
             <nav key={c.title} aria-label={c.title}>
               <h2>{c.title}</h2>
@@ -98,7 +96,15 @@ export function SiteFooterIndustry({ activeHref }: { activeHref?: string; showRo
               ))}
             </nav>
           ))}
-          <Image src="/brand/gofully-symbol.png" alt="" width={22} height={22} className="gf-foot-glyph" />
+        </div>
+
+        <div className="gf-foot-ask">
+          <span>Ask AI about GoFully</span>
+          <div>
+            {ASSISTANTS.map((a) => (
+              <a key={a.label} href={a.href} target="_blank" rel="noopener noreferrer">{a.label}</a>
+            ))}
+          </div>
         </div>
 
         <div className="gf-foot-badges">
@@ -133,8 +139,7 @@ export function SiteFooterIndustry({ activeHref }: { activeHref?: string; showRo
         </div>
       </div>
 
-      {/* The name, set huge and faint, cut off by the bottom of the page */}
-      <div className="gf-foot-word" aria-hidden="true"><span>GoFully</span></div>
+      <Image src="/landing/v2/footer.webp" alt="" width={3548} height={1172} unoptimized className="gf-foot-art" />
     </footer>
   );
 }

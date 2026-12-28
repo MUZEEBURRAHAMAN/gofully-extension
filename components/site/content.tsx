@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { AddToChrome } from "./chrome-button";
 
@@ -15,9 +16,8 @@ export function Badge({
   return <span className={`gf-badge gf-badge--${tone} ${className}`}>{children}</span>;
 }
 
-/** Page title block: eyebrow badge, serif H1, lede, meta row. */
+/** Page title block, set in the same scenery as the home page: H1, lede, meta row. */
 export function PageHeader({
-  eyebrow,
   title,
   lede,
   meta,
@@ -33,8 +33,9 @@ export function PageHeader({
 }) {
   return (
     <header className={`gf-head gf-head--${align}`}>
+      <Image src="/landing/scenes/low.webp" fill priority sizes="100vw" alt="" className="gf-head-sky" />
+      <div className="gf-head-clouds" aria-hidden="true"><i /><i /></div>
       <div className="gf-head-in">
-        {eyebrow && <Badge tone={/new/i.test(String(eyebrow)) ? "new" : "blue"}>{eyebrow}</Badge>}
         <h1>{title}</h1>
         {lede && <p className="gf-lede">{lede}</p>}
         {meta && meta.length > 0 && (
@@ -69,7 +70,7 @@ export function CtaBand({
   /** Which page the install button sits on, for install attribution. */
   from?: string;
 }) {
-  // The last section before the footer: a soft glow, one big line, a quiet button and the main one.
+  // The last section before the footer, one big line, a quiet button and the main one.
   return (
     <section className="gf-band-wrap" aria-labelledby="closing-title">
       <div className="gf-band">

@@ -1,13 +1,10 @@
-import { ProductShot } from "@/components/site/product-shot";
 import { PageJsonLd } from "@/components/page-jsonld";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooterIndustry } from "@/components/site-footer-industry";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { CtaBand } from "@/components/site/content";
 import { USE_CASES } from "@/components/use-cases/data";
-import s from "@/components/features/features.module.css";
+import { UC_SHOTS } from "@/components/use-cases/shots";
+import { EndCall, Gallery, pageClass, SceneHero } from "@/components/landing/v4/inner";
 
 export const metadata: Metadata = {
   title: "Use Cases for Teams",
@@ -24,38 +21,14 @@ export const metadata: Metadata = {
 
 export default function UseCasesIndex() {
   return (
-    <div className={s.page}>
+    <div className={pageClass()}>
       <PageJsonLd breadcrumb={false} path="/use-cases" name="Use cases" type="CollectionPage" description="How designers, developers, support teams, marketers and students use GoFully to capture, record and share." trail={[]} />
       <SiteNav />
       <main id="main">
-        <section className={s.hero} aria-labelledby="uc-title">
-          <div className={s.wrap}>
-            <Breadcrumbs items={[{ label: "Use cases" }]} />
-            <p className={s.eyebrow}>Use cases</p>
-            <h1 id="uc-title" className={s.h1}>Made for the way<span className={s.grey}> your team works.</span></h1>
-            <p className={s.sub}>The same free extension does different jobs for different people. Here’s how each team uses it.</p>
-          </div>
-        </section>
-        <section className={s.rows} aria-label="All use cases">
-          <div className={s.wrap}>
-            <ul className={s.indexGrid}>
-              {USE_CASES.map((u, i) => (
-                <li key={u.slug} className={i === 0 ? s.wide : undefined}>
-                  <Link href={`/use-cases/${u.slug}`} className={s.card}>
-                    <div className={s.shot}>
-                      <ProductShot src={u.hero.img} alt={u.hero.alt} tone="none" className={s.shotWin} />
-                    </div>
-                    <h2>{u.who}</h2>
-                    <p>{u.title}{u.titleGrey} {u.sub}</p>
-                    <span className={s.more}>See how →</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <SceneHero id="uc-title" crumbs={[{ label: "Use cases" }]} title="Made for the way your team works." sub="The same free extension does different jobs for different people. Here’s how each team uses it." from="usecases-hero" />
+        <Gallery items={USE_CASES.map((u) => ({ href: `/use-cases/${u.slug}`, slug: u.slug, name: u.who, body: `${u.title}${u.titleGrey} ${u.sub}`, shot: UC_SHOTS[u.slug].find((x) => x.w > x.h)! }))} />
+        <EndCall title="Free for the whole team." sub="No seats, no account and no watermark. Everyone adds it and starts." from="usecases-cta" />
       </main>
-      <CtaBand title="Capture and record better, starting now." sub="Free, no account, and ready in the time it takes to read this line." from="usecases-cta" />
       <SiteFooterIndustry activeHref="/use-cases" />
     </div>
   );

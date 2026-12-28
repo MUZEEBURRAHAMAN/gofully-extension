@@ -1,5 +1,5 @@
 /* A 1040 × 650 scene, scaled to its box in 20px steps (container queries), centred. */
-.fit { container-type: inline-size; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 16px; }
+.fit { --gf-font-sans: "Inter Variable", "Inter", system-ui, sans-serif; container-type: inline-size; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 16px; }
 .sky { background:
   radial-gradient(55% 70% at 8% 0%, color-mix(in srgb, var(--gf-sky) 45%, transparent), transparent 70%),
   radial-gradient(50% 60% at 100% 10%, var(--gf-tint-lilac-bg), transparent 70%),

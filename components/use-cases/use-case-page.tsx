@@ -1,15 +1,15 @@
-import { ProductShot } from "@/components/site/product-shot";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooterIndustry } from "@/components/site-footer-industry";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { CtaBand } from "@/components/site/content";
-import { AddToChrome } from "@/components/site/chrome-button";
 import { serializeJsonLd } from "@/components/json-ld";
 import { PageJsonLd } from "@/components/page-jsonld";
 import { USE_CASES, type UseCase } from "./data";
-import s from "@/components/features/features.module.css";
+import { Stage } from "@/components/landing/v4/stage";
+import { RECORD } from "@/components/landing/v4/views";
+import { EndCall, LiveTool, LOOK, pageClass, Questions, RisingShot, Rows, SceneHero, Siblings, Steps } from "@/components/landing/v4/inner";
+import { SHOTS } from "@/components/features/shots";
+import { UC_SHOTS } from "./shots";
 
 const SITE = "https://gofully.app";
 
@@ -26,6 +26,8 @@ export function useCaseMetadata(u: UseCase): Metadata {
 
 /** One use-case page: the jobs a role does, each linked to the features it uses, a short workflow, questions. */
 export function UseCasePage({ useCase: u }: { useCase: UseCase }) {
+  const shots = UC_SHOTS[u.slug];
+  const { tone } = LOOK[u.slug];
   const others = USE_CASES.filter((x) => x.slug !== u.slug);
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -34,97 +36,31 @@ export function UseCasePage({ useCase: u }: { useCase: UseCase }) {
   };
 
   return (
-    <div className={s.page}>
+    <div className={pageClass(tone)}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }} />
-      <PageJsonLd breadcrumb={false} path={`/use-cases/${u.slug}`} name={`GoFully for ${u.who.toLowerCase()}`} description={u.metaDescription} trail={[{ name: "Use cases", path: "/use-cases" }]} images={[{ src: u.hero.img, alt: u.hero.alt }, ...u.jobs.map((j) => ({ src: j.img, alt: j.alt }))]} />
+      <PageJsonLd breadcrumb={false} path={`/use-cases/${u.slug}`} name={`GoFully for ${u.who.toLowerCase()}`} description={u.metaDescription} trail={[{ name: "Use cases", path: "/use-cases" }]} images={shots.map((x) => ({ src: x.src, alt: x.alt }))} />
       <SiteNav />
 
       <main id="main">
-        <section className={s.hero} aria-labelledby="uc-title">
-          <div className={s.wrap}>
-            <Breadcrumbs items={[{ label: "Use cases", href: "/use-cases" }, { label: u.who }]} />
-            <p className={s.eyebrow}>For {u.who.toLowerCase()}</p>
-            <h1 id="uc-title" className={s.h1}>{u.title}<span className={s.grey}>{u.titleGrey}</span></h1>
-            <p className={s.sub}>{u.sub}</p>
-            <div className={s.ctas}>
-              <AddToChrome size="lg" from={`usecase-${u.slug}`} />
-              <Link href="/demo" className={s.ghost}>Try the live demo</Link>
-            </div>
-            <div className={s.stage}>
-              <ProductShot src={u.hero.img} alt={u.hero.alt} tone="none" />
-            </div>
-          </div>
-        </section>
-
-        <section className={s.rows} aria-label={`What ${u.who.toLowerCase()} do with GoFully`}>
-          <div className={s.wrap}>
-            {u.jobs.map((j, i) => (
-              <article key={j.title} className={`${s.row} ${i % 2 ? s.rowFlip : ""}`}>
-                <div className={s.shot}>
-                  <ProductShot src={j.img} alt={j.alt} tone="none" className={s.shotWin} />
-                </div>
-                <div className={s.rowText}>
-                  <h2 className={s.h2}>{j.title}</h2>
-                  <p>{j.body}</p>
-                  <ul className={s.toolLinks} aria-label="Features used">
-                    {j.tools.map((t) => <li key={t.href}><Link href={t.href}>{t.label} →</Link></li>)}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className={s.steps} aria-labelledby="flow-title">
-          <div className={s.wrap}>
-            <h2 id="flow-title" className={s.h2Lg}>A typical day with GoFully</h2>
-            <ol className={s.stepList}>
-              {u.flow.map((st, i) => (
-                <li key={st.title}>
-                  <span className={s.stepN} aria-hidden="true">{i + 1}</span>
-                  <h3>{st.title}</h3>
-                  <p>{st.body}</p>
-                </li>
-              ))}
-            </ol>
-            {u.guide && <Link href={u.guide.href} className={s.more}>{u.guide.label} →</Link>}
-          </div>
-        </section>
-
-        <section className={s.faq} aria-labelledby="faq-title">
-          <div className={s.narrow}>
-            <h2 id="faq-title" className={s.h2Lg}>Questions</h2>
-            {u.faq.map(([q, a]) => (
-              <details key={q}>
-                <summary>{q}<span aria-hidden="true">+</span></summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        <section className={s.others} aria-labelledby="others-title">
-          <div className={s.wrap}>
-            <div className={s.head}>
-              <h2 id="others-title" className={s.h2Lg}>GoFully for other teams</h2>
-              <Link href="/use-cases" className={s.more}>All use cases →</Link>
-            </div>
-            <ul className={s.otherGrid}>
-              {others.map((o) => (
-                <li key={o.slug}>
-                  <Link href={`/use-cases/${o.slug}`}>
-                    <strong>{o.who}</strong>
-                    <span>{o.note}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <SceneHero id="uc-title" tone={tone} crumbs={[{ label: "Use cases", href: "/use-cases" }, { label: u.who }]} title={`${u.title}${u.titleGrey}`} sub={u.sub} from={`usecase-${u.slug}`} ghost={{ href: "/demo", label: "Try the live demo" }}>
+          <Proof slug={u.slug} />
+        </SceneHero>
+        <Rows label={`What ${u.who.toLowerCase()} do with GoFully`} tone={tone} rows={u.jobs.map((j, i) => ({ title: j.title, body: j.body, shot: shots[i], listLabel: "Features used", list: j.tools.map((x) => <Link key={x.href} href={x.href}>{x.label}</Link>) }))} />
+        <Steps title="Start to finish" steps={u.flow} guide={u.guide} />
+        <Questions items={u.faq} />
+        <Siblings title="GoFully for other teams" items={others.map((o) => ({ href: `/use-cases/${o.slug}`, slug: o.slug, name: o.who, note: o.note }))} />
+        <EndCall title="Free for the whole team." sub="No seats, no account and no watermark. Everyone adds it and starts." from={`usecase-${u.slug}-cta`} />
       </main>
-
-      <CtaBand title={`Built for ${u.who.toLowerCase()}. Free in Chrome.`} sub="No account, no watermark, and nothing leaves your device." from={`usecase-${u.slug}-cta`} />
       <SiteFooterIndustry activeHref={`/use-cases/${u.slug}`} />
     </div>
   );
+}
+
+/** Each team lands on the tool it would reach for first, working on the page. */
+function Proof({ slug }: { slug: string }) {
+  if (slug === "designers") return <LiveTool only="measure" />;
+  if (slug === "support") return <LiveTool only="redact" />;
+  if (slug === "developers-and-qa") return <LiveTool only="draw" />;
+  if (slug === "product-and-marketing") return <Stage label="What the Video Studio does" views={RECORD} />;
+  return <RisingShot shot={{ ...SHOTS["screen-recorder"].hero, alt: "A lesson recording with the teacher’s camera in a bubble, open in the Video Studio" }} />;
 }

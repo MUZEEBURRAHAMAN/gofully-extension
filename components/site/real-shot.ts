@@ -7,6 +7,7 @@ const ALIAS: Record<string, string> = { "feature-1": "full-page-3", "feature-2":
 
 /** Absolute URL of the real screenshot behind a scene name such as "/landing/win/record-2.webp". */
 export function realShot(src: string): string {
+  if (!src.startsWith("/landing/win/")) return `${SITE}${src}`;
   const stem = src.split("/").pop()!.replace(/\.\w+$/, "");
   return `${SITE}/landing/${ALIAS[stem] ?? stem}.webp`;
 }

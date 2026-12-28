@@ -1,14 +1,11 @@
-import { ProductShot } from "@/components/site/product-shot";
 import { PageJsonLd } from "@/components/page-jsonld";
 import { NewBadge } from "@/components/site/new-badge";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooterIndustry } from "@/components/site-footer-industry";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { CtaBand } from "@/components/site/content";
+import { EndCall, Gallery, pageClass, SceneHero } from "@/components/landing/v4/inner";
+import { SHOTS } from "@/components/features/shots";
 import { FEATURES } from "@/components/features/data";
-import s from "@/components/features/features.module.css";
 
 export const metadata: Metadata = {
   title: "All Features: Capture, Record and Edit",
@@ -25,38 +22,14 @@ export const metadata: Metadata = {
 
 export default function FeaturesIndex() {
   return (
-    <div className={s.page}>
+    <div className={pageClass()}>
       <PageJsonLd breadcrumb={false} path="/features" name="Features" type="CollectionPage" description="Everything GoFully does: full page capture, screen recording, a video editor, redaction, annotation and on-device text reading." trail={[]} />
       <SiteNav />
       <main id="main">
-        <section className={s.hero} aria-labelledby="features-title">
-          <div className={s.wrap}>
-            <Breadcrumbs items={[{ label: "Features" }]} />
-            <p className={s.eyebrow}>Features</p>
-            <h1 id="features-title" className={s.h1}>One extension.<span className={s.grey}> Every tool for your screen.</span></h1>
-            <p className={s.sub}>Capture, record, edit, hide, mark up and measure. All free, all in your browser, with no account.</p>
-          </div>
-        </section>
-        <section className={s.rows} aria-label="All features">
-          <div className={s.wrap}>
-            <ul className={s.indexGrid}>
-              {FEATURES.map((f, i) => (
-                <li key={f.slug} className={i === 0 ? s.wide : undefined}>
-                  <Link href={`/features/${f.slug}`} className={s.card}>
-                    <div className={s.shot}>
-                      <ProductShot src={f.hero.img} alt={f.hero.alt} tone="none" className={s.shotWin} />
-                    </div>
-                    <h2><NewBadge href={`/features/${f.slug}`} above />{f.name}</h2>
-                    <p>{f.sub}</p>
-                    <span className={s.more}>Learn more →</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <SceneHero id="features-title" crumbs={[{ label: "Features" }]} title="One extension. Every tool for your screen." sub="Capture, record, edit, hide, mark up and measure. All free, all in your browser, with no account." from="features-hero" />
+        <Gallery items={FEATURES.map((f) => ({ href: `/features/${f.slug}`, slug: f.slug, name: <>{f.name} <NewBadge href={`/features/${f.slug}`} /></>, body: f.sub, shot: SHOTS[f.slug].hero }))} />
+        <EndCall title="All of it, free." sub="No account and no watermark. Add GoFully and capture your first page in one click." from="features-cta" />
       </main>
-      <CtaBand title="Capture and record better, starting now." sub="Free, no account, and ready in the time it takes to read this line." from="features-cta" />
       <SiteFooterIndustry activeHref="/features" />
     </div>
   );

@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SiteNav } from "@/components/site-nav";
-import { SiteFooterIndustry } from "@/components/site-footer-industry";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { PageHeader, CtaBand } from "@/components/site/content";
 import { serializeJsonLd } from "@/components/json-ld";
+import { ComparePage } from "@/components/compare/compare-page";
 
 export const metadata: Metadata = {
   title: "GoFully vs Awesome Screenshot (2026)",
@@ -30,7 +26,7 @@ const articleJsonLd = {
     "A feature-by-feature comparison of GoFully vs Awesome Screenshot. Free on-device OCR, zero cloud lock-in.",
   isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-09-07",
-  dateModified: "2026-12-01",
+  dateModified: "2026-12-26",
   author: {
     "@type": "Organization",
     name: "GoFully",
@@ -47,128 +43,11 @@ const articleJsonLd = {
   },
 };
 
-const ROWS = [
-  { feature: "Full page scrolling capture", gofully: "Yes, fast & free", awesome: "Yes", gofullyYes: true, awesomeYes: true },
-  { feature: "Screen recording", gofully: "Free, saved on your device", awesome: "Yes, uploaded to its cloud by default", gofullyYes: true, awesomeYes: true },
-  { feature: "Video editing", gofully: "Zooms, text, blur, camera layouts", awesome: "Basic trimming", gofullyYes: true, awesomeYes: false },
-  { feature: "Local OCR text extraction", gofully: "Yes, 100% on-device", awesome: "Requires paid Cloud", gofullyYes: true, awesomeYes: false },
-  { feature: "Privacy blur & redaction", gofully: "Included free", awesome: "Limited on free tier", gofullyYes: true, awesomeYes: false },
-  { feature: "Mockup & beautifier backgrounds", gofully: "Included free", awesome: "Not offered", gofullyYes: true, awesomeYes: false },
-  { feature: "Multi-page PDF export", gofully: "Included free", awesome: "Requires subscription", gofullyYes: true, awesomeYes: false },
-  { feature: "Mandatory account sign-in", gofully: "No account required", awesome: "Yes, required", gofullyYes: true, awesomeYes: false },
-  { feature: "Cloud storage uploads", gofully: "Never — 100% offline", awesome: "Forced cloud sync", gofullyYes: true, awesomeYes: false },
-  { feature: "Capture limits per month", gofully: "Unlimited", awesome: "Limited on free plan", gofullyYes: true, awesomeYes: false },
-  { feature: "Pricing", gofully: "100% Free forever", awesome: "Freemium ($6/mo)", gofullyYes: true, awesomeYes: false },
-];
-
-function Check({ yes }: { yes: boolean }) {
-  return yes ? (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="gf-yes" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-  ) : (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="gf-no" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
-  );
-}
-
-export default function AwesomeScreenshotAlternativePage() {
+export default function Page() {
   return (
-    <div className="gf-industry min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }}
-      />
-      <SiteNav />
-
-      <main id="main">
-
-      {/* Breadcrumbs */}
-      <div className="gf-crumbs">
-        <div>
-          <Breadcrumbs
-            items={[
-              { label: "Compare", href: "/alternatives" },
-              { label: "GoFully vs Awesome Screenshot" },
-            ]}
-          />
-        </div>
-      </div>
-
-      {/* Hero */}
-      <PageHeader
-        title="GoFully vs Awesome Screenshot"
-        lede="Awesome Screenshot started as a simple capture extension, but has grown into a cloud-first platform built around accounts, monthly subscriptions, and team sharing. GoFully was built to bring back fast, 100% offline, free browser captures."
-      />
-
-      {/* Core Differences Grid */}
-      <div className="gf-sec-plain">
-        <div className="gf-feature-grid">
-          <div className="gf-feature">
-            <h2>No Forced Account</h2>
-            <p className="gf-small">
-              Awesome Screenshot requires account registration to use its full suite. GoFully requires zero signup — install and take screenshots immediately without handing over your email address.
-            </p>
-          </div>
-
-          <div className="gf-feature">
-            <h2>100% Local Privacy</h2>
-            <p className="gf-small">
-              Capturing sensitive dashboards or API keys? Awesome Screenshot is built around cloud sync and sharing by default. GoFully processes pixels and OCR locally inside your browser memory — zero telemetry, no cloud step at all.
-            </p>
-          </div>
-
-          <div className="gf-feature">
-            <h2>No Premium Paywalls</h2>
-            <p className="gf-small">
-              Awesome Screenshot locks PDF generation, advanced markup, and unlimited storage behind a $6/mo subscription. GoFully gives you every feature free with no artificial paywalls.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Comparison Table */}
-      <div className="gf-sec gf-sec--sunken">
-        <div className="gf-sec-head">
-          <h2>
-            Feature by feature comparison
-          </h2>
-        </div>
-        <div className="gf-table-wrap">
-          <table className="gf-compare" tabIndex={0} aria-label="Feature comparison">
-            <thead>
-              <tr>
-                <th>Feature</th>
-                <th className="gf-col-us">GoFully</th>
-                <th>Awesome Screenshot</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ROWS.map((r, i) => (
-                <tr key={r.feature}>
-                  <td>{r.feature}</td>
-                  <td className="gf-col-us">
-                    <div className="flex items-center gap-2"><Check yes={r.gofullyYes} /><span>{r.gofully}</span></div>
-                  </td>
-                  <td>
-                    <div className="flex items-center gap-2"><Check yes={r.awesomeYes} /><span>{r.awesome}</span></div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="gf-footnote">
-          Comparison based on Awesome Screenshot&apos;s public pricing and Chrome Web Store listing as of September 2026. Awesome Screenshot is a trademark of its respective owner.
-        </p>
-      </div>
-
-      {/* CTA */}
-      </main>
-
-      <CtaBand from="alternatives-awesome-screenshot"
-        title="Ditch the cloud subscriptions. Try GoFully free."
-        sub="Zero accounts, zero cloud servers, zero watermarks. Capture, redact, annotate, and export instantly."
-      />
-
-      <SiteFooterIndustry activeHref="/alternatives" />
-    </div>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleJsonLd) }} />
+      <ComparePage slug="awesome-screenshot" />
+    </>
   );
 }

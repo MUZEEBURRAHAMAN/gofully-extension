@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { IconName } from "@/ui/ds/icons";
 import { DuoGlyph } from "@/components/site/icon";
+import { PageHeader } from "@/components/site/content";
 import { AddToChrome } from "@/components/site/chrome-button";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooterIndustry } from "@/components/site-footer-industry";
@@ -44,24 +45,14 @@ export default function NotFoundPage() {
       <SiteNav />
 
       <main id="main" className="gf-404">
-        <div className="gf-404-art" aria-hidden="true">
-          <span>4</span>
-          <span className="gf-404-frame"><span>0</span></span>
-          <span>4</span>
-        </div>
-        <div className="gf-head-in">
-          <span className="gf-badge gf-badge--neutral">Page not found</span>
-          <h1>This page couldn&apos;t be captured.</h1>
-          <p className="gf-lede">
-            The page you&apos;re looking for doesn&apos;t exist, was moved, or the link may be broken.
-          </p>
+        <PageHeader title="This page couldn't be captured." lede="The page you're looking for doesn't exist, was moved, or the link may be broken." meta={["Error 404"]}>
           <div className="gf-btn-row gf-btn-row--center">
             <Link href="/" className="gf-btn-p">
               <span className="gf-arrow" aria-hidden="true">←</span> Back to home
             </Link>
             <AddToChrome from="404" />
           </div>
-        </div>
+        </PageHeader>
 
         <section className="gf-404-links" aria-labelledby="popular-title">
           <h2 id="popular-title" className="gf-404-label">Popular pages</h2>
