@@ -1,6 +1,5 @@
-import { ProductShot } from "@/components/site/product-shot";
 import Link from "next/link";
-import { coverFor } from "@/components/site/guide-covers";
+import { GuideCover } from "@/components/site/guide-cover";
 
 export interface GuideMeta {
   slug: string;
@@ -585,7 +584,7 @@ export function RelatedGuides({ currentSlug }: { currentSlug: string }) {
           {related.map((guide) => (
             <Link key={guide.slug} href={`/guides/${guide.slug}`} className="gf-card-link">
               <div className="gf-card-cover">
-                <ProductShot src={coverFor(guide.slug)} alt="" />
+                <GuideCover slug={guide.slug} />
               </div>
               <div className="gf-card-top">
                 <span className="gf-badge gf-badge--neutral gf-badge--sm">{guide.tag}</span>

@@ -1,9 +1,8 @@
 "use client";
-import { ProductShot } from "@/components/site/product-shot";
 
 import Link from "next/link";
 import { useState } from "react";
-import { coverFor } from "./guide-covers";
+import { GuideCover } from "./guide-cover";
 
 export type GuideCard = { slug: string; title: string; subtitle: string; tag: string; readTime: string; comingSoon?: boolean };
 
@@ -37,7 +36,7 @@ export function GuideBrowser({ guides }: { guides: GuideCard[] }) {
         {shown.map((g, i) => (
           <Link key={g.slug} href={`/guides/${g.slug}`} className="gf-card-link">
             <div className="gf-card-cover">
-              <ProductShot src={coverFor(g.slug)} alt="" />
+              <GuideCover slug={g.slug} />
             </div>
             <div className="gf-card-top">
               <span className="gf-badge gf-badge--neutral gf-badge--sm">{g.tag}</span>

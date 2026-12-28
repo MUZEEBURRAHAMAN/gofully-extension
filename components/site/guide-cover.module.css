@@ -1,0 +1,8 @@
+/* A screen rising out of the scenery. SHAPE in guide-cover.tsx mirrors these insets. */
+.cover { position: absolute; inset: 0; overflow: hidden; }
+.cover > .scene { object-fit: cover; object-position: center 60%; }
+.win { position: absolute; top: 10%; bottom: 0; left: 7%; right: 7%; overflow: hidden; border-radius: 10px 10px 0 0; background: #FFFFFF; box-shadow: 0 0 0 1px rgb(13 34 56 / .10), 0 10px 30px rgb(13 34 56 / .28); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.narrow { left: 23%; right: 23%; }
+.win img { position: absolute; max-width: none; height: auto; }
+:global(.gf-card-link):hover .win { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .win { transition: none; } :global(.gf-card-link):hover .win { transform: none; } }

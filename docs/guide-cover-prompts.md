@@ -1,6 +1,6 @@
 # Guide cover image prompts
 
-The guides index currently uses real screenshots from the extension (`public/landing/*.webp`, mapped in `components/site/guide-browser.tsx`). If you want custom artwork instead, generate one image per guide with the prompts below (add two more rows for the keyboard-shortcuts and highlighter guides), export at 1600 x 1000 px (16:10), save as WebP in `public/guides/<slug>.webp`, and change the `COVERS` map to point at them.
+The guide cards use details of real extension screens on the site scenery (`components/site/guide-covers.ts`). If you want custom artwork instead, generate one image per guide with the prompts below (add two more rows for the keyboard-shortcuts and highlighter guides), export at 1600 x 1000 px (16:10), save as WebP in `public/guides/<slug>.webp`, and change the `COVERS` map to point at them.
 
 ## Shared style (paste before every prompt)
 
