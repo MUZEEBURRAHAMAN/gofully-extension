@@ -57,8 +57,8 @@ export function DemoPlayer() {
   }, [playing, step, active, manual]);
 
   const pick = useCallback((i: number) => { setActive(i); setStep(0); setManual(true); }, []);
-  // With reduced motion, show the finished frame; people step through with the segments.
-  const shown = reduced && step === 0 ? 3 : step;
+  // With reduced motion, show the finished frame until someone picks a feature or a step; people step through with the segments.
+  const shown = reduced && !manual ? 3 : step;
 
   return (
     <div

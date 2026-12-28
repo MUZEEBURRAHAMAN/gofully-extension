@@ -1,7 +1,7 @@
 import Image from "next/image";
 import {
   ArticlePage, BeautifyMock, BillingPage, Browser, CaptureStack, ClicksPanel, Countdown, DrawLayer, ElementPick, ExportDialog,
-  FullPageProgress, MeasurePage, OcrLayer, PopupImage, PopupVideo, RecorderWindow, RedactBar, RegionSelect, StudioMock,
+  FullPageProgress, MeasurePage, OcrLayer, PopupImage, PopupVideo, RecorderWindow, RedactBar, RedactEditor, RegionSelect, StudioMock,
 } from "@/components/landing/mocks";
 import p from "./product-shot.module.css";
 
@@ -31,12 +31,17 @@ function scene(name: string): React.ReactNode | null {
   const family = stem.replace(/-\d+$/, "");
   /* First steps of the live demo: the popup open over the page. */
   if (["full-page-1", "full-page-2", "region-1", "element-1", "text-1", "draw-1"].includes(stem)) return article(<div className={p.popRight}><PopupImage /></div>);
-  if (["redact-page-1", "delay-1"].includes(stem)) return billing(false, <div className={p.popRight}><PopupImage /></div>);
+  if (stem === "redact-page-1") return billing(false, <div className={p.popRight}><PopupImage /></div>);
+  if (stem === "measure-1") return <><Browser host="pricing.example" path="/plans" className={p.win}><MeasurePage bare /></Browser><div className={p.popRight}><PopupImage /></div></>;
+  if (stem === "delay-1") return billing(false, <div className={p.popRight}><PopupImage delay="3 s" /></div>);
+  if (stem === "delay-4") return billing(false, <div className={p.bottomRight}><CaptureStack /></div>);
   /* Last steps: the capture is done. */
   if (["full-page-4", "region-4", "element-4", "beautify-1"].includes(stem)) return article(<div className={p.bottomRight}><CaptureStack /></div>);
   if (stem === "text-2") return <Browser host="northwind.example" path="/night-skies" className={p.win}><ArticlePage /><RegionSelect /></Browser>;
-  if (stem === "redact-1") return billing(false);
-  if (stem === "redact-2") return billing(false, <div className={p.bottomCenter}><RedactBar /></div>);
+  if (family === "redact") {
+    const n = Number(stem.slice(-1));
+    return <div className={`${p.win} ${p.fill}`}><RedactEditor done={n > 2} note={n === 2 ? "Scanning this screenshot on your device…" : n > 2 ? "Redacted 4 items. Check each box." : undefined} /></div>;
+  }
   if (stem === "record-1") return billing(false, <div className={p.popRight}><PopupVideo /></div>);
   if (stem === "record-2") return article(<div className={p.center}><div className={p.dim} /><RecorderWindow /></div>);
   if (stem === "record-4") return <><div className={`${p.win} ${p.fill}`}><StudioMock fill /></div><div className={p.center}><div className={p.dim} /><ExportDialog /></div></>;
@@ -47,7 +52,7 @@ function scene(name: string): React.ReactNode | null {
     case "region": return <Browser host="northwind.example" path="/night-skies" className={p.win}><ArticlePage /><RegionSelect /></Browser>;
     case "element": return <Browser host="northwind.example" path="/night-skies" className={p.win}><ArticlePage /><ElementPick /></Browser>;
     case "delay": return <Browser host="app.okafor.studio" path="/billing" className={p.win}><BillingPage covered={false} /><Countdown /></Browser>;
-    case "redact-page": case "redact": return billing(true, <div className={p.bottomCenter}><RedactBar /></div>);
+    case "redact-page": return billing(true, <div className={p.bottomCenter}><RedactBar /></div>);
     case "draw": return <Browser host="northwind.example" path="/night-skies" className={p.win}><ArticlePage /><DrawLayer /></Browser>;
     case "measure": return <Browser host="pricing.example" path="/plans" className={p.win}><MeasurePage /></Browser>;
     case "text": return <><Browser host="northwind.example" path="/night-skies" className={p.win}><ArticlePage /><OcrLayer /></Browser></>;

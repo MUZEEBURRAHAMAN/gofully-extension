@@ -204,7 +204,7 @@ export default function RedactScreenshotGuidePage() {
               <h2>
                 Auto-redact finds the sensitive text for you
               </h2>
-              <p className="gf-p">Open the Blur menu in the editor and choose Auto-redact sensitive info. GoFully reads the screenshot on your device and covers what it finds.</p>
+              <p className="gf-p">Open the Blur menu in the editor and choose Auto-redact private details. GoFully reads the screenshot on your device and covers what it finds.</p>
               <div className="space-y-3 pt-2">
                 <div className="gf-tcard">
                   <h3 className="gf-h3">What it covers</h3>

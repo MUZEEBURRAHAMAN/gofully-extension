@@ -37,7 +37,7 @@ function PopFoot({ right }: { right?: React.ReactNode }) {
   return (
     <div className={m.popFoot}>
       <span><i className={m.dot} />Runs on your device</span>
-      {right ?? <span className={m.ver}>v1.3.0</span>}
+      {right ?? <span className={m.ver}>v1.3.1</span>}
     </div>
   );
 }
@@ -49,9 +49,11 @@ const MODES: Mode[] = [
   { icon: "element", title: "Element", sub: "Click any part" },
   { icon: "draw", title: "Draw on page", sub: "Mark up the live site", keys: ["⌘", "⇧", "H"] },
   { icon: "text-ocr", title: "Capture text", sub: "Copy words from pixels" },
+  { icon: "auto-redact", title: "Redact page", sub: "Hide private text" },
+  { icon: "ruler", title: "Measure", sub: "Sizes, gaps and colors" },
 ];
 
-export function PopupImage({ className = "" }: { className?: string }) {
+export function PopupImage({ className = "", delay = "Off" }: { className?: string; delay?: string }) {
   return (
     <div className={`${m.popup} ${className}`}>
       <PopupHead />
@@ -62,7 +64,7 @@ export function PopupImage({ className = "" }: { className?: string }) {
           <span className={m.modeText}><b>Full page</b><small>Top to bottom, one image</small></span>
           <Keys keys={["⌘", "⇧", "F"]} />
         </div>
-        <p className={m.popLabel}>More ways to capture</p>
+        <div className={m.moreRow}><p className={m.popLabel}>More ways to capture</p><span><Icon name="timer" size={13} />Delay<span className={m.select}>{delay}<Icon name="chevron-down" size={13} /></span></span></div>
         <div className={m.modeGrid}>
           {MODES.map((x) => (
             <div key={x.title} className={m.mode}>
@@ -135,7 +137,7 @@ export function ArticlePage() {
 }
 
 /** A billing page: the details on it, covered (redact) or plain. */
-export function BillingPage({ covered = true }: { covered?: boolean }) {
+export function BillingPage({ covered = true, boxed = false }: { covered?: boolean; boxed?: boolean }) {
   const rows: Array<[string, string]> = [["Email", "maya.okafor@example.com"], ["Phone", "+1 415 555 0134"], ["Card", "4242 4242 4242 4242"], ["API key", "sk_live_51Hc9…Qe2"]];
   return (
     <div className={m.billing}>
@@ -144,7 +146,7 @@ export function BillingPage({ covered = true }: { covered?: boolean }) {
         <div className={m.billCard}>
           <p className={m.cardH}>Account</p>
           {rows.map(([k, v]) => (
-            <span key={k} className={m.kv}><span>{k}</span><b className={covered ? m.blurred : ""}>{v}</b></span>
+            <span key={k} className={m.kv}><span>{k}</span><b className={boxed ? m.boxed : covered ? m.blurred : ""}>{v}</b></span>
           ))}
         </div>
         <div className={m.billCard}>
@@ -173,8 +175,9 @@ export function RedactBadge() {
 }
 
 /** Two cards on a live page, with Measure's size, gap and color read-outs. */
-export function MeasurePage() {
-  const card = (name: string, price: string, on = false) => (
+/** `bare` is the page before Measure is on. */
+export function MeasurePage({ bare = false }: { bare?: boolean }) {
+  const card = (name: string, price: string, pick = false, on = pick && !bare) => (
     <div className={`${m.mCard} ${on ? m.mCardOn : ""}`}>
       {on && <span className={m.mPad} />}
       <span className={`${m.mThumb} ${on ? m.mThumbOn : ""}`} />
@@ -187,12 +190,12 @@ export function MeasurePage() {
       <p className={m.mHead}>Pick a plan</p>
       <div className={m.measure}>
         {card("Starter", "$0")}
-        <div className={m.mGap}><i /><span>24</span><i /></div>
+        <div className={m.mGap} style={bare ? { visibility: "hidden" } : undefined}><i /><span>24</span><i /></div>
         {card("Team", "$12", true)}
         <div className={m.mGap} style={{ visibility: "hidden" }}><i /><span>24</span><i /></div>
         {card("Business", "$29")}
       </div>
-      <div className={m.swatch}><i /><span><b>#014073</b><small>Padding 24 · Radius 16</small></span></div>
+      {!bare && <div className={m.swatch}><i /><span><b>#014073</b><small>Padding 24 · Radius 16</small></span></div>}
     </div>
   );
 }
@@ -346,7 +349,7 @@ export function RedactBar() {
     <div className={m.rbar}>
       <span className={`${m.modeIco} ${m.icoGreen}`}><Icon name="auto-redact" size={16} /></span>
       <span className={m.modeText}><b>Redact page</b><small>4 hidden · click anything to hide it</small></span>
-      <span className={m.ghost}>Undo</span><span className={m.export}>Done</span>
+      <span className={m.ghost}>Visible</span><span className={m.ghost}>Full page</span><span className={m.ghost}>Show all</span><span className={m.export}>Done</span>
     </div>
   );
 }
@@ -357,7 +360,7 @@ export function OcrLayer() {
     <>
       <div className={m.ocrBox} />
       <div className={`${m.popup} ${m.ocrPanel}`}>
-        <div className={m.popHead}><b className={m.dlgTitle}>Text from image</b><span className={m.export}>Copy</span></div>
+        <div className={m.popHead}><b className={m.dlgTitle}>Text captured</b><span className={m.export}>Copy text</span></div>
         <p className={m.ocrText}>Chasing the northern lights from the ring road. The best nights come after a clear, cold day, well away from town lights.</p>
         <div className={m.popFoot}><span><i className={m.dot} />Read on your device</span><span className={m.ver}>English</span></div>
       </div>
@@ -406,7 +409,21 @@ export function RegionSelect() {
     <>
       <div className={m.shade} />
       <div className={m.regionBox}><span className={m.pickTag}>640 × 300</span><i /><i /><i /><i /></div>
-      <div className={m.hint}>Drag to select · Esc to cancel</div>
+      <div className={m.hint}>Drag to select an area · Enter to capture · Esc to cancel</div>
     </>
+  );
+}
+
+/** The editor with a capture open, before and after Auto-redact. */
+export function RedactEditor({ done, note }: { done: boolean; note?: string }) {
+  return (
+    <div className={m.redit}>
+      <div className={m.reditBar}>
+        <span className={m.brand}><Image src="/brand/gofully-symbol.png" alt="" width={22} height={22} />Editor</span>
+        <span className={m.ghost}><Icon name="auto-redact" size={15} />Auto-redact private details</span>
+      </div>
+      <div className={m.reditPage}><BillingPage covered={false} boxed={done} /></div>
+      {note && <span className={m.reditNote}>{note}</span>}
+    </div>
   );
 }

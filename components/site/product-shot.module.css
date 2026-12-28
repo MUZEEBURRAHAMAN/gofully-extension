@@ -11,7 +11,7 @@
 .fill > * { flex: 1; min-height: 0; }
 .winLeft { left: 36px; top: 36px; right: 300px; bottom: 36px; display: flex; flex-direction: column; }
 .winLeft > * { flex: 1; min-height: 0; }
-.popRight { right: 56px; top: 64px; }
+.popRight { right: 56px; top: 56px; zoom: .84; }
 .topRight { right: 64px; top: 104px; }
 .bottomRight { right: 64px; bottom: 64px; }
 .bottomCenter { left: 50%; bottom: 60px; transform: translateX(-50%); }

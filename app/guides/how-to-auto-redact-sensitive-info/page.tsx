@@ -76,7 +76,7 @@ export default function AutoRedactSensitiveInfoGuidePage() {
                 New in GoFully v1.1.3
               </h2>
               <p>
-                Open the <strong>Blur</strong> menu in the editor and choose <strong>Auto-redact sensitive info</strong>. Reading happens on your device with a bundled OCR engine. Nothing is uploaded. See the{" "}
+                Open the <strong>Blur</strong> menu in the editor and choose <strong>Auto-redact private details</strong>. Reading happens on your device with a bundled OCR engine. Nothing is uploaded. See the{" "}
                 <Link href="/roadmap" className="underline font-semibold">
                   roadmap
                 </Link>{" "}for the full v1.1.3 list.
@@ -121,7 +121,7 @@ export default function AutoRedactSensitiveInfoGuidePage() {
                 </div>
                 <div className="gf-step">
                   <h3 className="gf-h3">Run Auto-redact</h3>
-                  <p className="gf-small">Open the Blur menu and choose Auto-redact sensitive info. GoFully shows how many items it covered.</p>
+                  <p className="gf-small">Open the Blur menu and choose Auto-redact private details. GoFully shows how many items it covered.</p>
                 </div>
                 <div className="gf-step">
                   <h3 className="gf-h3">Check every box</h3>
