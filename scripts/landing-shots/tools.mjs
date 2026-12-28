@@ -171,6 +171,7 @@ await step("studio", async () => {
   const look = async (n) => { await st.mouse.move(5, 300); await st.evaluate(() => document.activeElement?.blur()); await sleep(700); await save(n, await st.screenshot(), 2400); };
   for (let i = 0; i < 12; i++) await st.keyboard.press("ArrowRight");
   await look("studio-zoom");
+  await st.click("#exportBtn"); await st.mouse.move(5, 300); await sleep(1500); await save("studio-export", await st.screenshot(), 2400); await st.keyboard.press("Escape"); await sleep(400);
   await st.keyboard.press("t"); await st.locator("#ovText").fill("Our best week so far"); await st.click('#ovStyleSeg button[data-v="dark"]'); await st.locator("#ovText").blur();
   await st.locator("#preview").hover(); for (let i = 0; i < 4; i++) await st.keyboard.press("ArrowRight"); await st.keyboard.press("Escape");
   await look("studio-title");

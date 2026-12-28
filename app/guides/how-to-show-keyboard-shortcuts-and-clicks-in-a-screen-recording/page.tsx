@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Record a browser tab with GoFully. It notes your clicks, the pointer path and keyboard shortcuts in that tab. In the Video Studio, turn on click ripples, a cursor highlight and shortcut captions such as ⌘K. Typed characters are never recorded, and nothing is noted in password fields.",
-  image: { src: "/landing/record-5.webp", alt: "The Video Studio zoomed in on a click, with the Clicks and keys controls" },
   steps: [
     { title: "Record a browser tab", body: "In GoFully's Video tab choose Record screen, and share a tab in Chrome's window. Click and shortcut tracking works for tab recordings." },
     { title: "Use the app as normal", body: "Click, press shortcuts like Cmd+K or Ctrl+S, and use keys such as Enter or Esc. GoFully notes them for the editor." },

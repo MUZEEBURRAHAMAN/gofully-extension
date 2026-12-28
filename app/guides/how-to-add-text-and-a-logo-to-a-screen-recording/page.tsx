@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Open your recording in GoFully's Video Studio. Text, images and logos each get their own lane on the timeline. Add a text callout, place it, and stretch it across the seconds it should show. Add your logo as an image the same way. Then export an MP4 with no watermark.",
-  image: { src: "/landing/record-3.webp", alt: "The Video Studio with a zoom, a text callout and the timeline lanes" },
   steps: [
     { title: "Open the recording", body: "Stop a recording and it opens in the Video Studio." },
     { title: "Add a text callout", body: "Add text and type it. Use it for a title at the start, or to label a button or a step." },

@@ -1,4 +1,6 @@
-import { ProductShot } from "@/components/site/product-shot";
+import Image from "next/image";
+import { ScreenFigure } from "@/components/site/screen-figure";
+import type { Cover } from "@/components/site/guide-covers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
@@ -25,8 +27,8 @@ export const metadata: Metadata = {
 };
 
 type Status = "latest" | "next" | "upcoming" | "later" | "shipped" | "origin";
-type Group = { title?: string; items: React.ReactNode[]; shots?: { src: string; alt: string; w: number; h: number; fit?: "cover" | "contain" }[] };
-type Shot = { src: string; alt: string; w: number; h: number };
+type Shot = { screen: Cover[0]; tone: Cover[4] };
+type Group = { title?: string; items: React.ReactNode[]; shots?: Shot[] };
 /** A headline change: a heading, a short paragraph and a picture of it (the changelog pattern). */
 type Highlight = { title: string; body: string; shot?: Shot };
 type Release = { id: string; tag: string; status: Status; date?: string; title: string; summary: string; highlights?: Highlight[]; groups: Group[]; note?: React.ReactNode };
@@ -96,10 +98,10 @@ const RELEASES: Release[] = [
     title: "Screen recording and the Video Studio",
     summary: "Record your screen, your camera or both, then edit the recording into a polished video and export an MP4, all on your device. No account, no watermark, no length limit and no new permissions.",
     highlights: [
-      { title: "Record", body: "Record a tab, a window or your whole screen, with your camera and microphone. Noise suppression and echo cancellation clean up your voice, and the recorder opens as a small window that turns into Pause and Stop.", shot: { src: "/landing/record-2.webp", alt: "The New recording window centred over a web page", w: 2560, h: 1680 } },
-      { title: "The Video Studio", body: "Trim, split and speed up clips, zoom in, add text, images and blur boxes, place your camera and pick a background. Sound has its own lane, and eye switches turn sound or picture off.", shot: { src: "/landing/record-3.webp", alt: "The Video Studio with a zoom, a text callout and the timeline lanes", w: 2560, h: 1680 } },
-      { title: "Auto zoom and clicks", body: "Record a tab and GoFully notes your clicks and shortcuts there. Auto zoom adds zooms that follow your cursor, with click ripples and shortcut captions. Typed characters are never recorded.", shot: { src: "/landing/record-5.webp", alt: "A zoom on a click next to the Clicks and keys controls", w: 2560, h: 1680 } },
-      { title: "Export", body: "Name the file, pick MP4 or WebM, the resolution and frame rate, and see a preview and the size first. Export usually takes a fraction of the recording's length.", shot: { src: "/landing/record-4.webp", alt: "The Export dialog with a preview, the file name and settings", w: 2560, h: 1680 } },
+      { title: "Record", body: "Record a tab, a window or your whole screen, with your camera and microphone. Noise suppression and echo cancellation clean up your voice, and the recorder opens as a small window that turns into Pause and Stop.", shot: { screen: "recorder", tone: "violet" } },
+      { title: "The Video Studio", body: "Trim, split and speed up clips, zoom in, add text, images and blur boxes, place your camera and pick a background. Sound has its own lane, and eye switches turn sound or picture off.", shot: { screen: "studioTitle", tone: "violet" } },
+      { title: "Auto zoom and clicks", body: "Record a tab and GoFully notes your clicks and shortcuts there. Auto zoom adds zooms that follow your cursor, with click ripples and shortcut captions. Typed characters are never recorded.", shot: { screen: "studioBackdrop", tone: "violet" } },
+      { title: "Export", body: "Name the file, pick MP4 or WebM, the resolution and frame rate, and see a preview and the size first. Export usually takes a fraction of the recording's length.", shot: { screen: "studioExport", tone: "violet" } },
     ],
     groups: [
       {
@@ -143,14 +145,14 @@ const RELEASES: Release[] = [
     title: "Redact, measure and draw on the live page, and a full redesign",
     summary: "New tools that work on the live page, a new after-capture stack, a stronger editor and a new look, with no new permissions.",
     highlights: [
-      { title: "Redact page", body: "Hide emails, card numbers, phone numbers, ID numbers and API keys on the live page before you capture. Click anything else to hide it too, and Done puts the page back.", shot: { src: "/landing/redact-page-3.webp", alt: "Emails, a card number and an API key covered on a live billing page", w: 2560, h: 1680 } },
-      { title: "Measure", body: "Hover any element to see what it is, its size, padding, margin and text style. Click one to see the gap to another, drag for a free ruler, and pick any colour on screen.", shot: { src: "/landing/measure-3.webp", alt: "Two cards measured with the 20 px gap between them", w: 2560, h: 1680 } },
-      { title: "Delayed capture", body: "Wait 3, 5 or 10 seconds before a full-page or visible capture, so you can open a menu or hover a tooltip first. The countdown never shows up in the image.", shot: { src: "/landing/delay-3.webp", alt: "A countdown on the page while the Export menu is open", w: 2560, h: 1680 } },
-      { title: "Capture Element", body: "Hover any card, table or section, use the arrow keys to pick its parent or child, and click to capture just that part.", shot: { src: "/landing/element-4.webp", alt: "A payment card captured as an element, copied to the clipboard", w: 2560, h: 1680 } },
-      { title: "Draw on page", body: "Pen, highlighter, arrows, shapes, text and sticky notes right on a website, then capture it with your marks in place. Marks are saved for each page on your device.", shot: { src: "/landing/draw-4.webp", alt: "Arrows and a note drawn on a live article, captured with the marks", w: 2560, h: 1680 } },
-      { title: "The capture stack", body: "Recent captures stay in a small stack on the page. Copy, save, edit or pin any of them, or drag one straight onto your desktop.", shot: { src: "/landing/stack-1.webp", alt: "The capture stack on the page with actions for each capture", w: 2560, h: 1680 } },
-      { title: "Beautify", body: "Put a capture on a gradient, your own image or a generated wallpaper, add a border, a watermark or a 3D mockup, and save it all as a preset you can share.", shot: { src: "/landing/beautify-4.webp", alt: "A capture on a blue gradient, saved as the preset Launch post", w: 2560, h: 1680 } },
-      { title: "A full redesign", body: "Every surface rebuilt on one design system: Navy and Sky, Inter with Instrument Serif, squircle corners and one icon set across the popup, the editor, settings and the website.", shot: { src: "/roadmap/popup-before-after.webp", alt: "The popup before, in 1.1.2, and after, in 1.1.3", w: 1361, h: 1130 } },
+      { title: "Redact page", body: "Hide emails, card numbers, phone numbers, ID numbers and API keys on the live page before you capture. Click anything else to hide it too, and Done puts the page back.", shot: { screen: "redact", tone: "green" } },
+      { title: "Measure", body: "Hover any element to see what it is, its size, padding, margin and text style. Click one to see the gap to another, drag for a free ruler, and pick any colour on screen.", shot: { screen: "measure", tone: "amber" } },
+      { title: "Delayed capture", body: "Wait 3, 5 or 10 seconds before a full-page or visible capture, so you can open a menu or hover a tooltip first. The countdown never shows up in the image.", shot: { screen: "delay", tone: "blue" } },
+      { title: "Capture Element", body: "Hover any card, table or section, use the arrow keys to pick its parent or child, and click to capture just that part.", shot: { screen: "element", tone: "blue" } },
+      { title: "Draw on page", body: "Pen, highlighter, arrows, shapes, text and sticky notes right on a website, then capture it with your marks in place. Marks are saved for each page on your device.", shot: { screen: "drawNasa", tone: "amber" } },
+      { title: "The capture stack", body: "Recent captures stay in a small stack on the page. Copy, save, edit or pin any of them, or drag one straight onto your desktop.", shot: { screen: "pin", tone: "blue" } },
+      { title: "Beautify", body: "Put a capture on a gradient, your own image or a generated wallpaper, add a border, a watermark or a 3D mockup, and save it all as a preset you can share.", shot: { screen: "beautify", tone: "amber" } },
+      { title: "A full redesign", body: "Every surface rebuilt on one design system: Navy and Sky, Inter with Instrument Serif, squircle corners and one icon set across the popup, the editor, settings and the website.", shot: { screen: "popup", tone: "blue" } },
     ],
     groups: [
       {
@@ -333,12 +335,12 @@ const RELEASES: Release[] = [
           "Full page, region, or scrolling-feed capture modes.",
           "Automatically manages sticky nav bars and pre-triggers lazy-loaded media; stitches long pages with zero overlap.",
         ],
-        shots: [{ src: "/features/feature-1.webp", alt: "Full-page capture of a long webpage", w: 1536, h: 1024 }],
+        shots: [{ screen: "page", tone: "blue" }],
       },
       {
         title: "Read what’s on screen",
         items: ["A local WebAssembly model reads text and code out of any image and copies it straight to the clipboard."],
-        shots: [{ src: "/features/feature-2.webp", alt: "On-device OCR text extraction result", w: 1536, h: 1024 }],
+        shots: [{ screen: "textNasa", tone: "amber" }],
       },
       {
         title: "Mark it up, keep it private",
@@ -347,8 +349,8 @@ const RELEASES: Release[] = [
           "Export to clipboard, PNG, or a paginated PDF, straight from the result bar.",
         ],
         shots: [
-          { src: "/features/feature-3.webp", alt: "Annotated screenshot with arrows and callouts", w: 1536, h: 1024 },
-          { src: "/features/feature-4.webp", alt: "Export result card with copy, PNG, and PDF options", w: 923, h: 686, fit: "contain" },
+          { screen: "markup", tone: "amber" },
+          { screen: "pin", tone: "blue" },
         ],
       },
     ],
@@ -385,7 +387,9 @@ function ReleaseEntry({ r }: { r: Release }) {
             <p>{h.body}</p>
             {h.shot && (
               <figure className="gf-cl-shot">
-                <ProductShot src={h.shot.src} alt={h.shot.alt} />
+                {h.title === "A full redesign"
+                  ? <Image src="/roadmap/popup-before-after.webp" alt="The popup before, in 1.1.2, and after, in 1.1.3" width={1361} height={1130} sizes="(max-width: 800px) 100vw, 760px" style={{ width: "100%", height: "auto" }} />
+                  : <ScreenFigure screen={h.shot.screen} tone={h.shot.tone} />}
               </figure>
             )}
           </section>
@@ -404,8 +408,8 @@ function ReleaseEntry({ r }: { r: Release }) {
                 {g.shots && (
                   <div className={`gf-cl-shots gf-cl-shots--${g.shots.length}`}>
                     {g.shots.map((sh) => (
-                      <figure key={sh.src} className="gf-cl-shot">
-                        <ProductShot src={sh.src} alt={sh.alt} />
+                      <figure key={sh.screen} className="gf-cl-shot">
+                        <ScreenFigure screen={sh.screen} tone={sh.tone} />
                       </figure>
                     ))}
                   </div>

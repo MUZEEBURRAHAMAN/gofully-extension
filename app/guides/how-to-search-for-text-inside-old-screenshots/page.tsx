@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "GoFully keeps a history of your last 50 captures. Click the History icon in the popup and type in the search box. It searches the text inside each screenshot, read on your device with built-in OCR. A click opens the page it came from, or the capture itself if Keep recent captures is on.",
-  image: { src: "/landing/region-1.webp", alt: "The GoFully popup in Chrome, with a Full page capture button and more ways to capture below it" },
   steps: [
     { title: "Capture as usual", body: "Take screenshots with GoFully. Each capture is added to your history." },
     { title: "Open History", body: "Click the GoFully icon, then the History icon in the popup." },

@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "In GoFully's recording window, choose a countdown before you press Start recording. While you record, slim controls at the bottom of the screen give you Pause, Restart, Discard and Stop and edit. A floating control window keeps Pause and Stop in reach when you work in other tabs.",
-  image: { src: "/landing/record-2.webp", alt: "The GoFully New recording window with Screen, Screen + camera or Camera, a microphone picker, mic cleanup, a sound switch and a countdown" },
   steps: [
     { title: "Open the Video tab", body: "Choose Record screen, Screen + camera or Camera only." },
     { title: "Pick a countdown", body: "The default is 3 seconds. Use it to get your hands off the mouse and your window ready." },

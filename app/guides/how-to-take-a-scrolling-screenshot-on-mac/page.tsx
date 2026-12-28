@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "macOS has no built-in scrolling screenshot, so Command+Shift+3, 4 and 5 only capture what is on screen. In Chrome, install GoFully, open the page and press Command+Shift+F. It scrolls the page for you, stitches every screen into one image, and saves a PNG, JPG, WebP or PDF. It is free.",
-  image: { src: "/landing/element-1.webp", alt: "The GoFully popup in Chrome with Full page at the top, then Visible area, Selected area, Scrolling area, Element, Draw on page and Capture text" },
   steps: [
     { title: "Add GoFully to Chrome", body: "Install it from the Chrome Web Store. There is no account to make, and it works as soon as it is installed." },
     { title: "Open the page you want", body: "Any page you can scroll, as long as it is. If a cookie banner or a pop-up is in the way, GoFully can dismiss it during the capture." },

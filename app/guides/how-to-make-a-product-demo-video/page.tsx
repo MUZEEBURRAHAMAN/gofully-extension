@@ -1,4 +1,4 @@
-import { ProductShot } from "@/components/site/product-shot";
+import { GuideShot } from "@/components/site/screen-figure";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
@@ -24,7 +24,7 @@ const articleJsonLd = {
   "@id": `${URL}#article`,
   url: URL,
   headline: "How to Make a Product Demo Video with Auto Zoom",
-  image: ["https://gofully.app/landing/record-5.webp", "https://gofully.app/og-image.png"],
+  image: ["https://gofully.app/landing/tools/studio-zoom.webp", "https://gofully.app/og-image.png"],
   description: "Turn a tab recording into a product demo: Auto zoom on clicks, click ripples, shortcut captions, text, blur and your camera, exported as an MP4.",
   isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-12-01",
@@ -58,7 +58,7 @@ export default function ProductDemoVideoGuidePage() {
             </div>
 
             <figure style={{ margin: 0 }}>
-              <ProductShot src="/landing/record-5.webp" alt="The GoFully Video Studio zoomed in on a click, with the Clicks and keys controls: click ripples, cursor highlight, shortcut captions and Auto zoom" />
+              <GuideShot slug="how-to-make-a-product-demo-video" />
             </figure>
 
             <section className="space-y-4">

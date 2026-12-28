@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Open GoFully, switch to Video, choose Record screen, keep Tab and system audio on and pick your microphone if you want your voice. Press Start recording, choose the tab in Chrome's share window and tick Also share tab audio. Stop and edit, then export an MP4.",
-  image: { src: "/landing/record-2.webp", alt: "The GoFully New recording window with Screen, Screen + camera or Camera, a microphone picker, mic cleanup, a sound switch and a countdown" },
   steps: [
     { title: "Open the Video tab", body: "Click the GoFully icon, switch from Image to Video and choose Record screen." },
     { title: "Choose your audio", body: "Pick a microphone for your voice. Noise suppression and Echo cancellation are on by default. Leave Tab and system audio on to include the sound from the page, or turn it off for a silent tab." },

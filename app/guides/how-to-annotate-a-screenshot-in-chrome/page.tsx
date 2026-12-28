@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "5 min read",
   published: "2026-12-15",
   answer: "Capture with GoFully and click Edit, or draw on the live page first with Draw on page. In the editor, add straight or curved arrows, callout bubbles, numbered step badges, a spotlight, shapes, text and a highlighter, and blur or black out private details. Then copy or save the result. It is free and runs on your device.",
-  image: { src: "/landing/draw-1.webp", alt: "The Draw on page toolbar at the bottom of an article, with pen, highlighter, text, arrow, shapes, colors and Visible and Full page capture buttons" },
   steps: [
     { title: "Capture or open an image", body: "Take a screenshot with GoFully. The capture card has an Edit button, which opens the editor." },
     { title: "Point with arrows", body: "Click and drag to draw an arrow. Use the dropdown to switch to curved arrows." },

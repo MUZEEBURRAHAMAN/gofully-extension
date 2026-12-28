@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Open GoFully, switch to Video and choose Screen + camera. Pick your camera and microphone, press Start recording and choose what to share. GoFully records your screen and camera as two tracks. Afterwards, in the Video Studio, choose a bubble, a circle, side by side or full screen, then export an MP4.",
-  image: { src: "/landing/record-2.webp", alt: "The GoFully New recording window with Screen, Screen + camera or Camera, a microphone picker, mic cleanup, a sound switch and a countdown" },
   steps: [
     { title: "Open the Video tab", body: "Click the GoFully icon, switch from Image to Video and choose Screen + camera." },
     { title: "Set up camera and sound", body: "Pick your camera and microphone. Noise suppression and Echo cancellation are on by default. Chrome asks you to allow camera and microphone access." },

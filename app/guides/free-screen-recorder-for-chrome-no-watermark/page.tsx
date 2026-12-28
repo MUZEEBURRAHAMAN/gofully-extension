@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "GoFully is a free Chrome extension that records a tab, a window or your whole screen, with your camera and microphone. It adds no watermark, sets no time limit and needs no account. Recordings stay on your device, and you can edit and export an MP4 or WebM.",
-  image: { src: "/landing/record-2.webp", alt: "The GoFully New recording window: Screen, Screen + camera or Camera, microphone, mic cleanup, sound and countdown" },
   steps: [
     { title: "Install GoFully", body: "Add it from the Chrome Web Store. No sign-up." },
     { title: "Open the Video tab", body: "Click the GoFully icon, switch from Image to Video and choose Record screen, Screen + camera or Camera only." },

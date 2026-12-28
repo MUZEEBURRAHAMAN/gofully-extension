@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "5 min read",
   published: "2026-12-15",
   answer: "Two layers work best. While you record a tab, turn on Blur on page in GoFully to cover emails, card numbers, phone numbers and API keys on the live page. After recording, add blur or pixelate boxes in the Video Studio over anything you missed. The boxes stay over what they hide, even when the video zooms.",
-  image: { src: "/landing/record-3.webp", alt: "The Video Studio with a zoom, a text callout and the timeline lanes" },
   steps: [
     { title: "Close what you do not need", body: "Close other tabs and apps, and turn on Do Not Disturb so notifications do not appear in the video." },
     { title: "Record a browser tab", body: "In GoFully's Video tab choose Record screen and share the tab. Tab recordings give you the on-page tools." },

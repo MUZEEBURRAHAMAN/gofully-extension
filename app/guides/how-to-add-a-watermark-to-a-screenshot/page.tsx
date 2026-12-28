@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Open your screenshot in GoFully's editor and click Beautify. In the Watermark section, type your handle or site, then set its size, opacity, color and position. Export the PNG. GoFully adds no watermark of its own, so the only one on the image is the one you write.",
-  image: { src: "/landing/beautify-1.webp", alt: "A screenshot of a customer page placed on a plain background in the GoFully Beautify editor" },
   steps: [
     { title: "Open the screenshot in the editor", body: "Capture with GoFully and click Edit." },
     { title: "Click Beautify", body: "It is in the top bar of the editor." },

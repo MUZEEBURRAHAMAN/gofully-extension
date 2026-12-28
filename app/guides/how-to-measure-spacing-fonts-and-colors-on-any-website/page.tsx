@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Open GoFully, choose Measure, then hover any element to see its size, padding, margin and text style. Click one element and hover another to see the gap between them. Drag for a free ruler, press C to pick a color as hex, and press S to save the page with the measurements drawn on.",
-  image: { src: "/landing/measure-3.webp", alt: "Two cards measured on a live page, with the gap between them" },
   steps: [
     { title: "Open Measure", body: "Click the GoFully icon and pick Measure. A small toolbar appears on the page." },
     { title: "Hover to read an element", body: "Move over anything on the page. GoFully shows what it is, its size, its padding and margin, and its font, size and weight if it holds text." },

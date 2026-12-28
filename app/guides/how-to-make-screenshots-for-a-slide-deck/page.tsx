@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Capture the part that matters with Selected area or Element, hide private data first, crop to 16:9 in the editor, and use Beautify for a consistent background and frame. Save one preset and reuse it on every slide. Copy each image and paste it into your slide, or save PNGs.",
-  image: { src: "/landing/beautify-1.webp", alt: "A screenshot of a customer page placed on a plain background in the GoFully Beautify editor" },
   steps: [
     { title: "Decide what each slide must show", body: "One idea per screenshot. Crop out everything else." },
     { title: "Capture only that part", body: "Use Selected area or Element so there is no browser chrome or sidebar." },

@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Edit your recording in GoFully's Video Studio, click Export, name the file and choose MP4 or WebM. Pick 720p, 1080p or the original size, and 30 or 60 frames per second. Check the preview and size estimate, then export. The file is made on your device and saved to Downloads.",
-  image: { src: "/landing/record-4.webp", alt: "The Export dialog with a preview, the file name and settings" },
   steps: [
     { title: "Open the recording", body: "Stop a recording and it opens in the Video Studio. Earlier recordings are in My recordings." },
     { title: "Click Export", body: "The export dialog shows a preview, the file name and the settings." },

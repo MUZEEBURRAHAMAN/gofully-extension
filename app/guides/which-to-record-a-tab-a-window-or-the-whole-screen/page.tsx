@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Record a tab when your demo happens in the browser: you get that tab's sound, click ripples, shortcut captions and Auto zoom. Record a window to show one desktop app. Record the whole screen when you move between several apps. Tab recordings are the cleanest because nothing else can appear.",
-  image: { src: "/landing/record-2.webp", alt: "The GoFully New recording window with Screen, Screen + camera or Camera, a microphone picker, mic cleanup, a sound switch and a countdown" },
   steps: [
     { title: "Decide where the action happens", body: "All in one website or web app: a tab. In one desktop app: a window. Across several apps: the whole screen." },
     { title: "Open the Video tab in GoFully", body: "Choose Record screen, pick your sound and press Start recording." },

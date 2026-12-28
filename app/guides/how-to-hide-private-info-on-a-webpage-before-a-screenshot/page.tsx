@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Open GoFully and click Redact page. It covers emails, card numbers, phone numbers, ID numbers, IBANs, IP addresses and API keys in page text and form fields. Click anything else to hide it, choose Black boxes or Blur, then capture the visible area or the full page. Click Done and the page is restored.",
-  image: { src: "/landing/redact-page-1.webp", alt: "The GoFully popup on a customer page, with Redact page and Measure beside Draw on page, Capture text, Scrolling area and Element" },
   steps: [
     { title: "Open the page", body: "Go to the page with the private details." },
     { title: "Click Redact page", body: "GoFully covers common patterns: emails, card numbers, phone numbers, ID numbers, IBANs, IP addresses and API keys, in the page text and in form fields." },

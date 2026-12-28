@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Capture each screen with GoFully, then in the editor open Export and choose Add to guide, or click Guide on the capture card. Open your guide from the popup, name it and write a line under each step, then click Markdown + images. You get a ZIP with guide.md and one JPG per step.",
-  image: { src: "/landing/full-page-4.webp", alt: "A long full page capture shown as one image, 1280 by 4,056 pixels" },
   steps: [
     { title: "Capture the first screen", body: "Use any capture mode." },
     { title: "Add it to the guide", body: "In the editor, open Export and choose Add to guide, or click Guide on the capture card." },

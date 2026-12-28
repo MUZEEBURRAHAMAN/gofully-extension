@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Open the post in Chrome, then in GoFully choose Element. Hover over the post and it is outlined; click it and GoFully crops the capture exactly to that element, with no sidebars or menus. Copy the image or save it. Cover names or details first if you will share it.",
-  image: { src: "/landing/element-1.webp", alt: "The GoFully popup in Chrome with Element described as click any part, next to Full page, Visible area, Selected area, Scrolling area, Draw on page and Capture text" },
   steps: [
     { title: "Scroll to the post", body: "Open the post or the comment you want in Chrome." },
     { title: "Choose Element", body: "Click the GoFully icon and pick Element." },

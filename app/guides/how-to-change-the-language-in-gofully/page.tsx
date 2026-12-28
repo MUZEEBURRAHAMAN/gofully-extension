@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Open GoFully's Settings. Interface language changes the popup and the settings page, and OCR language sets the language used to read text in images. The interface comes in English, German, Spanish, French and Brazilian Portuguese. OCR works in English, Spanish, French, German, Portuguese and Simplified Chinese.",
-  image: { src: "/landing/redact-page-1.webp", alt: "The GoFully popup in a browser window, with a Settings icon in its header" },
   steps: [
     { title: "Open Settings", body: "Click the GoFully icon, then the settings (gear) icon." },
     { title: "Find Interface language", body: "In the language section, choose a language. It changes the popup and the settings page." },

@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Alt text for a screenshot should say what the image shows and why it is there, in one or two short sentences, such as which screen it is and the part that matters. Do not start with “screenshot of”. If the image contains important text, include that text, or give it in the page body.",
-  image: { src: "/landing/region-1.webp", alt: "The GoFully popup over a long article, with Full page at the top and Visible area, Selected area, Scrolling area, Element, Draw on page and Capture text below" },
   steps: [
     { title: "Say why the image is there", body: "Ask what the reader should learn from it. Describe that, not every pixel." },
     { title: "Name the screen and the key part", body: "For example: “The GoFully popup with Full page at the top and six more capture modes below.” It says what the image is and what matters." },

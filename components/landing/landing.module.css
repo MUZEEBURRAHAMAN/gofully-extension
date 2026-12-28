@@ -68,7 +68,7 @@
 .playerItemOn { background: var(--gf-bg-surface); border-color: var(--gf-border); box-shadow: var(--gf-shadow-sm); }
 .playerItemText { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .playerItemText strong { font-size: 15px; font-weight: 500; color: var(--gf-text-2); }
-.playerBadge { margin-left: 8px; padding: 1px 7px; border-radius: 999px;   font: 600 11px/16px var(--gf-font-sans); font-style: normal; vertical-align: 2px; background: var(--gf-error); color: var(--gf-bg-surface); }
+.playerBadge { margin-left: 8px; padding: 1px 7px; border-radius: 999px;   font: 600 12px/16px var(--gf-font-sans); font-style: normal; vertical-align: 2px; background: var(--gf-error); color: var(--gf-bg-surface); }
 .playerItemText span { display: none; font-size: 13px; color: var(--gf-text-3); line-height: 18px; }
 .playerItemOn .playerItemText strong { color: var(--gf-text); }
 .playerItemOn .playerItemText span { display: block; }
@@ -301,3 +301,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .vsTool { animation: none !important; } }
 .vsNote a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The feature list scrolls sideways on phones and tablets: fade its edge so that shows. */
+@media (max-width: 899px) { .playerList { padding-right: 48px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); } }

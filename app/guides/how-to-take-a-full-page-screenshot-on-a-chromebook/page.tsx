@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "A Chromebook's built-in screenshot tool captures only what is on screen. To capture a whole scrolling page, add GoFully from the Chrome Web Store, open the page and press Ctrl+Shift+F. It scrolls and stitches the page into one image you can copy, save as PNG, JPG, WebP or PDF, or edit.",
-  image: { src: "/landing/region-1.webp", alt: "The GoFully popup over a long article, with Full page at the top and Visible area, Selected area, Scrolling area, Element, Draw on page and Capture text below" },
   steps: [
     { title: "Add GoFully", body: "Open the Chrome Web Store on your Chromebook and add GoFully. There is no account to make." },
     { title: "Open the page", body: "Go to the page you want. It can be as long as you like." },

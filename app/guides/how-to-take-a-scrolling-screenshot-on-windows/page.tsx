@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Windows has no built-in scrolling screenshot: Print Screen and Win+Shift+S capture only what is on screen. In Chrome, add GoFully, open the page and press Ctrl+Shift+F. It scrolls the page, stitches every screen into one image, and saves a PNG, JPG, WebP or PDF. It is free and needs no account.",
-  image: { src: "/landing/region-1.webp", alt: "The GoFully popup over a long article, with Full page at the top and Visible area, Selected area, Scrolling area, Element, Draw on page and Capture text below" },
   steps: [
     { title: "Add GoFully to Chrome", body: "Install it from the Chrome Web Store. It works on Windows 10 and 11 and in Chromium browsers such as Edge and Brave." },
     { title: "Open the page", body: "Any page you can scroll. If a cookie banner or pop-up is in the way, GoFully can dismiss it during the capture." },

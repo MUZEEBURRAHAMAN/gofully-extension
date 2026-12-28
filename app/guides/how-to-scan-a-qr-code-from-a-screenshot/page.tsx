@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Capture the page or area that holds the code with GoFully. QR codes and barcodes in a capture are read on your device and listed on its card. In the editor, click Find codes to list every code in the image. Only http and https links get an Open button.",
-  image: { src: "/landing/text-3.webp", alt: "Text being read from part of a page, on the device" },
   steps: [
     { title: "Capture the code", body: "Use Selected area, Visible area or Full page in GoFully to capture the part of the page with the QR code." },
     { title: "Read the card", body: "After the capture, the codes GoFully found are listed on its card, with the text or link each one holds." },

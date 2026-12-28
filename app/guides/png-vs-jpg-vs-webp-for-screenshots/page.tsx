@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Use PNG for most screenshots: it keeps text and sharp edges crisp, with no quality loss. Use JPG when the screenshot is mostly photos and you need a small file. Use WebP when you want a smaller file than PNG and the place you share it supports WebP. Use PDF for long pages and documents.",
-  image: { src: "/landing/full-page-4.webp", alt: "A long full page capture shown as one image, 1280 by 4,056 pixels" },
   steps: [
     { title: "Is it mostly text, an interface or a diagram?", body: "Choose PNG. It is lossless, so letters, lines and flat colors stay sharp." },
     { title: "Is it mostly photographs?", body: "JPG works well and makes small files. Avoid it for screenshots full of small text, where it can leave fuzzy edges." },

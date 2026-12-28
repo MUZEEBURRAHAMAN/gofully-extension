@@ -1,0 +1,4 @@
+.scene { position: relative; display: grid; place-items: center; padding: 6%; overflow: hidden; border-radius: 16px; }
+.scene > .sky { object-fit: cover; object-position: center 60%; }
+.shot { position: relative; width: 100%; height: auto; border-radius: 10px; background: #FFFFFF; box-shadow: 0 0 0 1px rgb(13 34 56 / .10), 0 12px 34px rgb(13 34 56 / .28); }
+.narrow { width: auto; max-width: 62%; max-height: 520px; }

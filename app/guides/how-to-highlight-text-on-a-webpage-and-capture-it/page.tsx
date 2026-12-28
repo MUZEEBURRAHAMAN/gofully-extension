@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Open GoFully's Draw on page (Cmd or Ctrl+Shift+H), choose the Highlight text tool by pressing T, then select words on the page. GoFully paints a marker over them. Click Visible or Full page in the toolbar to capture the page with the highlight in place. Press Esc to finish.",
-  image: { src: "/landing/draw-1.webp", alt: "The Draw on page toolbar at the bottom of an article, with pen, highlighter, text, arrow, shapes, colors and Visible and Full page capture buttons" },
   steps: [
     { title: "Open Draw on page", body: "Click Draw on page in the GoFully popup, or press Cmd/Ctrl+Shift+H. A toolbar appears at the bottom of the page." },
     { title: "Choose Highlight text", body: "Press T, or pick the tool from the bar." },

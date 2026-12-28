@@ -43,3 +43,10 @@
   .table th, .table td { padding: 14px 12px; }
   .table thead th { font-size: 16px; }
 }
+
+.swipe { display: none; }
+@media (max-width: 720px) {
+  .scroll:has(.many) { padding-inline: 0; }
+  .table.many tr > :first-child { position: sticky; left: 0; z-index: 1; width: 128px; min-width: 128px; max-width: 128px; padding-left: 14px; background: #fff; }
+  .swipe { display: block; margin: 10px 0 0; font-size: 14px; color: var(--gf-text-2); text-align: center; }
+}

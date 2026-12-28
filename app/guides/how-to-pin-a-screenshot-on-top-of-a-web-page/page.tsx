@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Capture something with GoFully, then click Pin on the capture card, or choose Export, Pin to page in the editor. The image floats over the page as a small reference you can drag, resize and fade. You can keep five pins on a page. They stay until you close them or reload the tab.",
-  image: { src: "/landing/region-1.webp", alt: "The GoFully popup in Chrome, listing the ways to capture a page" },
   steps: [
     { title: "Capture the reference", body: "Use Selected area, Element or Visible area on the design, the spec or the earlier page." },
     { title: "Click Pin", body: "On the capture card in the corner of the page, click Pin. From the editor, choose Export, then Pin to page. You can also set Settings to pin automatically after a capture." },

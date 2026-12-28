@@ -18,10 +18,13 @@ const groupOf = (tag: string) => GROUPS[tag] ?? "Edit and share";
 export function GuideBrowser({ guides }: { guides: GuideCard[] }) {
   const tags = ["Capture", "Record", "Privacy", "Edit and share"];
   const [active, setActive] = useState<string | null>(null);
-  const shown = active ? guides.filter((g) => groupOf(g.tag) === active) : guides;
+  const [query, setQuery] = useState("");
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = guides.filter((g) => (!active || groupOf(g.tag) === active) && words.every((w) => `${g.title} ${g.subtitle} ${g.tag}`.toLowerCase().includes(w)));
 
   return (
     <div className="gf-guides">
+      <input type="search" className="gf-search" placeholder="Search the guides" aria-label="Search the guides" value={query} onChange={(e) => setQuery(e.target.value)} />
       <div className="gf-chips" role="toolbar" aria-label="Filter guides by topic">
         <button type="button" className="gf-chip" aria-pressed={active === null} onClick={() => setActive(null)}>
           All <span>{guides.length}</span>
@@ -32,6 +35,9 @@ export function GuideBrowser({ guides }: { guides: GuideCard[] }) {
           </button>
         ))}
       </div>
+      <p className={shown.length ? "sr-only" : "gf-empty"} role="status">
+        {shown.length ? `${shown.length} guides shown` : "No guide matches. Try a shorter word, or choose All."}
+      </p>
       <div className="gf-grid-3" key={active ?? "all"}>
         {shown.map((g, i) => (
           <Link key={g.slug} href={`/guides/${g.slug}`} className="gf-card-link">

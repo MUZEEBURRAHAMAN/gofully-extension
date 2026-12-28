@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "5 min read",
   published: "2026-12-15",
   answer: "A repeated header comes from a sticky bar being captured on every screen. Blank images come from lazy loading: the picture loads only as you scroll to it. A cut-off page usually means the content scrolls inside a box, not the page. GoFully handles sticky headers and lazy images, and has Scrolling area for inner boxes.",
-  image: { src: "/landing/full-page-3.webp", alt: "GoFully capturing a long article, with a card counting the screens" },
   steps: [
     { title: "Work out which problem you have", body: "Header repeated down the image: a sticky bar. White gaps where pictures should be: lazy loading. The image stops before the end, or a panel is missing: the content scrolls inside a box." },
     { title: "For a repeated header, capture with a tool that handles sticky bars", body: "GoFully shows fixed headers and bars once, at the top, instead of on every screen." },

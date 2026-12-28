@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Open History from the GoFully popup and click Clear All to delete thumbnails and the text read from them together. Delete recordings one by one in the Video Studio library. Turn off Search inside screenshots in Settings to stop new text being read. Pins are never saved and vanish when you reload the tab.",
-  image: { src: "/landing/redact-page-1.webp", alt: "The GoFully popup in a browser window, with History and Settings icons in its header" },
   steps: [
     { title: "Open History", body: "Click the GoFully icon, then the History icon in the popup." },
     { title: "Click Clear All", body: "This deletes the thumbnails and the text read from your captures together." },

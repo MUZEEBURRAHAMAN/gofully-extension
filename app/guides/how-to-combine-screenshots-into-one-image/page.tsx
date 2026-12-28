@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Open a screenshot in GoFully's editor, click Beautify and choose Collage. Add more images, then lay them out side by side or stacked. Add a background, padding and a frame, and export a single PNG. It is free and runs on your device.",
-  image: { src: "/landing/beautify-1.webp", alt: "A screenshot of a customer page placed on a plain background in the GoFully Beautify editor" },
   steps: [
     { title: "Capture your screenshots", body: "Take each capture with GoFully. For a before and after, capture the old state first." },
     { title: "Open the first in the editor", body: "Click Edit on its capture card." },

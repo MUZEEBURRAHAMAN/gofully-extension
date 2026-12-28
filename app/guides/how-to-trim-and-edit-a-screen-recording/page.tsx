@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "5 min read",
   published: "2026-12-15",
   answer: "Stop a GoFully recording and it opens in the Video Studio. Trim the start and end, split the clip where you want a cut and delete the part you do not need. Speed up slow sections from 0.5x to 4x, add text or blur, then export an MP4 or WebM. It is free, with no watermark.",
-  image: { src: "/landing/record-3.webp", alt: "The Video Studio with a zoom, a text callout and the timeline lanes" },
   steps: [
     { title: "Stop the recording", body: "Press Stop and edit, or Chrome's own Stop sharing bar. The recording opens in the Video Studio." },
     { title: "Trim the start and end", body: "Remove the seconds before you started talking and after you finished. Most recordings need only this." },

@@ -151,7 +151,7 @@ a { color: inherit; }
 
 /* ── Nav ── */
 .gf-nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--gf-bg-canvas) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s, background-color .2s; }
-.gf-nav.is-scrolled { border-bottom-color: var(--gf-border); background: color-mix(in srgb, var(--gf-bg-canvas) 92%, transparent); }
+.gf-nav.is-scrolled { border-bottom-color: var(--gf-border); background: var(--gf-bg-canvas); }
 .gf-nav-in { display: flex; align-items: center; gap: 32px; max-width: 1200px; margin: 0 auto; padding: 14px 24px; }
 .gf-nav-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; color: var(--gf-text); }
 .gf-nav-brand img { width: 32px; height: 32px; border-radius: 8px; }
@@ -258,7 +258,7 @@ a { color: inherit; }
 
 /* "New" pill on features from the latest release (components/site/new-badge.tsx) */
 /* doubled class: beats the text styles of the menus and cards it sits in */
-span.gf-new.gf-new { display: inline-flex; align-items: center; height: 18px; margin-left: 6px; padding: 0 7px; border-radius: 999px; background: var(--gf-error); color: var(--gf-bg-surface); font: 600 11px/1 var(--gf-font-sans); letter-spacing: 0.01em; vertical-align: middle; white-space: nowrap; }
+span.gf-new.gf-new { display: inline-flex; align-items: center; height: 18px; margin-left: 6px; padding: 0 7px; border-radius: 999px; background: var(--gf-error); color: var(--gf-bg-surface); font: 600 12px/1 var(--gf-font-sans); letter-spacing: 0.01em; vertical-align: middle; white-space: nowrap; }
 span.gf-new.gf-new.gf-new--above { display: flex; width: max-content; margin: 0 0 10px; }
 
 /* Keyboard: jump past the header, and keep focused or linked content out from under it */
@@ -289,3 +289,8 @@ html { scroll-padding-top: 84px; }
 .gf-foot-badges a:has(.gf-foot-textbadge) { opacity: 1; }
 .gf-cta.gf-cta-phone.gf-cta { padding: 0 24px; }
 .gf-industry .gf-foot-badges a:not([class]) { text-decoration: none; }
+
+.gf-foot-social { min-width: 32px; min-height: 32px; }
+/* The open phone menu covers the page below it. */
+.gf-nav-sheet { min-height: calc(100dvh - 69px); }
+.gf-foot-badges a.dmca-badge { display: inline-flex; align-items: center; min-height: 28px; }

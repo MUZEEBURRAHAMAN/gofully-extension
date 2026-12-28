@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Linux screenshot tools capture the screen, so a long page is cut at the bottom of the window. In Chrome or another Chromium browser on Linux, add GoFully, open the page and press Ctrl+Shift+F. It scrolls the page, stitches it into one image and saves a PNG, JPG, WebP or PDF.",
-  image: { src: "/landing/region-1.webp", alt: "The GoFully popup over a long article, with Full page at the top and Visible area, Selected area, Scrolling area, Element, Draw on page and Capture text below" },
   steps: [
     { title: "Use a Chromium browser", body: "Google Chrome, Chromium, Brave, Edge and Opera all run Chrome extensions on Linux." },
     { title: "Add GoFully", body: "Install it from the Chrome Web Store. There is no account." },

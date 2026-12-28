@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "5 min read",
   published: "2026-12-15",
   answer: "A useful bug report has a specific title, numbered steps, what you expected, what happened, and the environment. Add a screenshot with an arrow on the problem. In GoFully, capture the page, hide private data with Redact page, mark the issue with arrows and step numbers in the editor, then copy the image into your ticket.",
-  image: { src: "/landing/region-1.webp", alt: "The GoFully popup over a long article, with Full page, Visible area, Selected area, Scrolling area, Element, Draw on page and Capture text" },
   steps: [
     { title: "Write a title that says what and where", body: "Name the page and the failure: “Checkout: Pay button does nothing after applying a coupon”. Avoid “Checkout broken”." },
     { title: "List the steps to reproduce", body: "Number each step from a clean start, such as “1. Add any item. 2. Apply code SAVE10. 3. Click Pay.” Someone else should be able to follow them without guessing." },

@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "In GoFully's Beautify, set up the look you want and click Save to store it as a preset. Use Export presets to write a .gofullypreset file, and send it to a teammate, who clicks Import to get the same presets. A custom background image stays on your device and does not travel in the file.",
-  image: { src: "/landing/beautify-1.webp", alt: "A screenshot of a customer page placed on a plain background in the GoFully Beautify editor" },
   steps: [
     { title: "Set up the look", body: "In Beautify, choose the background, padding, corner radius, shadow, frame, border and watermark." },
     { title: "Save it", body: "Click Save and name the preset." },

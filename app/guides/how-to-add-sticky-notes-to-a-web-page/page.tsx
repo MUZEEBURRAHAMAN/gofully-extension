@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Open GoFully's Draw on page (Cmd or Ctrl+Shift+H) and press N for the sticky note tool. Click where you want a note and type. Add arrows and highlights, then click Visible or Full page to capture the page with your notes in place. Capture before you leave: notes are cleared when the session ends.",
-  image: { src: "/landing/draw-1.webp", alt: "The Draw on page toolbar at the bottom of an article, with pen, highlighter, text, arrow, shapes, colors and Visible and Full page capture buttons" },
   steps: [
     { title: "Open Draw on page", body: "Click Draw on page in the popup, or press Cmd/Ctrl+Shift+H." },
     { title: "Choose the sticky note", body: "Press N, or pick it from the toolbar." },

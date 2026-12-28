@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Capture at 100 percent browser zoom in a window as wide as the layout you want, then export from GoFully's editor at Native Resolution, 1080p HD or 4K UHD. Native resolution keeps the pixels as captured, and the editor preserves high-DPI detail. Save as PNG so text stays sharp.",
-  image: { src: "/landing/full-page-4.webp", alt: "A long full page capture shown as one image, 1280 by 4,056 pixels" },
   steps: [
     { title: "Set browser zoom to 100 percent", body: "Press Ctrl+0, or Cmd+0 on a Mac. Zoomed-out pages have tiny text that will look soft in the image." },
     { title: "Make the window the width you want", body: "The page lays out to the window width, so a wider window gives a wider capture. For a mobile layout, narrow the window." },

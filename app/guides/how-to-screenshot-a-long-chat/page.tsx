@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Chat apps scroll inside a panel, not the page. In Chrome, open GoFully and choose Scrolling area, then click the message panel. GoFully scrolls it and stitches the whole conversation into one image. Hide names and numbers first with Redact page, then copy or save the image.",
-  image: { src: "/landing/element-1.webp", alt: "The GoFully popup with Scrolling area, described as a panel that scrolls, next to Full page, Element and Selected area" },
   steps: [
     { title: "Open the chat in Chrome", body: "ChatGPT, Slack, WhatsApp Web, Discord, Teams or a support inbox all work, as long as you open them in the browser." },
     { title: "Hide what should stay private", body: "Open GoFully, choose Redact page, and it covers emails, phone numbers, card numbers and API keys on the live page. Click any name or message you also want covered. Done restores the page." },

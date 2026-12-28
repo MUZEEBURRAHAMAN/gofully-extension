@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Open GoFully, choose Measure and press C, or click the color picker button. Click any pixel on screen, on a webpage or in an image. The color is copied as a hex code like #1A73E8. Shift-click a saved swatch to copy it as RGB.",
-  image: { src: "/landing/measure-4.webp", alt: "Elements measured on a live page with their sizes and gaps" },
   steps: [
     { title: "Open Measure", body: "Click the GoFully icon and pick Measure." },
     { title: "Start the color picker", body: "Press C, or click the color picker button on the toolbar. Chrome's screen color picker opens." },

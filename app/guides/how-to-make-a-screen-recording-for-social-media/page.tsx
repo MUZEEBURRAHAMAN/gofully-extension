@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "Record in GoFully, then in the Video Studio choose a shape: 16:9 for wide, 9:16 for vertical, 1:1 for square or 4:5 for feed posts. Pick one of twelve backgrounds or your own image, set the padding, corners and shadow, add zooms and text, then export an MP4 at 1080p.",
-  image: { src: "/landing/record-3.webp", alt: "The Video Studio with a zoom, a text callout and the timeline lanes" },
   steps: [
     { title: "Record a short take", body: "Keep it under a minute if you can. Record a tab so clicks can drive Auto zoom." },
     { title: "Pick the shape", body: "In the Video Studio choose 16:9, 9:16, 1:1 or 4:5. Use 9:16 for Stories, Reels, Shorts and TikTok, 1:1 or 4:5 for the main feed, and 16:9 for YouTube and X." },

@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "5 min read",
   published: "2026-12-15",
   answer: "For a free recorder with no watermark, no time limit and no account, GoFully is the one that keeps everything on your device. Loom is best for share links and comments but caps free videos at 5 minutes. Screencastify suits classrooms, but its free plan has a watermark and 10 videos.",
-  image: { src: "/landing/record-3.webp", alt: "The GoFully Video Studio with a zoom, a text callout and the timeline lanes" },
   steps: [
     { title: "Decide how you will share", body: "If viewers need a link, comments and view counts, pick a hosted tool such as Loom. If you only need a video file to send, upload or keep, a local recorder is simpler." },
     { title: "Check the free limits", body: "Look at the length cap, the video count and whether the free plan adds a watermark. These change, so read the pricing page before you rely on a tool." },

@@ -122,6 +122,7 @@ export function HomePageV4() {
               <tbody>{COMPARE.map(([f, ...v]) => <tr key={f}><th scope="row">{f}</th>{v.map((x, i) => <td key={i}>{x}</td>)}</tr>)}</tbody>
             </table>
           </div>
+          <p className={h.swipe} aria-hidden="true">Swipe the table sideways to see all of it →</p>
           <p className={h.small}>Pick Loom if you need share links, comments and view counts: GoFully gives you the file instead. Based on public pages as of December 2026. <Link href="/alternatives">See the full comparisons</Link></p>
         </section>
 

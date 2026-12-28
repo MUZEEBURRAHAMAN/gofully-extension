@@ -1,4 +1,4 @@
-import { ProductShot } from "@/components/site/product-shot";
+import { GuideShot } from "@/components/site/screen-figure";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
@@ -24,7 +24,7 @@ const articleJsonLd = {
   "@id": `${URL}#article`,
   url: URL,
   headline: "How to Record Your Screen in Chrome (With Your Camera and Sound)",
-  image: ["https://gofully.app/landing/record-2.webp", "https://gofully.app/og-image.png"],
+  image: ["https://gofully.app/landing/v2/recorder.webp", "https://gofully.app/og-image.png"],
   description: "Record a tab, a window or your whole screen in Chrome with your camera and mic, then edit and export an MP4. Free, no watermark, no account.",
   isPartOf: { "@id": "https://gofully.app/#website" },
   datePublished: "2026-12-01",
@@ -58,7 +58,7 @@ export default function RecordYourScreenGuidePage() {
             </div>
 
             <figure style={{ margin: 0 }}>
-              <ProductShot src="/landing/record-2.webp" alt="The GoFully New recording window: Screen, Screen + camera or Camera, microphone, mic cleanup, sound and countdown" />
+              <GuideShot slug="how-to-record-your-screen-in-chrome" />
             </figure>
 
             <section className="space-y-4">

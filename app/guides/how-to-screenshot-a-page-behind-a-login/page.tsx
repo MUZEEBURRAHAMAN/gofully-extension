@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Sign in as normal, open the page and capture it with a browser extension such as GoFully. It captures what your browser shows, so private dashboards, admin panels and intranet pages work. The capture is made on your device and is not sent to any server. Cover sensitive details first.",
-  image: { src: "/landing/redact-page-1.webp", alt: "The GoFully popup on a customer dashboard, with Redact page beside Measure, Draw on page, Capture text, Scrolling area and Element" },
   steps: [
     { title: "Sign in and open the page", body: "Log in normally and go to the page you want." },
     { title: "Hide sensitive details", body: "Use Redact page to cover emails, card numbers, phone numbers and keys before you capture." },

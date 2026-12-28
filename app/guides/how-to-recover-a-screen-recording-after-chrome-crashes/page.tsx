@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "4 min read",
   published: "2026-12-15",
   answer: "GoFully saves your recording on your device every second while you record. If the browser crashes or the window closes before you press Stop, open the recorder or the Video Studio again and GoFully offers the recording to recover. Recover it, then edit and export as normal.",
-  image: { src: "/landing/record-2.webp", alt: "The GoFully New recording window with Screen, Screen + camera or Camera, a microphone picker, mic cleanup, a sound switch and a countdown" },
   steps: [
     { title: "Do not clear browser data yet", body: "The saved pieces live in the extension's storage on your device. Clearing site data or removing the extension can delete them." },
     { title: "Reopen Chrome", body: "Start the browser again and sign back in if needed." },

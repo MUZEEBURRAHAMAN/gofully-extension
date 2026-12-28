@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Open your screenshot in GoFully's editor and click Beautify. In Layout, set padding, corner radius, shadow and a window frame. In Border, pick a width and a color. Drag the image to move it and drag its corner to resize. Then export a PNG or copy it.",
-  image: { src: "/landing/beautify-1.webp", alt: "A screenshot of a customer page placed on a plain background in the GoFully Beautify editor" },
   steps: [
     { title: "Open the screenshot in the editor", body: "Capture with GoFully and click Edit." },
     { title: "Click Beautify", body: "It is in the editor's top bar." },

@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Open GoFully, choose Scrolling area and draw a box around the panel. Click Auto-Scroll and pick Slow, Medium or Fast, or use Manual capture to grab it frame by frame. GoFully stitches the frames into one tall image of just that panel.",
-  image: { src: "/landing/region-1.webp", alt: "The GoFully popup with Full page at the top and Visible area, Selected area, Scrolling area, Element, Draw on page and Capture text below" },
   steps: [
     { title: "Open the page", body: "Go to the page with the panel, such as a chat window, a feed or a long list in a sidebar." },
     { title: "Choose Scrolling area", body: "Click the GoFully icon and pick Scrolling area." },

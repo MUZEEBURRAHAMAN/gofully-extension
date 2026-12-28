@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Yes. GoFully works in Google Chrome and Chromium browsers including Microsoft Edge, Brave and Opera. Open its Chrome Web Store page in that browser and add it. Edge may ask you to allow extensions from other stores first, and Opera may need an add-on that installs Chrome extensions.",
-  image: { src: "/landing/redact-page-1.webp", alt: "The GoFully popup open in a browser window, listing capture modes and tools" },
   steps: [
     { title: "Open GoFully's Chrome Web Store page", body: "Use the link on gofully.app, in the browser you want to use." },
     { title: "Microsoft Edge", body: "Click Add to Chrome. If Edge asks, allow extensions from other stores, then confirm the install." },

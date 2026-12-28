@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Capture with GoFully, then click Copy on the capture card. The image goes to your clipboard as a PNG, ready to paste into Slack, Jira, Figma, Notion or an email. You can also set Settings so every capture is copied automatically, with no card and no file.",
-  image: { src: "/landing/region-1.webp", alt: "The GoFully popup in Chrome, listing Full page, Visible area, Selected area, Scrolling area, Element, Draw on page and Capture text" },
   steps: [
     { title: "Capture", body: "Use any mode: Full page, Visible area, Selected area, Element or Scrolling area." },
     { title: "Click Copy", body: "The capture appears in a card in the top right of the page. Click Copy." },

@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Take a screenshot with GoFully and click Edit to open the editor. Choose the Callout Speech Bubbles tool, click where the note should go and type. The bubble stays editable, so you can change the wording or move it. Add arrows and highlights, then copy or save the image.",
-  image: { src: "/landing/draw-1.webp", alt: "The Draw on page toolbar at the bottom of an article, with pen, highlighter, text, arrow, shapes, colors and capture buttons" },
   steps: [
     { title: "Capture and open the editor", body: "Take a screenshot with GoFully and click Edit." },
     { title: "Choose the speech bubble tool", body: "Pick Callout Speech Bubbles from the editor's tools." },

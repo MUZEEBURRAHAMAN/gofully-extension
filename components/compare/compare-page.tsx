@@ -45,6 +45,7 @@ export function ComparePage({ slug }: { slug: string }) {
 /** Rows of [text, good]. A row where only the other product does well is marked so nobody has to hunt for it. */
 export function CompareTable({ label, head, rows }: { label: string; head: string[]; rows: Array<{ f: string; cells: Array<[string, 0 | 1]> }> }) {
   return (
+    <>
     <div className={s.scroll} tabIndex={0} role="region" aria-label={label}>
       <table className={`${s.table} ${head.length > 2 ? s.many : ""}`}>
         <thead><tr><th scope="col">Feature</th>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
@@ -58,5 +59,7 @@ export function CompareTable({ label, head, rows }: { label: string; head: strin
         </tbody>
       </table>
     </div>
+    {head.length > 2 && <p className={s.swipe} aria-hidden="true">Swipe the table sideways to see all of it →</p>}
+    </>
   );
 }

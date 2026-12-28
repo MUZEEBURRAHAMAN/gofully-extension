@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "6 min read",
   published: "2026-12-15",
   answer: "It depends on the extension. A safe one asks only for permissions it needs, explains each one, states what it does with your data, and keeps captures on your device. Before installing, check the publisher, the permission list, the privacy policy and the reviews. GoFully keeps captures and recordings on your device and uses no analytics.",
-  image: { src: "/landing/region-1.webp", alt: "The GoFully popup over a long article, with a footer line saying it runs on your device" },
   steps: [
     { title: "Check who made it", body: "Open the Web Store page and look at the publisher, the support contact and the website. An anonymous publisher with no site is a warning sign." },
     { title: "Read the permissions", body: "On the Web Store page and at chrome://extensions under Details, see what it can access. Ask whether each permission fits what the tool does." },

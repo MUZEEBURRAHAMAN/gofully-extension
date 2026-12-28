@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Open your screenshot in the GoFully editor and press X to open the Cropping Studio. Choose a preset: Free, Original, 1:1, 4:3, 3:2, 16:9, 9:16 or others. Drag the box, nudge it with the arrow keys, and apply. Your annotations move with the image and stay editable.",
-  image: { src: "/landing/full-page-4.webp", alt: "A long full page capture shown as one image, 1280 by 4,056 pixels" },
   steps: [
     { title: "Open the screenshot in the editor", body: "Capture with GoFully and click Edit on the capture card, or open an image in the editor." },
     { title: "Press X", body: "This opens the Cropping Studio." },

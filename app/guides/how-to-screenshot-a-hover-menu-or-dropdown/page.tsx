@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "In GoFully, set Delay to 3, 5 or 10 seconds, then choose Full page or Visible area. The popup closes and a countdown starts on the page. Open your menu or hover the tooltip before it ends. GoFully takes the picture when the countdown finishes, and the countdown is not in the image.",
-  image: { src: "/landing/delay-3.webp", alt: "A countdown on the page while an Export menu is open" },
   steps: [
     { title: "Set a delay", body: "Open the GoFully popup and choose Delay: 3, 5 or 10 seconds." },
     { title: "Start the capture", body: "Choose Full page or Visible area. The popup closes so it does not get in the way." },

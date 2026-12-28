@@ -1,5 +1,5 @@
-import { realShot } from "@/components/site/real-shot";
-import { ProductShot } from "@/components/site/product-shot";
+import { GuideShot } from "@/components/site/screen-figure";
+import { coverFor } from "@/components/site/guide-covers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
@@ -26,7 +26,8 @@ export interface GuideData {
   readTime: string;
   /** The direct answer, 40 to 60 words. It is the first thing on the page, for snippets and AI answers. */
   answer: string;
-  image: { src: string; alt: string };
+  /** Unused: the picture comes from components/site/guide-covers.ts. */
+  image?: { src: string; alt: string };
   steps: { title: string; body: string }[];
   /** Extra sections of short cards. */
   sections: { title: string; cards: { title: string; body: string }[] }[];
@@ -68,7 +69,7 @@ export function GuidePage({ g }: { g: GuideData }) {
         dateModified: g.published,
         author: org,
         publisher: { ...org, logo: { "@type": "ImageObject", url: `${SITE}/logo.png` } },
-        image: [realShot(g.image.src), `${SITE}/og-image.png`],
+        image: [`${SITE}${coverFor(g.slug)}`, `${SITE}/og-image.png`],
       },
       {
         "@type": "FAQPage",
@@ -101,7 +102,7 @@ export function GuidePage({ g }: { g: GuideData }) {
               </div>
 
               <figure style={{ margin: 0 }}>
-                <ProductShot src={g.image.src} alt={g.image.alt} />
+                <GuideShot slug={g.slug} />
               </figure>
 
               <section className="space-y-4">

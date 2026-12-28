@@ -11,7 +11,6 @@ const g: GuideData = {
   readTime: "3 min read",
   published: "2026-12-15",
   answer: "Yes. GoFully captures, stitches, reads text with OCR, redacts, edits and exports on your device, and records your screen, so these work without an internet connection. You still need a connection to load the web pages you want to capture, and to install or update the extension.",
-  image: { src: "/landing/redact-page-1.webp", alt: "The GoFully popup in a browser window, with a footer line saying it runs on your device" },
   steps: [
     { title: "Install it once", body: "Add GoFully from the Chrome Web Store. This needs a connection." },
     { title: "Open a page that is already loaded", body: "A page that has already finished loading can still be captured if your connection drops. Images that load only as you scroll may need a connection." },
